@@ -33,6 +33,7 @@ var DATA = {
       ],
       facts: [["Version", "1.0.0"], ["Fonts", "EB Garamond and Work Sans"], ["Color schemes", "6"]],
       buy: "/product-page/footlight-shopify-theme", docs: "/footlight-documentation",
+      demo: { url: "https://dont-edit2.myshopify.com/", password: "bushay" },
       stage: "dark",
       shots: [{ label: "Footlight", desktop: "footlight-home.jpg", dw: 1200, dh: 900, mobile: "footlight-mobile.jpg", mw: 520, mh: 925,
         alt: "Footlight home page on desktop: a full-height hero with a dark editorial scene and a large serif headline, collection tiles below.",
@@ -60,6 +61,7 @@ var DATA = {
       ],
       facts: [["Version", "1.0.0"], ["Presets", "Ourlet, Toile, Bias"], ["Color schemes", "6 per preset"]],
       buy: "/product-page/ourlet-shopify-theme", docs: "/ourlet-documentation",
+      demo: { url: "https://dont-edit3.myshopify.com/", password: "ushahb" },
       stage: "paper",
       shots: [
         { label: "Ourlet", desktop: "ourlet-home.jpg", dw: 900, dh: 1123, mobile: "ourlet-mobile.jpg", mw: 520, mh: 925,
@@ -96,6 +98,7 @@ var DATA = {
       ],
       facts: [["Version", "1.0.0"], ["Fonts", "Bricolage Grotesque and Schibsted Grotesk"], ["Color schemes", "5"]],
       buy: "/product-page/vyvora-shopify-theme", docs: "/vyvora-documentation",
+      demo: { url: "https://dont-edit4.myshopify.com/", password: "chofro" },
       stage: "volt",
       shots: [{ label: "Vyvora", desktop: "vyvora-home.jpg", dw: 1200, dh: 706, mobile: "vyvora-mobile.jpg", mw: 520, mh: 1139,
         alt: "Vyvora home page on desktop: a volt-green page with a vertical navigation rail, a huge black headline and a night-run photograph.",
