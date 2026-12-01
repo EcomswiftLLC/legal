@@ -98,6 +98,7 @@ var DATA = {
       ],
       facts: [["Version", "1.0.0"], ["Fonts", "Playfair Display and Inter"], ["Install guide", "5-page PDF"]],
       buy: "/product-page/luxora-shopify-theme", docs: "",
+      demo: { url: "https://dont-edit1.myshopify.com/", password: "ianaip" },
       stage: "paper",
       shots: [{ label: "Luxora", desktop: "luxora-home.jpg", dw: 1200, dh: 900, mobile: "luxora-mobile.jpg", mw: 520, mh: 925,
         alt: "Luxora home page on desktop: an ivory page with a large serif headline over a jewelry model photograph, gold button and collection tiles below.",
@@ -162,6 +163,9 @@ var CSS = ":host{display:block;--bg:#FBFAF7;--paper:#FFFFFF;--soft:#F8F7F4;--ink
 ".price{display:flex;align-items:baseline;gap:8px;margin-right:2px}.price b{font:700 clamp(28px,3.6cqi,36px)/1 var(--head);letter-spacing:-.03em}.price span{color:var(--muted);font-size:13.5px}" +
 ".btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:10px 22px;font-weight:600;font-size:15px;min-height:48px;text-decoration:none;cursor:pointer;transition:background .2s}" +
 ".btn:hover{background:#2A261E}" +
+".btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--gold-soft)}" +
+".sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}" +
+".demo-note{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}.demo-note b{color:var(--ink);font-weight:700;letter-spacing:.04em}" +
 ".btn.gold{background:var(--band-gold);border-color:var(--band-gold);color:var(--ink)}.btn.gold:hover{background:#E8C676}" +
 ".lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:14.5px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}.lnk:hover{color:var(--gold-ink)}" +
 ".ticks{display:grid;gap:10px;margin:0;padding:0;list-style:none}" +
@@ -221,7 +225,7 @@ function theme(t, i) {
   h += '<div class="tbody"><div class="copy"><h2 class="tname f-' + t.font + '" id="h-' + t.id + '">' + esc(t.name) + "</h2>";
   h += '<p class="tag">' + esc(t.tagline) + '</p><p class="who">' + esc(t.forWho) + "</p>";
   h += '<div class="buyrow"><div class="price"><b>$' + esc(t.price) + '</b><span>one-time, USD</span></div>';
-  h += '<a class="btn" href="' + esc(t.buy) + '">Buy ' + esc(t.name) + '</a>' + (t.docs ? '<a class="lnk" href="' + esc(t.docs) + '">Read the documentation</a>' : '') + '</div></div>';
+  h += '<a class="btn" href="' + esc(t.buy) + '">Buy ' + esc(t.name) + '</a>' + (t.demo ? '<a class="btn ghost" href="' + esc(t.demo.url) + '" target="_blank" rel="noopener">See demo<span class="sr"> of ' + esc(t.name) + ' (opens in a new tab)</span></a>' : '') + (t.docs ? '<a class="lnk" href="' + esc(t.docs) + '">Read the documentation</a>' : '') + '</div>' + (t.demo && t.demo.password ? '<p class="demo-note">The demo store asks for a password. Enter <b>' + esc(t.demo.password) + '</b> to view it.</p>' : '') + '</div>';
   h += '<div class="more"><ul class="ticks" aria-label="' + esc(t.name) + ' features">' + t.features.map(tick).join("") + "</ul>";
   h += '<dl class="facts">' + t.facts.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl></div></div></section>";
   return h;
