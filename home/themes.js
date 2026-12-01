@@ -11,8 +11,8 @@ var IMG = "https://ecomswiftllc.github.io/legal/home/themes/";
 var DATA = {
   title: "Shopify themes: premium themes for online stores | Ecom Swift LLC",
   kicker: "Shopify themes",
-  h1: "Shopify themes for fashion and apparel stores",
-  sub: "Three original Online Store 2.0 themes from Ecom Swift LLC. Each costs $49.99 once. You get the theme file straight after checkout and upload it to your own Shopify store.",
+  h1: "Shopify themes for fashion, apparel and jewelry stores",
+  sub: "Four original Online Store 2.0 themes from Ecom Swift LLC. Each costs $49.99 once. You get the theme file straight after checkout and upload it to your own Shopify store.",
   quick: ["$49.99 per theme, paid once", "Download straight after checkout", "One license covers one store"],
   themes: [
     {
@@ -82,6 +82,26 @@ var DATA = {
       shots: [{ label: "Vyvora", desktop: "vyvora-home.jpg", dw: 1200, dh: 706, mobile: "vyvora-mobile.jpg", mw: 520, mh: 1139,
         alt: "Vyvora home page on desktop: a volt-green page with a vertical navigation rail, a huge black headline and a night-run photograph.",
         malt: "Vyvora product page on a phone: a volt-green ticker, a black header, a product photograph and the dock with menu, search, new, account and bag." }]
+    },
+    {
+      id: "luxora", name: "Luxora", font: "luxora", price: "49.99",
+      title: "Luxora Shopify theme for jewelry and luxury accessory stores",
+      tagline: "A refined ivory and black theme with gold details for fine jewelry and watches.",
+      forWho: "Jewelry, watch and luxury accessory brands that sell on large product photography and want a calm, premium store that is easy to edit without code.",
+      features: [
+        "Home page sections: hero slideshow, collection tiles, category row, promise strip, promo banner, bestsellers, brand story, reviews and newsletter sign-up",
+        "Product page with a variant picker that greys out sold-out options, image gallery with thumbnails, AJAX add to cart, express checkout buttons, shipping and care tabs and related products",
+        "Collection pages with sorting and price filters",
+        "Cart, search, blog and article, contact, wishlist, 404, password, gift card and customer account pages",
+        "Every section can be edited, reordered or removed in the Shopify theme editor",
+        "Colors, fonts, logo, menus and social links live in Theme settings"
+      ],
+      facts: [["Version", "1.0.0"], ["Fonts", "Playfair Display and Inter"], ["Install guide", "5-page PDF"]],
+      buy: "/product-page/luxora-shopify-theme", docs: "",
+      stage: "paper",
+      shots: [{ label: "Luxora", desktop: "luxora-home.jpg", dw: 1200, dh: 900, mobile: "luxora-mobile.jpg", mw: 520, mh: 925,
+        alt: "Luxora home page on desktop: an ivory page with a large serif headline over a jewelry model photograph, gold button and collection tiles below.",
+        malt: "Luxora home page on a phone: the header with menu, search and bag icons above the jewelry hero." }]
     }
   ],
   stepsH2: "How buying works",
@@ -93,7 +113,7 @@ var DATA = {
   ],
   faqH2: "Questions before you buy",
   faq: [
-    ["Which Shopify plans can use these themes?", "Any plan that lets you upload a theme. All three use Online Store 2.0, the current Shopify theme architecture."],
+    ["Which Shopify plans can use these themes?", "Any plan that lets you upload a theme. All four use Online Store 2.0, the current Shopify theme architecture."],
     ["Are the photos and products in the screenshots included?", "No. The screenshots come from demo stores with sample photography and products. You get the theme itself, with starter layouts that you fill with your own content."],
     ["Can I use one theme on more than one store?", "One license covers one Shopify store. If you build for clients, buy one license for each client store."],
     ["Does support come with the price?", "Yes. We answer within 2 business days and help with installing the theme, its settings and bugs in the theme. Custom design, code changes and adding your products are paid services."],
@@ -134,6 +154,7 @@ var CSS = ":host{display:block;--bg:#FBFAF7;--paper:#FFFFFF;--soft:#F8F7F4;--ink
 ".tname{font-size:clamp(44px,7cqi,72px);line-height:.98;color:var(--ink)}" +
 ".tname.f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500;letter-spacing:-.01em}" +
 ".tname.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600;letter-spacing:-.005em}" +
+".tname.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:-.01em}" +
 ".tname.f-vyvora{font-family:\"Bricolage Grotesque\",var(--head);font-weight:800;letter-spacing:-.045em}" +
 ".tag{margin:0;font:600 clamp(17px,2cqi,20px)/1.4 var(--head);letter-spacing:-.01em;color:var(--ink);max-width:34ch}" +
 ".who{margin:0;color:var(--ink2);font-size:15.5px;line-height:1.6;max-width:52ch}" +
@@ -200,7 +221,7 @@ function theme(t, i) {
   h += '<div class="tbody"><div class="copy"><h2 class="tname f-' + t.font + '" id="h-' + t.id + '">' + esc(t.name) + "</h2>";
   h += '<p class="tag">' + esc(t.tagline) + '</p><p class="who">' + esc(t.forWho) + "</p>";
   h += '<div class="buyrow"><div class="price"><b>$' + esc(t.price) + '</b><span>one-time, USD</span></div>';
-  h += '<a class="btn" href="' + esc(t.buy) + '">Buy ' + esc(t.name) + '</a><a class="lnk" href="' + esc(t.docs) + '">Read the documentation</a></div></div>';
+  h += '<a class="btn" href="' + esc(t.buy) + '">Buy ' + esc(t.name) + '</a>' + (t.docs ? '<a class="lnk" href="' + esc(t.docs) + '">Read the documentation</a>' : '') + '</div></div>';
   h += '<div class="more"><ul class="ticks" aria-label="' + esc(t.name) + ' features">' + t.features.map(tick).join("") + "</ul>";
   h += '<dl class="facts">' + t.facts.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl></div></div></section>";
   return h;
@@ -265,7 +286,7 @@ function ensureAssets() {
   if (!document.getElementById("es-themes-hide")) { var hs = document.createElement("style"); hs.id = "es-themes-hide"; hs.textContent = HIDE; document.head.appendChild(hs); }
   if (!document.getElementById("es-font")) { var l = document.createElement("link"); l.id = "es-font"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap"; document.head.appendChild(l); }
   if (!document.getElementById("es-proc-font")) { var f = document.createElement("link"); f.id = "es-proc-font"; f.rel = "stylesheet"; f.href = "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap"; document.head.appendChild(f); }
-  if (!document.getElementById("es-themes-font")) { var g = document.createElement("link"); g.id = "es-themes-font"; g.rel = "stylesheet"; g.href = "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Cormorant+Garamond:wght@600&family=Bricolage+Grotesque:wght@800&display=swap"; document.head.appendChild(g); }
+  if (!document.getElementById("es-themes-font")) { var g = document.createElement("link"); g.id = "es-themes-font"; g.rel = "stylesheet"; g.href = "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Cormorant+Garamond:wght@600&family=Bricolage+Grotesque:wght@800&family=Playfair+Display:wght@500&display=swap"; document.head.appendChild(g); }
 }
 var done = false;
 function ready() {
