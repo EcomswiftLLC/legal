@@ -514,7 +514,7 @@ function productPage() {
   var made = {}, curId = null, timer = 0;
   if (!document.getElementById("es-tp-hide")) {
     var st = document.createElement("style"); st.id = "es-tp-hide";
-    st.textContent = "html.es-theme-product #comp-mjg51sco,html.es-theme-product [data-es-promo]{display:none!important}";
+    st.textContent = "html.es-theme-product #comp-mjg51sco,html.es-theme-product #comp-mjhh67z1,html.es-theme-product [data-es-promo]{display:none!important}";
     document.head.appendChild(st);
   }
   function make(key, html) {
