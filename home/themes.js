@@ -642,7 +642,7 @@ function productPage() {
       var a = checkEmail(), b = checkPhone();
       if (!a || !b) { (a ? wa : em).focus(); return; }
       busy = true; fail.textContent = ""; pay.setAttribute("aria-busy", "true"); pay.textContent = "Opening checkout…";
-      startCheckout(t, nw.checked, em.value.trim(), wa.value.trim()).then(function (url) { location.href = url; })["catch"](function () {
+      startCheckout(t, nw.checked, em.value.trim(), wa.value.trim()).then(function (url) { try { sessionStorage.setItem("es-kind", "setup"); } catch (e) {} location.href = url; })["catch"](function () {
         idle(); fail.textContent = "We could not open checkout. Try again, or email support@ecomswiftllc.com.";
       });
     });

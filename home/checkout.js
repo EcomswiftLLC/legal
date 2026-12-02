@@ -25,9 +25,22 @@ var CSS=[
  /* sign-in becomes one quiet line */
  H+h('MemberInfoBox.root')+','+H+h('MemberInfoBox.root')+' '+h('card-container')+'{background:transparent!important;border:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}',
  H+h('MemberInfoBox.root')+'{padding-top:0!important;padding-bottom:0!important;min-height:0!important;font-size:13px}',
- /* short, honest reassurance where people hesitate */
+ /* short, useful note where people hesitate */
  H+h('CustomerDetails.customerDetailsForm')+' div:has(> '+h('form-field-email')+')::after{content:"Your receipt and access are sent to this email.";grid-column:1/-1;display:block;margin-top:6px;font-size:12px;line-height:1.45;color:#5c5c5c}',
- H+h('CustomerDetailsStep.open')+'::after{content:"You are not charged yet. Payment is the next step.";display:block;text-align:center;font-size:12px;line-height:1.45;color:#5c5c5c;padding:10px 20px 0}',
+ /* one flow: no greyed-out next heading, no repeated footer badge */
+ H+h('PaymentAndPlaceOrderDataHook.root')+':not(:has('+h('PaymentAndPlaceOrderDataHook.open')+')) '+h('PaymentAndPlaceOrderDataHook.header')+'{display:none!important}',
+ H+h('InnerFooterDataHooks.secureCheckout')+'{display:none!important}',
+ H+'div:has(> '+h('PlaceOrderTitleDataHook.subtitle')+'),'+H+h('PlaceOrderTitleDataHook.subtitle')+'{display:none!important}',
+ /* trust points */
+ H+'#es-co-trust{list-style:none;margin:22px 0 0;padding:16px 0 0;border-top:1px solid #e2e2e2;display:flex;flex-direction:column;gap:12px;width:100%;box-sizing:border-box;text-align:left}',
+ 'html.es-co body.device-mobile-optimized #es-co-trust{width:auto;margin:8px 20px 20px}',
+ H+'#es-co-trust li{display:grid;grid-template-columns:20px 1fr;column-gap:12px;align-items:start}',
+ H+'#es-co-trust svg{width:20px;height:20px;color:#0a0a0a;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}',
+ H+'#es-co-trust b{display:block;font-size:13px;line-height:1.45;font-weight:700;color:#0a0a0a}',
+ H+'#es-co-trust span{display:block;font-size:12px;line-height:1.5;color:#5c5c5c}',
+ H+'#es-co-trust a{color:#2b2b2b;text-decoration:underline;text-underline-offset:3px}',
+ H+'#es-co-trust a:focus-visible{outline:2px solid #0a0a0a;outline-offset:2px;border-radius:2px}',
+ H+'#es-co-trust .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}',
  /* express wallets: tighter, and two per row where there is room */
  H+h('ecw-payment-method-list')+'{row-gap:8px!important}',
  '@media(min-width:900px){html.es-co:not(.es-co-narrow) '+h('ecw-payment-method-list')+'{display:grid!important;grid-template-columns:1fr 1fr;column-gap:8px!important}html.es-co:not(.es-co-narrow) '+h('ecw-payment-method-list')+'>:first-child:nth-last-child(odd){grid-column:1/-1}}',
@@ -46,21 +59,75 @@ var CSS=[
  H+'#es-co-foot a:focus-visible{outline:2px solid #0a0a0a;outline-offset:2px;border-radius:4px}',
  H+'#es-co-foot .p{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:4px}',
  H+'#es-co-foot .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}',
- 'html.es-co body:not(.device-mobile-optimized) #es-co-foot{margin-top:-16px}',
+ 'html.es-co body:not(.device-mobile-optimized) #es-co-foot{margin-top:0;padding-top:14px}',
  '@media(pointer:coarse){html.es-co #es-co-foot a{min-height:44px}}'
 ].join('\n');
 var NT='<span class="sr"> (opens in a new tab)</span>';
 function link(u,t){return '<a href="'+u+'" target="_blank" rel="noopener">'+t+NT+'</a>'}
-var FOOT=link('https://wa.me/16312511767','Questions before you pay? Chat with us on WhatsApp')+'<div class="p"><span>© Ecom Swift LLC</span>'+link('/privacy-policy','Privacy')+link('/refund-policy','Refunds')+link('/terms-of-service','Terms')+'</div>';
+var FOOT='<div class="p"><span>© Ecom Swift LLC</span>'+link('/privacy-policy','Privacy')+link('/refund-policy','Refunds')+link('/terms-of-service','Terms')+'</div>';
 function on(){return /^\/checkout(\/|$)/i.test(location.pathname)}
+function ic(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+d+'</svg>'}
+var I={lock:ic('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'),
+ down:ic('<path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/>'),
+ store:ic('<path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/>'),
+ loop:ic('<path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v4.5h-4.500"/>'),
+ mail:ic('<rect x="3.5" y="5.500" width="17" height="13" rx="2"/><path d="m4.500 7.500 7.500 6 7.500-6"/>'),
+ shield:ic('<path d="M12 3.500 19 6v5.500c0 4.300-2.900 7.600-7 9-4.100-1.400-7-4.700-7-9V6z"/><path d="m9 12 2.200 2.200L15.500 10"/>')};
+var WHAT={theme:[I.down,'Download right after payment','Free upgrades and lifetime support.'],
+ setup:[I.store,'Your store is ready in 2–3 days','Our team contacts you by email or WhatsApp.'],
+ sub:[I.loop,'Cancel anytime','Pro unlocks with the email you enter here.'],
+ life:[I.mail,'One payment, no renewals','Pro unlocks with the email you enter here.'],
+ other:[I.mail,'Confirmation by email','Your receipt arrives after you pay.']};
+/* What is being bought: the order itself first, then the page the buyer came from. */
+function kind(){
+ var r=document.querySelector(h('CheckoutAppDataHook.root')),t=r?r.textContent:'';
+ if(/until canceled/i.test(t))return 'sub';
+ if(/one-time payment/i.test(t))return 'life';
+ var n=[].map.call(document.querySelectorAll(h('LineItemDataHooks.Name')),function(e){return e.textContent}).join(' | ');
+ if(/store setup|new store|build.{0,12}store from/i.test(n))return 'setup';
+ if(/shopify theme/i.test(n))return 'theme';
+ if(n)return 'other';
+ var k='';try{k=sessionStorage.getItem('es-kind')||''}catch(e){}
+ return WHAT[k]?k:'other';
+}
+function row(i,b,sp){return '<li>'+i+'<div><b>'+b+'</b><span>'+sp+'</span></div></li>'}
+function trust(){
+ var k=kind(),w=WHAT[k];
+ var box=document.querySelector(h('CheckoutAppDataHook.twoColumnViewSummary'))||document.querySelector(h('CheckoutAppDataHook.mainSection'));
+ var u=document.getElementById('es-co-trust');
+ if(!box){return}
+ if(!u){u=document.createElement('ul');u.id='es-co-trust';u.setAttribute('aria-label','Before you pay')}
+ if(u.getAttribute('data-k')!==k){u.setAttribute('data-k',k);u.innerHTML=row(I.lock,'Encrypted payment','Card details go straight to the payment provider.')+row(w[0],w[1],w[2])+row(I.shield,'10-day refund cover','If your order is not delivered or you cannot access it. '+link('/refund-policy','Refund policy'))}
+ if(u.parentNode!==box||box.lastElementChild!==u)box.appendChild(u);
+}
+/* One flow: once the three details are in and the buyer has left the fields, open payment for them. */
+var moved=false,wait=0;
+function val(n){var e=document.querySelector(h('form-field-'+n)+' input');return e}
+function advance(){
+ wait=0;
+ if(moved||!on()||!document.querySelector(h('CustomerDetailsStep.open')))return;
+ var e=val('email'),f=val('first_name'),l=val('last_name'),b=document.querySelector(h('FormDetailsButtons.continue'));
+ if(!e||!f||!l||!b||b.disabled)return;
+ var a=document.activeElement;
+ if(a===e||a===f||a===l||a===b||(a&&a.tagName==='IFRAME')||(a&&a.closest&&a.closest(h('FullFlow.expressCheckout')+','+h('MemberInfoBox.root'))))return;
+ if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(e.value.trim())||!f.value.trim()||!l.value.trim())return;
+ moved=true;b.click();
+}
+function soon(ev){
+ var t=ev.target;if(!on()||!t||!t.closest||!t.closest(h('CustomerDetails.customerDetailsForm')))return;
+ clearTimeout(wait);wait=setTimeout(advance,600);
+}
+document.addEventListener('focusout',soon,true);
+document.addEventListener('change',soon,true);
 function tick(){
  var d=document.documentElement,y=on();
  d.classList.toggle('es-co',y);d.classList.toggle('es-co-nopromo',y);
  var f=document.getElementById('es-co-foot');
- if(!y){if(f)f.remove();return}
+ if(!y){if(f)f.remove();var u=document.getElementById('es-co-trust');if(u)u.remove();moved=false;return}
  if(!document.getElementById('es-co-style')){var s=document.createElement('style');s.id='es-co-style';s.textContent=CSS;(document.head||d).appendChild(s)}
  var x=document.querySelector(h('CheckoutAppDataHook.footer'));
  if(x&&(!f||f.parentNode!==x)){if(f)f.remove();f=document.createElement('div');f.id='es-co-foot';f.innerHTML=FOOT;x.appendChild(f)}
+ trust();
 }
 var t=0;function later(){if(!t)t=setTimeout(function(){t=0;tick()},100)}
 try{new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
