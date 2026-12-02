@@ -460,7 +460,17 @@ var PCSS = [
   "a{color:inherit}",
   ":focus-visible{outline:2px solid var(--gold-ink);outline-offset:2px}",
   ".sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
-  ".demo{margin:14px 0 0;border:1px solid var(--line2);border-radius:14px;background:var(--gold-soft);padding:12px 18px 14px;display:grid;gap:4px}",
+  ".demo{margin:4px 0 0;border:1px solid var(--line2);border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 10px 28px -18px rgba(20,18,14,.28)}",
+  ".dtop{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:13px;align-items:center;padding:14px 14px 14px 16px}",
+  ".dic{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#14120E;color:#E8CB85}",
+  ".dtx{margin:0}.dtx b{display:block;font:700 17px/1.3 var(--head);letter-spacing:-.015em}.dtx span{display:block;font-size:13px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}",
+  ".view{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#14120E;color:#fff;font:700 14px/1.2 var(--head);text-decoration:none;white-space:nowrap}.view:hover{background:#39342A}",
+  ".dpw{display:flex;align-items:center;gap:10px;padding:7px 14px 7px 16px;border-top:1px solid var(--line);background:var(--gold-soft)}",
+  ".dpw .lb{font-size:13.5px;color:var(--ink2)}",
+  ".pw{padding:3px 12px;border:1px dashed #9C7F3C;border-radius:8px;background:#fff;font:700 15px/1.5 var(--head);letter-spacing:.06em;user-select:all;overflow-wrap:anywhere}",
+  ".copy{display:inline-flex;align-items:center;gap:7px;margin-left:auto;min-height:36px;padding:0 13px;border:0;border-radius:999px;background:transparent;font:700 13.5px/1 var(--body);color:var(--ink);cursor:pointer;white-space:nowrap}.copy:hover{background:#fff}",
+  "@media (pointer:coarse){.copy{min-height:44px}}",
+  "@container (max-width:400px){.dtop{grid-template-columns:40px minmax(0,1fr);gap:10px 11px;padding:12px}.dic{width:40px;height:40px}.dtx b{font-size:16px}.dtx span{font-size:12px}.view{grid-column:1/-1}.dpw{gap:8px;padding:6px 6px 6px 12px}.dpw .lb{font-size:13px}.pw{padding:3px 9px;font-size:14px}.copy{padding:0 10px}}",
   ".addon{margin:0 0 8px}.nb{font-style:normal;white-space:nowrap}",
   ".box{border:1px solid var(--line2);border-radius:10px;background:#fff;overflow:hidden}.box.on{border-color:var(--gold-ink)}",
   ".row{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:36px;padding:6px 10px;cursor:pointer}.row+.row{border-top:1px solid var(--line)}.row:hover{background:#FCFAF4}.row.on{background:var(--gold-soft)}",
@@ -485,11 +495,6 @@ var PCSS = [
   ".fail{margin:0;font-size:13.5px;font-weight:600;color:#A3261B}.fail:empty{display:none}",
   ".priv{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted);text-align:center}.priv a{text-underline-offset:3px}",
   "@media (max-width:480px){dialog form{gap:11px;padding:16px 16px 14px}.dh h2{font-size:19px}.when{font-size:13px}}",
-  ".demo p{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:32px;font-weight:700;font-size:16px;overflow-wrap:anywhere}",
-  ".demo a{display:inline-flex;align-items:center;min-height:32px;text-decoration:underline;text-underline-offset:4px}",
-  ".copy{margin-left:auto;min-height:32px;padding:0 14px;border-radius:999px;border:1px solid #8B8576;background:#fff;font:600 13px/1 var(--body);color:var(--ink);cursor:pointer}.copy:hover{border-color:var(--ink)}",
-  "@media (pointer:coarse){.copy,.demo a{min-height:44px}}",
-  "@container (max-width:380px){.demo p{font-size:15px;row-gap:0}.demo p a{width:100%}}",
   ".faq{margin-top:22px}.faq h2{font-size:19px;padding-bottom:8px;border-bottom:1px solid var(--line2)}",
   ".faq details{border-bottom:1px solid var(--line)}",
   ".faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:48px;padding:10px 2px;font-weight:600;font-size:15px;line-height:1.35}",
@@ -517,15 +522,17 @@ var PCSS = [
   ".btn.g{background:#fff;color:#000;border-color:#8B8576}.btn.g:hover{background:var(--gold-soft);border-color:#000}",
   ".dp{margin:10px 0 0;font-size:13.5px;color:var(--ink2)}"
 ].join("");
+var I_SCREEN = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8.5 21h7M12 17v4"/></svg>';
+var I_OUT = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+var I_COPY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>';
 function demoHtml(t) {
-  var h = "";
-  if (t.demo) {
-    var shown = t.demo.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-    h += '<div class="demo" role="group" aria-label="' + esc(t.name) + ' demo store access">' +
-      '<p>Demo store: <a href="' + esc(t.demo.url) + '" target="_blank" rel="noopener">' + esc(shown) + '<span class="sr"> (opens in a new tab)</span></a></p>' +
-      (t.demo.password ? "<p>Demo password: <span>" + esc(t.demo.password) + '</span><button type="button" class="copy">Copy password</button></p><span class="sr" role="status"></span>' : "") + "</div>";
-  }
-  return h ? '<div class="p">' + h + "</div>" : "";
+  if (!t.demo) return "";
+  var n = esc(t.name), shown = t.demo.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  return '<div class="p"><div class="demo" role="group" aria-label="' + n + ' demo store">' +
+    '<div class="dtop"><span class="dic">' + I_SCREEN + '</span><p class="dtx"><b>Try ' + n + ' live</b><span>' + esc(shown) + '</span></p>' +
+    '<a class="view" href="' + esc(t.demo.url) + '" target="_blank" rel="noopener">Open demo store' + I_OUT + '<span class="sr"> (opens in a new tab)</span></a></div>' +
+    (t.demo.password ? '<div class="dpw"><span class="lb">Password</span><b class="pw">' + esc(t.demo.password) + '</b><button type="button" class="copy">' + I_COPY + '<span class="cl">Copy</span><span class="sr"> password</span></button></div><span class="sr say" role="status"></span>' : "") +
+    "</div></div>";
 }
 function offerHtml(t) {
   if (!SETUP[t.id]) return "";
@@ -582,7 +589,8 @@ function productPage() {
   }
   if (!document.getElementById("es-tp-buyoff")) {
     var bs = document.createElement("style"); bs.id = "es-tp-buyoff";
-    bs.textContent = "html.es-theme-product [data-es-buyoff]{display:none!important}html.es-theme-product #es-tp-offer+*{margin-top:0!important}html.es-theme-product #es-tp-offer+* [data-hook=product-options]{margin-bottom:0!important}";
+    bs.textContent = "html.es-theme-product [data-es-buyoff]{display:none!important}html.es-theme-product #es-tp-offer+*{margin-top:0!important}html.es-theme-product #es-tp-offer+* [data-hook=product-options]{margin-bottom:0!important}" +
+      "html.es-theme-product [data-es-title]{margin-bottom:0!important}html.es-theme-product [data-es-price],html.es-theme-product [data-es-price]>*{margin-top:0!important;margin-bottom:0!important;padding-bottom:0!important}html.es-theme-product [data-es-price]>*{padding-top:4px!important}html.es-theme-product [data-es-price] [data-hook='PriceBreakdownDataHook.root']{margin-top:0!important}html.es-theme-product #es-tp-offer{margin-top:10px!important}";
     document.head.appendChild(bs);
   }
   function make(key, html) {
@@ -592,11 +600,11 @@ function productPage() {
   }
   function bindCopy(h, t) {
     var b = h.shadowRoot.querySelector(".copy"); if (!b) return;
-    var s = h.shadowRoot.querySelector("[role=status]");
-    function say(label) { b.textContent = label; s.textContent = label; setTimeout(function () { b.textContent = "Copy password"; s.textContent = ""; }, 2500); }
+    var s = h.shadowRoot.querySelector("[role=status]"), l = b.querySelector(".cl"), wait = 0;
+    function say(label, spoken) { l.textContent = label; s.textContent = spoken; clearTimeout(wait); wait = setTimeout(function () { l.textContent = "Copy"; s.textContent = ""; }, 2500); }
     b.addEventListener("click", function () {
-      if (!navigator.clipboard) { say("Select and copy"); return; }
-      navigator.clipboard.writeText(t.demo.password).then(function () { say("Copied"); }, function () { say("Select and copy"); });
+      if (!navigator.clipboard) { say("Select it", "Select the password and copy it."); return; }
+      navigator.clipboard.writeText(t.demo.password).then(function () { say("Copied", "Password copied."); }, function () { say("Select it", "Select the password and copy it."); });
     });
   }
   function bindOffer(h, t) {
@@ -671,6 +679,11 @@ function productPage() {
     var left = desc.closest("section") || desc.parentNode, right = price.closest("section") || price.parentNode;
     if (!made.demo.isConnected) left.appendChild(made.demo);
     if (!made.faq.isConnected) right.appendChild(made.faq);
+    [["data-es-price", '[data-hook="product-prices-wrapper"]'], ["data-es-title", '[data-hook="product-title"]']].forEach(function (m) {
+      var e = right.querySelector(m[1]);
+      while (e && e.parentNode !== right) e = e.parentNode;
+      if (e && !e.hasAttribute(m[0]) && !(m[0] === "data-es-title" && e.hasAttribute("data-es-price"))) e.setAttribute(m[0], "1");
+    });
     /* the setup add-on sits directly above the buy buttons */
     var buy = right.querySelector('[data-hook="buy-now-button"]');
     while (buy && buy.parentNode !== right) buy = buy.parentNode;
