@@ -114,13 +114,13 @@ var DATA = {
         alt: "Vyvora home page on desktop: a volt-green page with a vertical navigation rail, a huge black headline and a night-run photograph.",
         malt: "Vyvora product page on a phone: a volt-green ticker, a black header, a product photograph and the dock with menu, search, new, account and bag." }],
       gallery: [
+        { src: "vyvora-cover.jpg", th: "t-vyvora-cover.jpg", w: 1600, h: 1200, label: "Desktop and phone", alt: "Vyvora on desktop and on a phone side by side: the volt-green home page with its rail, and a product page with the dock below." },
         { src: "vyvora-live-home-hero.jpg", th: "t-vyvora-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Vyvora home page on desktop: a volt-green page with a vertical navigation rail, a huge black headline and a night-time outerwear photograph." },
         { src: "vyvora-live-shop-by-kit.jpg", th: "t-vyvora-live-shop-by-kit.jpg", w: 1200, h: 900, label: "Shop by kit", alt: "Vyvora Shop by kit section on desktop: a dark list of five collections in large type beside a night photograph." },
         { src: "vyvora-live-new-arrivals.jpg", th: "t-vyvora-live-new-arrivals.jpg", w: 1200, h: 900, label: "New arrivals", alt: "Vyvora new arrivals section on desktop: a large hoodie photograph beside a jogger and a pocket tee with prices." },
         { src: "vyvora-live-collection-page.jpg", th: "t-vyvora-live-collection-page.jpg", w: 1200, h: 900, label: "Collection page", alt: "Vyvora collection page on desktop: filter, sort and layout controls above a four-column grid of running clothes." },
         { src: "vyvora-live-product-page.jpg", th: "t-vyvora-live-product-page.jpg", w: 1200, h: 900, label: "Product page", alt: "Vyvora product page on desktop: a reflective jacket photograph beside the price, color, large size tiles and Add to bag button." },
         { src: "vyvora-live-bundle.jpg", th: "t-vyvora-live-bundle.jpg", w: 1200, h: 900, label: "Bundle (Sleek Bundles app)", alt: "A Complete Your Outfit bundle on a Vyvora product page, added with the Sleek Bundles app: a work jacket and a half-zip at 10 percent off with the saving shown." },
-        { src: "vyvora-cover.jpg", th: "t-vyvora-cover.jpg", w: 1600, h: 1200, label: "Desktop and phone", alt: "Vyvora on desktop and on a phone side by side: the volt-green home page with its rail, and a product page with the dock below." },
         { src: "vyvora-mobile.jpg", th: "t-vyvora-mobile.jpg", w: 520, h: 1139, label: "On a phone", fit: "phone", alt: "Vyvora product page on a phone: a volt-green ticker, a black header, a product photograph and the dock with menu, search, new, account and bag." }
       ]
     },
@@ -213,7 +213,7 @@ var CSS = [
 ".nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.55)}",
 ".nav::after{content:\"\";position:absolute;inset:-6px}.nav:hover{background:#fff}.nav.p{left:8px}.nav.n{right:8px}",
 ".cap{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);background:rgba(20,18,14,.82);color:#fff;font-size:13px;font-weight:600;line-height:1;padding:7px 10px;border-radius:999px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-".thumbs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--soft)}",
+".thumbs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(40px,1fr);gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--soft)}",
 ".thumbs button{padding:0;height:44px;min-width:0;border:2px solid transparent;border-radius:8px;background:var(--line);overflow:hidden;cursor:pointer;opacity:.78}",
 ".thumbs button:hover{opacity:1}.thumbs button[aria-current=true]{border-color:var(--ink);opacity:1}",
 ".thumbs img{display:block;width:100%;height:100%;object-fit:cover}",
@@ -348,6 +348,8 @@ function show(id, n) {
   z.setAttribute("aria-label", "Enlarge screenshot: " + s.label);
   card.querySelector("[data-cap]").textContent = s.label;
   [].forEach.call(card.querySelectorAll(".thumbs button"), function (b, k) { b.setAttribute("aria-current", k === n ? "true" : "false"); });
+  var st = card.querySelector(".thumbs"), on = st.querySelectorAll("button")[n].getBoundingClientRect(), box = st.getBoundingClientRect();
+  if (on.left < box.left + 10) st.scrollLeft -= box.left + 10 - on.left; else if (on.right > box.right - 10) st.scrollLeft += on.right - box.right + 10;
   if (lbId === id) fillLb();
 }
 function fillLb() {
