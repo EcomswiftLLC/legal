@@ -372,6 +372,13 @@
     var l = document.createElement("link"); l.id = "es-svc-css"; l.rel = "stylesheet"; l.href = BASE + "svc.css?v=" + VER; document.head.appendChild(l);
     if (!document.getElementById("es-svc-font")) { var f = document.createElement("link"); f.id = "es-svc-font"; f.rel = "stylesheet"; f.href = "https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700&display=swap"; document.head.appendChild(f); }
   }
+  /* Show the drawn page only once its stylesheet is in, so visitors never see it unstyled and then jump. */
+  function whenCss(done) {
+    var l = document.getElementById("es-svc-css");
+    if (!l || l.sheet) { done(); return; }
+    var fired = false, f = function () { if (!fired) { fired = true; done(); } };
+    l.addEventListener("load", f); l.addEventListener("error", f); setTimeout(f, 4000);
+  }
   function boot(d, slug) {
     D = d; D.slug = slug; mountedSlug = slug;
     var saved = jget(RK, {});
@@ -379,7 +386,12 @@
     ensureCss();
     if (!takeover()) { mountedSlug = ""; return; }
     render(); ld(); seoMeta();
-    document.documentElement.classList.add("es-svc-page"); var pe = document.getElementById("es-pre"); if (pe) pe.remove();
+    var held = [root, ui];
+    held.forEach(function (n) { if (n) n.style.visibility = "hidden"; });
+    whenCss(function () {
+      held.forEach(function (n) { if (n) n.style.visibility = ""; });
+      document.documentElement.classList.add("es-svc-page"); var pe = document.getElementById("es-pre"); if (pe) pe.remove();
+    });
   }
   function mount() {
     var slug = slugNow(); if (!slug) return;

@@ -13,7 +13,7 @@ try{var __sm=/^\/service\/([a-z0-9-]+)\/?$/i.exec(location.pathname);
   if(!__ps.isConnected){document.head.appendChild(__ps);setTimeout(function(){var e=document.getElementById('es-pre');if(e)e.remove()},5000)}
   var __pl=document.createElement('link');__pl.rel='preload';__pl.as='fetch';__pl.crossOrigin='anonymous';__pl.href='https://ecomswiftllc.github.io/legal/home/svc/'+__sm[1].toLowerCase()+'.json?v=15';document.head.appendChild(__pl);
   if(!document.getElementById('es-svc-css')){var __cl=document.createElement('link');__cl.id='es-svc-css';__cl.rel='stylesheet';__cl.href='https://ecomswiftllc.github.io/legal/home/svc.css?v=15';document.head.appendChild(__cl)}
-  if(!window.__esSvcL){window.__esSvcL=1;var __ss=document.createElement('script');__ss.src='https://ecomswiftllc.github.io/legal/home/svc.js?v=17';__ss.async=true;document.head.appendChild(__ss)}
+  if(!window.__esSvcL){window.__esSvcL=1;var __ss=document.createElement('script');__ss.src='https://ecomswiftllc.github.io/legal/home/svc.js?v=18';__ss.async=true;document.head.appendChild(__ss)}
  }}catch(e){}
 /* /process: hide the native text until the renderer has drawn, and start loading it right away. */
 try{if(/^\/process\/?$/i.test(location.pathname)){
@@ -80,7 +80,7 @@ if(!window.__esNav){window.__esNav=1;
  try{new MutationObserver(function(){clearTimeout(window.__esNavT);window.__esNavT=setTimeout(sync,120)}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
  addEventListener('popstate',sync)}
 function mount(){
- if(!window.__esSkinL){window.__esSkinL=1;var sk=document.createElement('script');sk.src='https://ecomswiftllc.github.io/legal/home/glass-skin.js?v=16';sk.defer=true;document.head.appendChild(sk)}
+ if(!window.__esSkinL){window.__esSkinL=1;var sk=document.createElement('script');sk.src='https://ecomswiftllc.github.io/legal/home/glass-skin.js?v=17';sk.defer=true;document.head.appendChild(sk)}
  if(!document.getElementById('es-font')){var l=document.createElement('link');l.id='es-font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap';document.head.appendChild(l)}
  var st=document.createElement('style');st.id='es-nav-style';st.textContent='#SITE_HEADER{visibility:hidden!important}#PAGES_CONTAINER{padding-top:56px}@media(max-width:700px){#PAGES_CONTAINER{padding-top:76px}}#es-nav-host{position:fixed;top:0;left:0;right:0;z-index:2147483000;pointer-events:none}';document.head.appendChild(st);
  var host=document.createElement('div');host.id='es-nav-host';document.body.insertBefore(host,document.body.firstChild);
