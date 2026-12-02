@@ -3,7 +3,8 @@
 /* Ecom Swift LLC - /shopify-themes shop page. The native Wix page holds the same copy as real text for search engines; this script draws the page. */
 if (window.__esThemes) return;
 var P = location.pathname.replace(/\/+$/, "").toLowerCase();
-if (P !== "/shopify-themes") return;
+var PRE = /^\/product-page\/(footlight|ourlet|vyvora|luxora)-shopify-theme$/;
+if (P !== "/shopify-themes" && !PRE.test(P)) return;
 window.__esThemes = 1;
 var VER = 2;
 var IMG = "https://ecomswiftllc.github.io/legal/home/themes/";
@@ -437,6 +438,128 @@ function ensureAssets() {
   if (!document.getElementById("es-proc-font")) { var f = document.createElement("link"); f.id = "es-proc-font"; f.rel = "stylesheet"; f.href = "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap"; document.head.appendChild(f); }
   if (!document.getElementById("es-themes-font")) { var g = document.createElement("link"); g.id = "es-themes-font"; g.rel = "stylesheet"; g.href = "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Cormorant+Garamond:wght@600&family=Bricolage+Grotesque:wght@800&family=Playfair+Display:wght@500&display=swap"; document.head.appendChild(g); }
 }
+/* Theme product pages: demo access under the description, questions under the payment buttons, other themes below, and no app promo section there. */
+var PCSS = [
+  ":host{display:block;position:relative;z-index:1;width:100%;min-width:0;--ink:#14120E;--ink2:#3A362D;--muted:#5E584B;--line:#E7E3D9;--line2:#D6D0C1;--gold-ink:#7A5A12;--gold-soft:#F8F2E3;--head:\"Schibsted Grotesk\",\"Segoe UI\",system-ui,sans-serif;--body:\"Hanken Grotesk\",\"Segoe UI\",system-ui,sans-serif;color-scheme:light}",
+  "*{box-sizing:border-box}",
+  ".p{font:400 15px/1.55 var(--body);color:var(--ink);text-align:left;-webkit-font-smoothing:antialiased;container-type:inline-size}",
+  "h2{margin:0;font:700 22px/1.2 var(--head);letter-spacing:-.025em}h3{margin:0}",
+  "a{color:inherit}",
+  ":focus-visible{outline:2px solid var(--gold-ink);outline-offset:2px}",
+  ".sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
+  ".demo{margin:14px 0 4px;border:1px solid var(--line2);border-radius:12px;background:var(--gold-soft);padding:12px 16px;display:grid;gap:6px}",
+  ".demo p{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:32px;font-weight:700;font-size:16px;overflow-wrap:anywhere}",
+  ".demo a{display:inline-flex;align-items:center;min-height:32px;text-decoration:underline;text-underline-offset:4px}",
+  ".copy{margin-left:auto;min-height:32px;padding:0 14px;border-radius:999px;border:1px solid #8B8576;background:#fff;font:600 13px/1 var(--body);color:var(--ink);cursor:pointer}.copy:hover{border-color:var(--ink)}",
+  "@media (pointer:coarse){.copy,.demo a,.demo p{min-height:44px}}",
+  ".faq{margin-top:22px}.faq h2{font-size:19px;padding-bottom:8px;border-bottom:1px solid var(--line2)}",
+  ".faq details{border-bottom:1px solid var(--line)}",
+  ".faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:48px;padding:10px 2px;font-weight:600;font-size:15px;line-height:1.35}",
+  ".faq summary::-webkit-details-marker{display:none}",
+  ".faq summary::after{content:\"\";flex:none;width:7px;height:7px;margin:-4px 4px 0 0;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg)}",
+  ".faq details[open] summary::after{margin-top:3px;transform:rotate(225deg)}",
+  ".faq details p{margin:0;padding:0 2px 14px;color:var(--ink2);font-size:14.5px}",
+  ".faq details a{text-underline-offset:3px}",
+  ".rw{padding:24px 20px 0}.rel{max-width:890px;margin:0 auto;padding:30px 0 48px;border-top:1px solid var(--line2)}",
+  ".rh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;margin-bottom:16px}",
+  ".rh a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}",
+  ".rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}",
+  "@container (max-width:680px){.rg{grid-template-columns:minmax(0,1fr)}}",
+  ".c{display:flex;flex-direction:column;height:100%;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#fff}",
+  ".v{display:block;aspect-ratio:4/3;overflow:hidden;background:#E9DECB}.v.dark{background:#2A1D16}.v.volt{background:#C8F032}",
+  ".v img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}",
+  ".cb{display:flex;flex-direction:column;gap:3px;flex:1;padding:12px 14px 14px}",
+  ".nm{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}",
+  ".nm h3{font-size:25px;line-height:1.15}",
+  ".f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500}.f-vyvora{font-family:\"Bricolage Grotesque\",sans-serif;font-weight:800;letter-spacing:-.045em}",
+  ".pr{font:700 15px var(--head)}",
+  ".ni{margin:0 0 10px;color:var(--muted);font-size:14px}",
+  ".acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}",
+  ".btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #000;background:#000;color:#fff;font:600 14px/1 var(--body);text-decoration:none;white-space:nowrap}.btn:hover{background:#2B2820}",
+  ".btn.g{background:#fff;color:#000;border-color:#8B8576}.btn.g:hover{background:var(--gold-soft);border-color:#000}",
+  ".dp{margin:10px 0 0;font-size:13.5px;color:var(--ink2)}"
+].join("");
+function demoHtml(t) {
+  if (!t.demo) return "";
+  var shown = t.demo.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  return '<div class="p"><div class="demo" role="group" aria-label="' + esc(t.name) + ' demo store access">' +
+    '<p>Demo store: <a href="' + esc(t.demo.url) + '" target="_blank" rel="noopener">' + esc(shown) + '<span class="sr"> (opens in a new tab)</span></a></p>' +
+    (t.demo.password ? "<p>Demo password: <span>" + esc(t.demo.password) + '</span><button type="button" class="copy">Copy password</button></p><span class="sr" role="status"></span>' : "") + "</div></div>";
+}
+function faqHtml(t) {
+  var q = [
+    ["What do I get after checkout?", "A download link on the confirmation page and by email. The zip holds the theme file, an install guide and the license."],
+    ["How do I install the theme?", "In your Shopify admin open Online Store, Themes, Add theme, then Upload zip file and choose the theme file from the zip. Customize it unpublished, then publish."],
+    ["Which Shopify plans can use it?", "Any plan that lets you upload a theme. " + t.name + " uses Online Store 2.0, the current Shopify theme architecture."],
+    ["Can I use it on more than one store?", "One license covers one Shopify store. If you build for clients, buy one license for each client store."],
+    ["Are upgrades and support included?", "Yes. Upgrades are free and lifetime support is included. We answer within 2 business days and help with installing the theme, its settings and bugs in the theme. Custom design, code changes and adding your products are paid services. For the latest zip, write to support@ecomswiftllc.com."],
+    ["Are the demo photos and products included?", "No. The demo store uses sample photography and products. You get the theme with starter layouts that you fill with your own content."]
+  ].map(function (x) { return [x[0], esc(x[1])]; });
+  q.push(["What if the theme is not right for me?", 'Refunds follow our <a href="/refund-policy">refund policy</a>.']);
+  if (t.docs) q.push(["Where is the documentation?", '<a href="' + esc(t.docs) + '">Read the ' + esc(t.name) + " documentation</a>. It lists every section and setting."]);
+  return '<div class="p"><section class="faq" aria-labelledby="fq"><h2 id="fq">Frequently asked questions</h2>' + q.map(function (x) { return "<details><summary>" + esc(x[0]) + "</summary><p>" + x[1] + "</p></details>"; }).join("") + "</section></div>";
+}
+function relHtml(t) {
+  var cards = DATA.themes.filter(function (o) { return o.id !== t.id; }).map(function (o) {
+    var a = o.gallery[0];
+    return '<li><article class="c"><a class="v ' + o.stage + '" href="' + esc(o.buy) + '" tabindex="-1" aria-hidden="true"><img src="' + IMG + a.src + '" width="' + a.w + '" height="' + a.h + '" alt="" loading="lazy" decoding="async"></a>' +
+      '<div class="cb"><div class="nm"><h3 class="f-' + o.font + '">' + esc(o.name) + '</h3><span class="pr">$' + esc(o.price) + '</span></div><p class="ni">' + esc(o.niche) + "</p>" +
+      '<div class="acts"><a class="btn" href="' + esc(o.buy) + '">View theme<span class="sr"> ' + esc(o.name) + "</span></a>" +
+      (o.demo ? '<a class="btn g" href="' + esc(o.demo.url) + '" target="_blank" rel="noopener">See demo<span class="sr"> of ' + esc(o.name) + " (opens in a new tab)</span></a>" : "") +
+      "</div>" + (o.demo && o.demo.password ? '<p class="dp">Demo password: <b>' + esc(o.demo.password) + "</b></p>" : "") + "</div></article></li>";
+  }).join("");
+  return '<div class="p rw"><section class="rel" aria-labelledby="rt"><div class="rh"><h2 id="rt">You may also like</h2><a href="/shopify-themes">See all Shopify themes</a></div><ul class="rg">' + cards + "</ul></section></div>";
+}
+function productPage() {
+  var made = {}, curId = null, timer = 0;
+  if (!document.getElementById("es-tp-hide")) {
+    var st = document.createElement("style"); st.id = "es-tp-hide";
+    st.textContent = "html.es-theme-product #comp-mjg51sco,html.es-theme-product [data-es-promo]{display:none!important}";
+    document.head.appendChild(st);
+  }
+  function make(key, html) {
+    var h = document.createElement("div"); h.id = "es-tp-" + key;
+    h.attachShadow({ mode: "open" }).innerHTML = "<style>" + PCSS + "</style>" + html;
+    return h;
+  }
+  function bindCopy(h, t) {
+    var b = h.shadowRoot.querySelector(".copy"); if (!b) return;
+    var s = h.shadowRoot.querySelector("[role=status]");
+    function say(label) { b.textContent = label; s.textContent = label; setTimeout(function () { b.textContent = "Copy password"; s.textContent = ""; }, 2500); }
+    b.addEventListener("click", function () {
+      if (!navigator.clipboard) { say("Select and copy"); return; }
+      navigator.clipboard.writeText(t.demo.password).then(function () { say("Copied"); }, function () { say("Select and copy"); });
+    });
+  }
+  function tick() {
+    timer = 0;
+    var m = PRE.exec(location.pathname.replace(/\/+$/, "").toLowerCase()), t = m && byId(m[1]), de = document.documentElement, k;
+    if (!t || curId !== t.id) { for (k in made) made[k].remove(); made = {}; curId = null; }
+    if (!t) { if (de.classList.contains("es-theme-product")) de.classList.remove("es-theme-product"); return; }
+    if (!de.classList.contains("es-theme-product")) de.classList.add("es-theme-product");
+    if (!curId) { curId = t.id; made.demo = make("demo", demoHtml(t)); made.faq = make("faq", faqHtml(t)); made.rel = make("rel", relHtml(t)); bindCopy(made.demo, t); }
+    if (!document.getElementById("comp-mjg51sco")) {
+      [].forEach.call(document.querySelectorAll("#PAGES_CONTAINER section:not([data-es-promo])"), function (s) {
+        if (/Want to Boost Sales/.test(s.textContent) && !s.querySelector('[data-hook="product-page"]')) s.setAttribute("data-es-promo", "1");
+      });
+    }
+    var desc = document.querySelector('[data-hook="description-wrapper"]') || document.querySelector('[data-hook="description"]');
+    var price = document.querySelector('[data-hook="product-prices-wrapper"]') || document.querySelector('[data-hook="product-title"]');
+    if (!desc || !price) return;
+    var left = desc.closest("section") || desc.parentNode, right = price.closest("section") || price.parentNode;
+    if (!made.demo.isConnected) left.appendChild(made.demo);
+    if (!made.faq.isConnected) right.appendChild(made.faq);
+    if (!made.rel.isConnected) {
+      /* inside the page section that holds the product, so it sits directly under it */
+      var box = desc.closest('section[id^="comp-"]') || document.querySelector("#PAGES_CONTAINER");
+      if (box) box.appendChild(made.rel);
+    }
+  }
+  function later() { if (!timer) timer = setTimeout(tick, 80); }
+  ensureAssets();
+  new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tick); else tick();
+}
 var done = false;
 function ready() {
   ensureAssets();
@@ -456,6 +579,10 @@ function again() {
   if (!host.isConnected) sp.appendChild(host);
   [].forEach.call(sp.children, function (c) { if (c !== host && c.getAttribute("aria-hidden") !== "true") takeover(); });
 }
-try { new MutationObserver(again).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) { /* keep the native page usable */ }
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+if (PRE.test(P)) {
+  try { productPage(); } catch (e) { /* keep the native page usable */ }
+} else {
+  try { new MutationObserver(again).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) { /* keep the native page usable */ }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+}
 })();
