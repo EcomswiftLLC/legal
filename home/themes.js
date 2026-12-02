@@ -460,17 +460,13 @@ var PCSS = [
   "a{color:inherit}",
   ":focus-visible{outline:2px solid var(--gold-ink);outline-offset:2px}",
   ".sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
-  ".demo{margin:4px 0 0;border:1px solid var(--line2);border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 10px 28px -18px rgba(20,18,14,.28)}",
-  ".dtop{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:13px;align-items:center;padding:14px 14px 14px 16px}",
-  ".dic{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#14120E;color:#E8CB85}",
-  ".dtx{margin:0}.dtx b{display:block;font:700 17px/1.3 var(--head);letter-spacing:-.015em}.dtx span{display:block;font-size:13px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}",
-  ".view{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#14120E;color:#fff;font:700 14px/1.2 var(--head);text-decoration:none;white-space:nowrap}.view:hover{background:#39342A}",
-  ".dpw{display:flex;align-items:center;gap:10px;padding:7px 14px 7px 16px;border-top:1px solid var(--line);background:var(--gold-soft)}",
-  ".dpw .lb{font-size:13.5px;color:var(--ink2)}",
-  ".pw{padding:3px 12px;border:1px dashed #9C7F3C;border-radius:8px;background:#fff;font:700 15px/1.5 var(--head);letter-spacing:.06em;user-select:all;overflow-wrap:anywhere}",
-  ".copy{display:inline-flex;align-items:center;gap:7px;margin-left:auto;min-height:36px;padding:0 13px;border:0;border-radius:999px;background:transparent;font:700 13.5px/1 var(--body);color:var(--ink);cursor:pointer;white-space:nowrap}.copy:hover{background:#fff}",
-  "@media (pointer:coarse){.copy{min-height:44px}}",
-  "@container (max-width:400px){.dtop{grid-template-columns:40px minmax(0,1fr);gap:10px 11px;padding:12px}.dic{width:40px;height:40px}.dtx b{font-size:16px}.dtx span{font-size:12px}.view{grid-column:1/-1}.dpw{gap:8px;padding:6px 6px 6px 12px}.dpw .lb{font-size:13px}.pw{padding:3px 9px;font-size:14px}.copy{padding:0 10px}}",
+  ".demo{display:flex;align-items:center;gap:8px;margin:4px 0 0;padding:5px;border:1px solid var(--line2);border-radius:999px;background:#fff}",
+  ".dn{padding:0 4px 0 12px;font:700 14px/1.3 var(--head);letter-spacing:-.01em;white-space:nowrap}",
+  ".copy{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;margin-left:auto;min-height:36px;padding:0 13px;border:0;border-radius:999px;background:var(--gold-soft);font:500 13px/1.2 var(--body);color:var(--ink);cursor:pointer;white-space:nowrap}.copy:hover{background:#F1E8CF}",
+  ".copy .cl{color:var(--muted)}.pw{font:700 13.5px/1.2 var(--head);letter-spacing:.05em}.copy svg{flex:none}.copy .ok,.copy.done .cp{display:none}.copy.done .ok{display:block}",
+  ".view{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 16px;border-radius:999px;background:#14120E;color:#fff;font:700 13.5px/1.2 var(--head);text-decoration:none;white-space:nowrap}.view:hover{background:#39342A}",
+  "@media (pointer:coarse){.copy,.view{min-height:40px}}",
+  "@container (max-width:400px){.dn{display:none}.demo{gap:5px}.copy{flex:1 1 auto;gap:5px;padding:0 8px;font-size:12.5px}.pw{font-size:13px;letter-spacing:.02em}.view{margin-left:auto;padding:0 12px;gap:5px;font-size:13px}}",
   ".addon{margin:0 0 8px}.nb{font-style:normal;white-space:nowrap}",
   ".box{border:1px solid var(--line2);border-radius:10px;background:#fff;overflow:hidden}.box.on{border-color:var(--gold-ink)}",
   ".row{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:36px;padding:6px 10px;cursor:pointer}.row+.row{border-top:1px solid var(--line)}.row:hover{background:#FCFAF4}.row.on{background:var(--gold-soft)}",
@@ -522,17 +518,16 @@ var PCSS = [
   ".btn.g{background:#fff;color:#000;border-color:#8B8576}.btn.g:hover{background:var(--gold-soft);border-color:#000}",
   ".dp{margin:10px 0 0;font-size:13.5px;color:var(--ink2)}"
 ].join("");
-var I_SCREEN = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8.5 21h7M12 17v4"/></svg>';
-var I_OUT = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-var I_COPY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>';
+var I_OUT = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+var I_COPY = '<svg class="cp" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>' +
+  '<svg class="ok" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4 10-11"/></svg>';
 function demoHtml(t) {
   if (!t.demo) return "";
-  var n = esc(t.name), shown = t.demo.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-  return '<div class="p"><div class="demo" role="group" aria-label="' + n + ' demo store">' +
-    '<div class="dtop"><span class="dic">' + I_SCREEN + '</span><p class="dtx"><b>Try ' + n + ' live</b><span>' + esc(shown) + '</span></p>' +
-    '<a class="view" href="' + esc(t.demo.url) + '" target="_blank" rel="noopener">Open demo store' + I_OUT + '<span class="sr"> (opens in a new tab)</span></a></div>' +
-    (t.demo.password ? '<div class="dpw"><span class="lb">Password</span><b class="pw">' + esc(t.demo.password) + '</b><button type="button" class="copy">' + I_COPY + '<span class="cl">Copy</span><span class="sr"> password</span></button></div><span class="sr say" role="status"></span>' : "") +
-    "</div></div>";
+  var n = esc(t.name);
+  return '<div class="p"><div class="demo" role="group" aria-label="' + n + ' demo store"><span class="dn">Live demo</span>' +
+    (t.demo.password ? '<button type="button" class="copy" title="Copy password"><span class="cl">Password</span> <b class="pw">' + esc(t.demo.password) + "</b>" + I_COPY + '<span class="sr">, copy</span></button>' : "") +
+    '<a class="view" href="' + esc(t.demo.url) + '" target="_blank" rel="noopener">Open demo' + I_OUT + '<span class="sr"> store (opens in a new tab)</span></a>' +
+    "</div>" + (t.demo.password ? '<span class="sr say" role="status"></span>' : "") + "</div>";
 }
 function offerHtml(t) {
   if (!SETUP[t.id]) return "";
@@ -601,10 +596,10 @@ function productPage() {
   function bindCopy(h, t) {
     var b = h.shadowRoot.querySelector(".copy"); if (!b) return;
     var s = h.shadowRoot.querySelector("[role=status]"), l = b.querySelector(".cl"), wait = 0;
-    function say(label, spoken) { l.textContent = label; s.textContent = spoken; clearTimeout(wait); wait = setTimeout(function () { l.textContent = "Copy"; s.textContent = ""; }, 2500); }
+    function say(label, spoken, ok) { l.textContent = label; s.textContent = spoken; b.classList.toggle("done", !!ok); clearTimeout(wait); wait = setTimeout(function () { l.textContent = "Password"; s.textContent = ""; b.classList.remove("done"); }, 2500); }
     b.addEventListener("click", function () {
-      if (!navigator.clipboard) { say("Select it", "Select the password and copy it."); return; }
-      navigator.clipboard.writeText(t.demo.password).then(function () { say("Copied", "Password copied."); }, function () { say("Select it", "Select the password and copy it."); });
+      if (!navigator.clipboard) { say("Type it", "Copy did not work. Type the password into the demo store."); return; }
+      navigator.clipboard.writeText(t.demo.password).then(function () { say("Copied", "Password copied.", true); }, function () { say("Type it", "Copy did not work. Type the password into the demo store."); });
     });
   }
   function bindOffer(h, t) {
