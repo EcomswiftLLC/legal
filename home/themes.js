@@ -15,7 +15,7 @@ var DATA = {
   kicker: "Shopify themes",
   h1: "Shopify themes for fashion, apparel and jewelry stores",
   sub: "Four original Online Store 2.0 themes from Ecom Swift LLC. Each costs $49.99 once. You get the theme file straight after checkout and upload it to your own Shopify store.",
-  quick: ["$49.99 per theme, paid once", "Download straight after checkout", "One license covers one store"],
+  quick: ["$49.99 per theme, paid once", "Download straight after checkout", "One license covers one store", "Free upgrades & lifetime support"],
   themes: [
     {
       id: "footlight", name: "Footlight", font: "footlight", price: "49.99",
@@ -171,10 +171,10 @@ var DATA = {
     ["Which Shopify plans can use these themes?", "Any plan that lets you upload a theme. All four use Online Store 2.0, the current Shopify theme architecture."],
     ["Are the photos and products in the screenshots included?", "No. The screenshots come from demo stores with sample photography and products. You get the theme itself, with starter layouts that you fill with your own content."],
     ["Can I use one theme on more than one store?", "One license covers one Shopify store. If you build for clients, buy one license for each client store."],
-    ["Does support come with the price?", "Yes. We answer within 2 business days and help with installing the theme, its settings and bugs in the theme. Custom design, code changes and adding your products are paid services."],
+    ["Does support come with the price?", "Yes. Lifetime support is included. We answer within 2 business days and help with installing the theme, its settings and bugs in the theme. Custom design, code changes and adding your products are paid services."],
     ["Can I see more before I buy?", "Every theme card has a screenshot gallery, and themes with a live demo store show a See demo button. Each theme also has full documentation that lists every section and setting. If you have a question, write to support@ecomswiftllc.com."],
     ["What if the theme is not right for me?", "Refunds follow our refund policy at www.ecomswiftllc.com/refund-policy."],
-    ["Will I get updates?", "If we fix a confirmed bug, ask support and we send you the latest zip."]
+    ["Will I get upgrades?", "Yes, upgrades are free. Write to support@ecomswiftllc.com and we send you the latest zip."]
   ],
   cta: { h2: "Want the theme installed and customized for you?", p: "We install themes, set them up with your products and adjust the design to your brand.", btn: "See theme setup services", href: "/service/shopify-theme-edits" },
   foot: "Prices are in US dollars and are one-time. Screenshots show demo stores with sample content. Shopify is a trademark of Shopify Inc.; these themes are made by Ecom Swift LLC and are not endorsed by Shopify."
@@ -367,6 +367,12 @@ function openDetails(id) {
 function bind() {
   if (!R) return;
   var dlg = R.querySelector("dialog.lb");
+  /* a dropped connection leaves a screenshot broken: ask for it once more */
+  R.addEventListener("error", function (e) {
+    var im = e.target; if (!im || im.tagName !== "IMG") return;
+    var u = im.getAttribute("src") || ""; if (!u || u.indexOf("?retry") > -1) return;
+    setTimeout(function () { if (im.getAttribute("src") === u) im.src = u + "?retry=1"; }, 1200);
+  }, true);
   R.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target : null; if (!t) return;
     var b;
