@@ -523,7 +523,7 @@ function offerHtml(t) {
     '<h2 id="oh">We design your store like the ' + n + " demo</h2>" +
     '<p class="cost"><b><span class="sr">Setup offer price </span>+$49.99</b><s><span class="sr">Regular price </span>$299</s><em>Save $249</em></p>' +
     '<ul class="inc"><li>We install ' + n + " on your Shopify store</li><li>Home, collection and product pages laid out like the demo</li><li>Your logo, colors and menus added</li></ul>" +
-    '<label class="nostore"><input type="checkbox" aria-labelledby="nsl" aria-describedby="nsd"><span><b id="nsl">I don\u2019t have a store yet, develop one for me</b><span id="nsd">We build your Shopify store from scratch and add the theme to it. Same price.</span></span></label>' +
+    '<label class="nostore"><input type="checkbox" aria-labelledby="nsl" aria-describedby="nsd"><span><b id="nsl">I don\u2019t have a store yet, develop one for me</b><span id="nsd">We build your Shopify store from scratch and add the theme to it. Included in the $49.99.</span></span></label>' +
     '<p class="sum"><span>' + n + " theme $" + esc(t.price) + ' + setup $49.99</span><strong>Total $99.98</strong></p>' +
     '<a class="go" href="' + PL + o.have + '" data-have="' + PL + o.have + '" data-build="' + PL + o.build + '">Buy theme + setup for $99.98</a>' +
     '<p class="fine">Your Shopify plan is paid to Shopify. Adding products and paid apps are not included. Only want the theme file? Use Buy Now for $' + esc(t.price) + ".</p></section>";
