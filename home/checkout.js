@@ -93,7 +93,9 @@ function kind(){
 function row(i,b,sp){return '<li>'+i+'<div><b>'+b+'</b><span>'+sp+'</span></div></li>'}
 function trust(){
  var k=kind(),w=WHAT[k];
- var box=document.querySelector(h('CheckoutAppDataHook.twoColumnViewSummary'))||document.querySelector(h('CheckoutAppDataHook.mainSection'));
+ /* on two columns they live inside Wix's sticky summary, so they stay put under the total while the form scrolls */
+ var col=document.querySelector(h('CheckoutAppDataHook.twoColumnViewSummary'));
+ var box=col?(col.querySelector(h('CheckoutAppDataHook.summary'))||col):document.querySelector(h('CheckoutAppDataHook.mainSection'));
  var u=document.getElementById('es-co-trust');
  if(!box){return}
  if(!u){u=document.createElement('ul');u.id='es-co-trust';u.setAttribute('aria-label','Before you pay')}
