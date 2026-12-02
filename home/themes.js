@@ -442,14 +442,16 @@ function ensureAssets() {
   if (!document.getElementById("es-themes-font")) { var g = document.createElement("link"); g.id = "es-themes-font"; g.rel = "stylesheet"; g.href = "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Cormorant+Garamond:wght@600&family=Bricolage+Grotesque:wght@800&family=Playfair+Display:wght@500&display=swap"; document.head.appendChild(g); }
 }
 /* Theme product pages: demo access under the description, questions under the payment buttons, other themes below, and no app promo section there. */
-/* Setup offer: one Wix payment link per theme, with and without an existing store. Each charges theme $49.99 + setup $49.99. */
-var PL = "https://www.ecomswiftllc.com/_paylink/";
-var SETUP = {
-  footlight: { have: "_LN9YEGtjQS8", build: "_koOJR5XpP2d" },
-  ourlet: { have: "5DpaCq3qa7u-", build: "kw7tOksNuagl" },
-  vyvora: { have: "fwR_oWWQfBB5", build: "ORveen-Y3Q_i" },
-  luxora: { have: "kTKkxcs1lA46", build: "iSJ6AhOF4lbN" }
-};
+/* Setup offer: the themes that have it. The site's checkout service (post_themeSetup in the Wix backend) puts the theme,
+   with its download, and the $49.99 setup fee on one order, with the buyer's email and WhatsApp number. */
+var SETUP = { footlight: 1, ourlet: 1, vyvora: 1, luxora: 1 };
+function startCheckout(t, fresh, email, whatsapp) {
+  var ctl = window.AbortController ? new AbortController() : null, timer = ctl && setTimeout(function () { ctl.abort(); }, 25000);
+  function stop() { if (timer) clearTimeout(timer); }
+  return fetch("/_functions/themeSetup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ theme: t.id, newStore: fresh, email: email, whatsapp: whatsapp }), signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (j) { stop(); return j && j.checkoutUrl ? j.checkoutUrl : Promise.reject("empty"); }, function (e) { stop(); return Promise.reject(e); });
+}
 var PCSS = [
   ":host{display:block;position:relative;z-index:1;width:100%;min-width:0;--ink:#14120E;--ink2:#3A362D;--muted:#5E584B;--line:#E7E3D9;--line2:#D6D0C1;--gold-ink:#7A5A12;--gold-soft:#F8F2E3;--head:\"Schibsted Grotesk\",\"Segoe UI\",system-ui,sans-serif;--body:\"Hanken Grotesk\",\"Segoe UI\",system-ui,sans-serif;color-scheme:light}",
   "*{box-sizing:border-box}",
@@ -459,20 +461,30 @@ var PCSS = [
   ":focus-visible{outline:2px solid var(--gold-ink);outline-offset:2px}",
   ".sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
   ".demo{margin:14px 0 0;border:1px solid var(--line2);border-radius:14px;background:var(--gold-soft);padding:12px 18px 14px;display:grid;gap:4px}",
-  ".of{margin:10px 0 4px;border-radius:14px;background:#14120E;color:#F5F1E6;padding:18px 18px 16px;display:grid;gap:12px}",
-  ".of h2{font-size:21px;color:#F5F1E6;text-wrap:balance}",
-  ".of :focus-visible{outline-color:#DDB85F}",
-  ".cost{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0}.cost b{font:700 34px/1 var(--head);letter-spacing:-.035em;color:#DDB85F}.cost s{font-size:19px;color:#B9B09B}.cost em{font-style:normal;font-weight:700;font-size:13px;line-height:1;padding:6px 10px;border-radius:999px;background:#DDB85F;color:#14120E;align-self:center}",
-  ".inc{display:grid;gap:7px;margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.45}",
-  ".inc li{display:grid;grid-template-columns:16px 1fr;gap:10px}.inc li::before{content:\"\";width:5px;height:10px;margin:3px 0 0 4px;border-right:2px solid #DDB85F;border-bottom:2px solid #DDB85F;transform:rotate(45deg)}",
-  ".nostore{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;border:1px solid #7A735F;border-radius:12px;padding:12px 14px;cursor:pointer}.nostore:hover{border-color:#DDB85F}",
-  ".nostore input{width:22px;height:22px;margin:0;accent-color:#DDB85F;cursor:pointer}",
-  ".nostore b{display:block;font-size:15.5px;line-height:1.4}.nostore span span{display:block;font-size:13.5px;line-height:1.45;color:#CFC7B3;margin-top:2px}",
-  ".nostore.on{border-color:#DDB85F;background:#262116}",
-  ".sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;margin:0;padding-top:12px;border-top:1px solid #3A3528;font-size:14px;color:#CFC7B3}.sum strong{font:700 18px/1.2 var(--head);color:#F5F1E6}",
-  ".go{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:10px 18px;border-radius:999px;background:#DDB85F;color:#14120E;font:700 16px/1.3 var(--head);text-decoration:none}.go:hover{background:#E8C676}",
-  ".fine{margin:0;font-size:12.5px;line-height:1.5;color:#B9B09B}",
-  ".jumpo{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;margin-top:14px;padding:9px 16px;border:1px solid #C9AE6B;border-radius:14px;background:var(--gold-soft);color:var(--ink);font:600 14px/1.4 var(--body);text-align:left;cursor:pointer}.jumpo:hover{border-color:var(--ink)}.jumpo s{color:var(--muted);font-weight:400}.jumpo u{flex:none;text-underline-offset:4px;font-weight:700}",
+  ".addon{margin:0 0 8px}.nb{font-style:normal;white-space:nowrap}",
+  ".box{border:1px solid var(--line2);border-radius:10px;background:#fff;overflow:hidden}.box.on{border-color:var(--gold-ink)}",
+  ".row{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:36px;padding:6px 10px;cursor:pointer}.row+.row{border-top:1px solid var(--line)}.row:hover{background:#FCFAF4}.row.on{background:var(--gold-soft)}",
+  ".row input{width:16px;height:16px;margin:0;accent-color:#14120E;cursor:pointer}",
+  ".tx{font-weight:600;font-size:12.5px;line-height:1.35;text-wrap:balance}",
+  ".am{display:flex;align-items:baseline;gap:6px;white-space:nowrap;font-size:12px;line-height:1.35}.am strong{font:700 12.5px/1.35 var(--head)}.am s{color:var(--muted)}",
+  ".act{margin:8px 0 14px}.act[hidden]{display:none}",
+  ".go{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:42px;padding:8px 14px;border:0;border-radius:999px;background:#000;color:#fff;font:700 14px/1.3 var(--head);cursor:pointer}.go:hover{background:#2B2820}",
+  "@media (pointer:coarse){.row{min-height:40px}.go{min-height:44px}}",
+  "dialog{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:0;border:1px solid var(--line2);border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(20,18,14,.35)}",
+  "dialog::backdrop{background:rgba(20,18,14,.62)}",
+  "dialog form{display:grid;gap:14px;margin:0;padding:22px 22px 20px;font:400 15px/1.5 var(--body);text-align:left}",
+  ".dh{display:grid;grid-template-columns:1fr 44px;gap:10px;align-items:start}.dh h2{font-size:21px;line-height:1.25;padding-top:8px}",
+  ".dx{width:44px;height:44px;margin:0 -8px 0 0;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;font:400 26px/1 var(--body)}.dx:hover{background:var(--gold-soft)}",
+  ".pick{display:flex;justify-content:space-between;gap:12px;margin:0;padding:10px 14px;border-radius:12px;background:var(--gold-soft);font-weight:600;font-size:14px;line-height:1.45}.pick strong{flex:none;font-family:var(--head)}",
+  ".fl{display:grid;gap:5px}.fl label{font-weight:700;font-size:14px}",
+  ".fl input{width:100%;min-height:48px;padding:0 14px;border:1px solid #8B8576;border-radius:12px;background:#fff;color:var(--ink);font:500 16px/1.3 var(--body)}",
+  ".fl input[aria-invalid=true]{border:2px solid #A3261B}",
+  ".fl .hint{margin:0;font-size:12.5px;color:var(--muted)}.fl input[aria-invalid=true]~.hint{display:none}.fl .err{margin:0;font-size:13px;font-weight:600;color:#A3261B}.fl .err:empty{display:none}",
+  ".when{margin:0;padding:11px 14px;border:1px solid #C9AE6B;border-radius:12px;font-size:14px;line-height:1.5;color:var(--ink2)}.when b{color:var(--ink)}",
+  ".pay{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:10px 18px;border:0;border-radius:999px;background:#14120E;color:#fff;font:700 16px/1.3 var(--head);cursor:pointer}.pay:hover{background:#2B2820}.pay[aria-busy=true]{cursor:progress;opacity:.75}",
+  ".fail{margin:0;font-size:13.5px;font-weight:600;color:#A3261B}.fail:empty{display:none}",
+  ".priv{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted);text-align:center}.priv a{text-underline-offset:3px}",
+  "@media (max-width:480px){dialog form{gap:11px;padding:16px 16px 14px}.dh h2{font-size:19px}.when{font-size:13px}}",
   ".demo p{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:32px;font-weight:700;font-size:16px;overflow-wrap:anywhere}",
   ".demo a{display:inline-flex;align-items:center;min-height:32px;text-decoration:underline;text-underline-offset:4px}",
   ".copy{margin-left:auto;min-height:32px;padding:0 14px;border-radius:999px;border:1px solid #8B8576;background:#fff;font:600 13px/1 var(--body);color:var(--ink);cursor:pointer}.copy:hover{border-color:var(--ink)}",
@@ -513,24 +525,27 @@ function demoHtml(t) {
       '<p>Demo store: <a href="' + esc(t.demo.url) + '" target="_blank" rel="noopener">' + esc(shown) + '<span class="sr"> (opens in a new tab)</span></a></p>' +
       (t.demo.password ? "<p>Demo password: <span>" + esc(t.demo.password) + '</span><button type="button" class="copy">Copy password</button></p><span class="sr" role="status"></span>' : "") + "</div>";
   }
-  return '<div class="p">' + h + offerHtml(t) + "</div>";
+  return h ? '<div class="p">' + h + "</div>" : "";
 }
 function offerHtml(t) {
-  var o = SETUP[t.id];
-  if (!o) return "";
-  var n = esc(t.name);
-  return '<section class="of" aria-labelledby="oh" tabindex="-1">' +
-    '<h2 id="oh">We design your store like the ' + n + " demo</h2>" +
-    '<p class="cost"><b><span class="sr">Setup offer price </span>+$49.99</b><s><span class="sr">Regular price </span>$299</s><em>Save $249</em></p>' +
-    '<ul class="inc"><li>We install ' + n + " on your Shopify store</li><li>Home, collection and product pages laid out like the demo</li><li>Your logo, colors and menus added</li></ul>" +
-    '<label class="nostore"><input type="checkbox" aria-labelledby="nsl" aria-describedby="nsd"><span><b id="nsl">I don\u2019t have a store yet, develop one for me</b><span id="nsd">We build your Shopify store from scratch and add the theme to it. Included in the $49.99.</span></span></label>' +
-    '<p class="sum"><span>' + n + " theme $" + esc(t.price) + ' + setup $49.99</span><strong>Total $99.98</strong></p>' +
-    '<a class="go" href="' + PL + o.have + '" data-have="' + PL + o.have + '" data-build="' + PL + o.build + '">Buy theme + setup for $99.98</a>' +
-    '<p class="fine">Your Shopify plan is paid to Shopify. Adding products and paid apps are not included. Only want the theme file? Use Buy Now for $' + esc(t.price) + ".</p></section>";
-}
-function teaserHtml(t) {
   if (!SETUP[t.id]) return "";
-  return '<div class="p"><button type="button" class="jumpo"><span>We can set it up like the demo for $49.99 <s><span class="sr">, regular price </span>$299</s></span><u>See offer</u></button></div>';
+  var n = esc(t.name);
+  return '<div class="p"><div class="addon"><div class="box" role="group" aria-label="Add-ons for ' + n + '">' +
+    '<label class="row"><input type="checkbox" id="st" aria-labelledby="stl stp"><span class="tx" id="stl">Set up like the demo</span><span class="am" id="stp"><s><span class="sr">regular price </span>$299</s><strong>+$49.99</strong></span></label>' +
+    '<label class="row"><input type="checkbox" id="nw" aria-labelledby="nwl nwp"><span class="tx" id="nwl">I don’t have a store yet, develop one for me</span><span class="am" id="nwp"><strong>Free</strong></span></label>' +
+    "</div>" +
+    '<div class="act" hidden><button type="button" class="go" aria-haspopup="dialog">Buy theme + setup for $99.98</button></div>' +
+    '<span class="sr say" role="status"></span></div>' +
+    '<dialog aria-labelledby="dt"><form novalidate>' +
+    '<div class="dh"><h2 id="dt">Where should we reach you?</h2><button type="button" class="dx" aria-label="Close">×</button></div>' +
+    '<p class="pick"><span class="what"></span><strong>$99.98</strong></p>' +
+    '<div class="fl"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="eme"><p class="err" id="eme" aria-live="polite"></p></div>' +
+    '<div class="fl"><label for="wa">WhatsApp number</label><input id="wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" required aria-describedby="wah wae"><p class="hint" id="wah">Start with your country code, like <i class="nb">+1 555 123 4567</i>.</p><p class="err" id="wae" aria-live="polite"></p></div>' +
+    '<p class="when"><b>Your store takes <i class="nb">2–3 days</i> to complete.</b> Our team will contact you by email or WhatsApp once it is fully built. Shopify plan, products and paid apps are not included.</p>' +
+    '<button type="submit" class="pay">Continue to payment</button>' +
+    '<p class="fail" role="alert"></p>' +
+    '<p class="priv">We use these details for your order only. <a href="/privacy-policy" target="_blank" rel="noopener">Privacy policy<span class="sr"> (opens in a new tab)</span></a></p>' +
+    "</form></dialog></div>";
 }
 function faqHtml(t) {
   var q = [
@@ -540,8 +555,8 @@ function faqHtml(t) {
     ["Can I use it on more than one store?", "One license covers one Shopify store. If you build for clients, buy one license for each client store."],
     ["Are upgrades and support included?", "Yes. Upgrades are free and lifetime support is included. We answer within 2 business days and help with installing the theme, its settings and bugs in the theme. Custom design, code changes and adding your products are paid services. For the latest zip, write to support@ecomswiftllc.com."],
     ["Are the demo photos and products included?", "No. The demo store uses sample photography and products. You get the theme with starter layouts that you fill with your own content."],
-    ["What happens after I buy the setup?", "We email you to arrange access to your store. We install " + t.name + ", lay out the home, collection and product pages like the demo, and add your logo, colors and menus. Adding products, paid apps and code changes are not part of the setup."],
-    ["What if I do not have a Shopify store yet?", "Tick \u201cI don\u2019t have a store yet, develop one for me\u201d before you buy. We build the store from scratch and add the theme. The store is yours, and you pay Shopify for its plan."]
+    ["What happens after I buy the setup?", "We install " + t.name + ", lay out the home, collection and product pages like the demo, and add your logo, colors and menus. It takes 2\u20133 days, and our team contacts you by email or WhatsApp once your store is complete. If you already have a store, we first ask you for access to it. Adding products, paid apps and code changes are not part of the setup."],
+    ["What if I do not have a Shopify store yet?", "Tick \u201cI don\u2019t have a store yet, develop one for me\u201d above the Buy Now button. We build the store from scratch and add the theme. The store is yours, and you pay Shopify for its plan."]
   ].map(function (x) { return [x[0], esc(x[1])]; });
   q.push(["What if the theme is not right for me?", 'Refunds follow our <a href="/refund-policy">refund policy</a>.']);
   if (t.docs) q.push(["Where is the documentation?", '<a href="' + esc(t.docs) + '">Read the ' + esc(t.name) + " documentation</a>. It lists every section and setting."]);
@@ -565,6 +580,11 @@ function productPage() {
     st.textContent = "html.es-theme-product #comp-mjg51sco,html.es-theme-product #comp-mjhh67z1,html.es-theme-product [data-es-promo]{display:none!important}";
     document.head.appendChild(st);
   }
+  if (!document.getElementById("es-tp-buyoff")) {
+    var bs = document.createElement("style"); bs.id = "es-tp-buyoff";
+    bs.textContent = "html.es-theme-product [data-es-buyoff]{display:none!important}html.es-theme-product #es-tp-offer+*{margin-top:0!important}html.es-theme-product #es-tp-offer+* [data-hook=product-options]{margin-bottom:0!important}";
+    document.head.appendChild(bs);
+  }
   function make(key, html) {
     var h = document.createElement("div"); h.id = "es-tp-" + key;
     h.attachShadow({ mode: "open" }).innerHTML = "<style>" + PCSS + "</style>" + html;
@@ -579,34 +599,67 @@ function productPage() {
       navigator.clipboard.writeText(t.demo.password).then(function () { say("Copied"); }, function () { say("Select and copy"); });
     });
   }
-  function bindOffer(h) {
-    var box = h.shadowRoot.querySelector(".nostore input"), go = h.shadowRoot.querySelector(".go");
-    if (!box || !go) return;
-    function sync() {
-      go.setAttribute("href", go.getAttribute(box.checked ? "data-build" : "data-have"));
-      go.textContent = box.checked ? "Buy theme + new store for $99.98" : "Buy theme + setup for $99.98";
-      box.closest("label").classList.toggle("on", box.checked);
+  function bindOffer(h, t) {
+    var R = h.shadowRoot, st = R.querySelector("#st"), nw = R.querySelector("#nw"), go = R.querySelector(".go"), dlg = R.querySelector("dialog");
+    if (!st || !nw || !go || !dlg) return;
+    var f = dlg.querySelector("form"), em = f.querySelector("#em"), wa = f.querySelector("#wa"), pay = f.querySelector(".pay"), fail = f.querySelector(".fail"), busy = false;
+    function sync(announce) {
+      var on = st.checked;
+      go.textContent = nw.checked ? "Buy theme + new store for $99.98" : "Buy theme + setup for $99.98";
+      R.querySelector(".act").hidden = !on;
+      R.querySelector(".box").classList.toggle("on", on);
+      st.closest("label").classList.toggle("on", on); nw.closest("label").classList.toggle("on", nw.checked);
+      if (announce) R.querySelector(".say").textContent = on ? "Setup added. Total $99.98." : "Setup removed. Theme only, $" + t.price + ".";
+      h.setAttribute("data-on", on ? "1" : "");
+      later();
     }
-    box.addEventListener("change", sync);
-    window.addEventListener("pageshow", sync);
-    sync();
+    function mark(i, msg) { i.setAttribute("aria-invalid", msg ? "true" : "false"); f.querySelector("#" + i.id + "e").textContent = msg; return !msg; }
+    function checkEmail() { var v = em.value.trim(); return mark(em, !v ? "Enter your email address." : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Check the email address, for example name@shop.com."); }
+    function checkPhone() { var v = wa.value.trim(), d = v.replace(/\D/g, "").replace(/^00/, ""); return mark(wa, !v ? "Enter your WhatsApp number." : !/^(\+|00)[\d\s().-]+$/.test(v) ? "Start with your country code, for example +1 555 123 4567." : d.length < 8 || d.length > 17 ? "Check the number, it looks too short or too long." : ""); }
+    function idle() { busy = false; pay.removeAttribute("aria-busy"); pay.textContent = "Continue to payment"; }
+    function close() { if (dlg.open) dlg.close(); }
+    st.addEventListener("change", function () { if (!st.checked) nw.checked = false; sync(true); });
+    nw.addEventListener("change", function () { if (nw.checked) st.checked = true; sync(true); });
+    go.addEventListener("click", function () {
+      dlg.querySelector(".what").textContent = t.name + (nw.checked ? " theme + new store built for you" : " theme + setup like the demo");
+      fail.textContent = ""; idle();
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+      em.focus();
+    });
+    dlg.querySelector(".dx").addEventListener("click", close);
+    var downOut = false;
+    dlg.addEventListener("pointerdown", function (e) { downOut = e.target === dlg; });
+    dlg.addEventListener("click", function (e) { if (downOut && e.target === dlg) close(); });
+    dlg.addEventListener("close", function () { go.focus({ preventScroll: true }); });
+    em.addEventListener("input", function () { if (em.getAttribute("aria-invalid") === "true") checkEmail(); });
+    wa.addEventListener("input", function () { if (wa.getAttribute("aria-invalid") === "true") checkPhone(); });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (busy) return;
+      var a = checkEmail(), b = checkPhone();
+      if (!a || !b) { (a ? wa : em).focus(); return; }
+      busy = true; fail.textContent = ""; pay.setAttribute("aria-busy", "true"); pay.textContent = "Opening checkout…";
+      startCheckout(t, nw.checked, em.value.trim(), wa.value.trim()).then(function (url) { location.href = url; })["catch"](function () {
+        idle(); fail.textContent = "We could not open checkout. Try again, or email support@ecomswiftllc.com.";
+      });
+    });
+    window.addEventListener("pageshow", function () { idle(); sync(false); });
+    sync(false);
   }
-  function bindTeaser(h) {
-    var b = h.shadowRoot.querySelector(".jumpo"); if (!b) return;
-    b.addEventListener("click", function () {
-      var o = made.demo && made.demo.shadowRoot.querySelector(".of"); if (!o) return;
-      var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches;
-      o.focus({ preventScroll: true });
-      o.scrollIntoView({ behavior: rm ? "auto" : "smooth", block: "center" });
+  function buyButtons(col, off) {
+    [].forEach.call(document.querySelectorAll("[data-es-buyoff]"), function (e) { if (!off || e.parentNode !== col) e.removeAttribute("data-es-buyoff"); });
+    if (!off || !col) return;
+    [].forEach.call(col.children, function (c) {
+      if (!/^es-tp-/.test(c.id) && !c.hasAttribute("data-es-buyoff") && c.querySelector('[data-hook="buy-now-button"], iframe')) c.setAttribute("data-es-buyoff", "1");
     });
   }
   function tick() {
     timer = 0;
     var m = PRE.exec(location.pathname.replace(/\/+$/, "").toLowerCase()), t = m && byId(m[1]), de = document.documentElement, k;
-    if (!t || curId !== t.id) { for (k in made) made[k].remove(); made = {}; curId = null; }
+    if (!t || curId !== t.id) { for (k in made) made[k].remove(); made = {}; curId = null; buyButtons(null, false); }
     if (!t) { if (de.classList.contains("es-theme-product")) de.classList.remove("es-theme-product"); return; }
     if (!de.classList.contains("es-theme-product")) de.classList.add("es-theme-product");
-    if (!curId) { curId = t.id; made.demo = make("demo", demoHtml(t)); made.faq = make("faq", faqHtml(t)); made.rel = make("rel", relHtml(t)); made.tease = make("tease", teaserHtml(t)); bindCopy(made.demo, t); bindOffer(made.demo); bindTeaser(made.tease); }
+    if (!curId) { curId = t.id; made.demo = make("demo", demoHtml(t)); made.faq = make("faq", faqHtml(t)); made.rel = make("rel", relHtml(t)); made.offer = make("offer", offerHtml(t)); bindCopy(made.demo, t); bindOffer(made.offer, t); }
     if (!document.getElementById("comp-mjg51sco")) {
       [].forEach.call(document.querySelectorAll("#PAGES_CONTAINER section:not([data-es-promo])"), function (s) {
         if (/Want to Boost Sales/.test(s.textContent) && !s.querySelector('[data-hook="product-page"]')) s.setAttribute("data-es-promo", "1");
@@ -618,21 +671,19 @@ function productPage() {
     var left = desc.closest("section") || desc.parentNode, right = price.closest("section") || price.parentNode;
     if (!made.demo.isConnected) left.appendChild(made.demo);
     if (!made.faq.isConnected) right.appendChild(made.faq);
-    if (!made.tease.isConnected && made.faq.parentNode) made.faq.parentNode.insertBefore(made.tease, made.faq);
+    /* the setup add-on sits directly above the buy buttons */
+    var buy = right.querySelector('[data-hook="buy-now-button"]');
+    while (buy && buy.parentNode !== right) buy = buy.parentNode;
+    if (buy && (made.offer.parentNode !== right || !(made.offer.compareDocumentPosition(buy) & 4))) right.insertBefore(made.offer, buy);
+    buyButtons(right, made.offer.isConnected && made.offer.getAttribute("data-on") === "1");
     if (!made.rel.isConnected) {
       /* inside the page section that holds the product, so it sits directly under it */
       var box = desc.closest('section[id^="comp-"]') || document.querySelector("#PAGES_CONTAINER");
       if (box) box.appendChild(made.rel);
     }
-    /* the shortcut only helps when the offer sits in the other column */
-    if (made.tease.isConnected && made.faq.isConnected && made.demo.isConnected) {
-      var one = Math.abs(made.faq.getBoundingClientRect().left - made.demo.getBoundingClientRect().left) < 40, want = one ? "none" : "block";
-      if (made.tease.style.display !== want) made.tease.style.display = want;
-    }
   }
   function later() { if (!timer) timer = setTimeout(tick, 80); }
   ensureAssets();
-  window.addEventListener("resize", later);
   new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tick); else tick();
 }
