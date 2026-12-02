@@ -213,7 +213,7 @@ var CSS = [
 ".nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.55)}",
 ".nav::after{content:\"\";position:absolute;inset:-6px}.nav:hover{background:#fff}.nav.p{left:8px}.nav.n{right:8px}",
 ".cap{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);background:rgba(20,18,14,.82);color:#fff;font-size:13px;font-weight:600;line-height:1;padding:7px 10px;border-radius:999px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-".thumbs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(40px,1fr);gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--soft)}",
+".thumbs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(40px,1fr);gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--soft)}",
 ".thumbs button{padding:0;height:44px;min-width:0;border:2px solid transparent;border-radius:8px;background:var(--line);overflow:hidden;cursor:pointer;opacity:.78}",
 ".thumbs button:hover{opacity:1}.thumbs button[aria-current=true]{border-color:var(--ink);opacity:1}",
 ".thumbs img{display:block;width:100%;height:100%;object-fit:cover}",
