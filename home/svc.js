@@ -321,11 +321,13 @@
   function ld() {
     var P3 = pk(), th = FORMS[D.req].thing;
     var g = [
-      { "@type": "Service", name: D.h1, serviceType: D.title, description: D.meta, url: location.origin + "/service/" + D.slug, areaServed: "Worldwide", provider: { "@type": "Organization", name: "Ecom Swift LLC", url: "https://www.ecomswiftllc.com" },
+      { "@type": "Service", "@id": location.origin + "/service/" + D.slug + "#service", name: D.h1, serviceType: D.title, description: D.meta, url: location.origin + "/service/" + D.slug, areaServed: "Worldwide", provider: { "@type": "Organization", name: "Ecom Swift LLC", url: "https://www.ecomswiftllc.com" },
         offers: { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: P3[0].price, highPrice: P3[2].price, offerCount: 3, offers: P3.map(function (p) { return { "@type": "Offer", name: D.title + ": " + p.name + " package, delivered in " + p.days + " days", price: p.price, priceCurrency: "USD", availability: "https://schema.org/InStock", url: location.origin + "/service/" + D.slug }; }) } },
       { "@type": "FAQPage", mainEntity: faqs().map(function (f) { return { "@type": "Question", name: f[0], acceptedAnswer: { "@type": "Answer", text: f[1] } }; }) },
       { "@type": "BreadcrumbList", itemListElement: [["Home", "/"], [D.pname, "/" + D.platform], [D.title, "/service/" + D.slug]].map(function (b, i) { return { "@type": "ListItem", position: i + 1, name: b[0], item: location.origin + b[1] }; }) }
     ];
+    /* the server HTML carries a short Service block from the Wix SEO pattern; this fuller one replaces it */
+    [].forEach.call(document.querySelectorAll('script[type="application/ld+json"]:not(#es-svc-ld)'), function (x) { if (x.textContent.indexOf('#service"') > -1) x.parentNode.removeChild(x); });
     var s = document.getElementById("es-svc-ld");
     if (!s) { s = document.createElement("script"); s.type = "application/ld+json"; s.id = "es-svc-ld"; document.head.appendChild(s); }
     s.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": g });
