@@ -3,7 +3,7 @@
 /* Ecom Swift LLC - /shopify-themes shop page. The native Wix page holds the same copy as real text for search engines; this script draws the page. */
 if (window.__esThemes) return;
 var P = location.pathname.replace(/\/+$/, "").toLowerCase();
-var PRE = /^\/product-page\/(footlight|ourlet|vyvora|luxora)-shopify-theme$/;
+var PRE = /^\/product-page\/(footlight|ourlet|vyvora|luxora|velora)-shopify-theme$/;
 if (P !== "/shopify-themes" && !PRE.test(P)) return;
 window.__esThemes = 1;
 var VER = 2;
@@ -15,7 +15,7 @@ var DATA = {
   title: "Shopify themes: premium themes for online stores | Ecom Swift LLC",
   kicker: "Shopify themes",
   h1: "Shopify themes for fashion, apparel and jewelry stores",
-  sub: "Four original Online Store 2.0 themes from Ecom Swift LLC. Each costs $49.99 once. You get the theme file straight after checkout and upload it to your own Shopify store.",
+  sub: "Five original Online Store 2.0 themes from Ecom Swift LLC. Each costs $49.99 once. You get the theme file straight after checkout and upload it to your own Shopify store.",
   quick: ["$49.99 per theme, paid once", "Download straight after checkout", "One license covers one store", "Free upgrades & lifetime support"],
   themes: [
     {
@@ -160,6 +160,41 @@ var DATA = {
         { src: "luxora-product-mobile.jpg", th: "t-luxora-product-mobile.jpg", w: 520, h: 925, label: "Product on a phone", fit: "phone", alt: "Luxora product page on a phone: the header, a solitaire ring photograph with thumbnails, then the title and price." },
         { src: "luxora-mobile.jpg", th: "t-luxora-mobile.jpg", w: 520, h: 925, label: "Home on a phone", fit: "phone", alt: "Luxora home page on a phone: the header with menu, search and bag icons above the jewelry hero." }
       ]
+    },
+    {
+      id: "velora", name: "Velora", font: "velora", price: "49.99",
+      niche: "For fashion stores",
+      title: "Velora Shopify theme for fashion and apparel stores",
+      tagline: "A bold black and ivory theme with serif headlines, category tiles and quantity breaks.",
+      forWho: "Fashion, apparel and accessory brands that want a campaign-style home page, quick shopping from the product grid and quantity offers on the product page.",
+      features: [
+        "Home page sections: full-width hero, category tiles, promise strip, slanted sale banner, best sellers with Add to Cart, lookbook banner, customer reviews and newsletter sign-up",
+        "Product page with image gallery, option picker, size guide, sticky Add to Cart, express checkout buttons, collapsible rows and related products",
+        "Ready for quantity breaks with our free Sleek Bundles app, with a size picker for each item and the discount shown in the cart",
+        "Collection pages with filters and sorting, quick add from product cards, a slide-out cart drawer and search suggestions",
+        "Cart, search, blog and article, contact, wishlist, 404, password and gift card pages, with sign-in through Shopify customer accounts",
+        "Edit, reorder or remove sections in the theme editor. Colors, fonts, logo, menus and social links are settings"
+      ],
+      facts: [["Version", "1.0.0"], ["Fonts", "Playfair Display and Inter"], ["Install guide", "6-page PDF"]],
+      buy: "/product-page/velora-shopify-theme", docs: "",
+      demo: { url: "https://dont-edit6.myshopify.com/", password: "rteimp" },
+      stage: "paper",
+      shots: [{ label: "Velora", desktop: "velora-home.jpg", dw: 1200, dh: 900, mobile: "velora-mobile.jpg", mw: 520, mh: 925,
+        alt: "Velora home page on desktop: a dark hero with a large serif headline beside two models, a cream button and the main menu.",
+        malt: "Velora home page on a phone: the header with menu, search, account and bag icons above the fashion hero." }],
+      gallery: [
+        { src: "velora-devices.jpg", th: "t-velora-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Velora shown on a laptop, a tablet and a phone: the dark fashion hero on each screen, with category tiles on the tablet." },
+        { src: "velora-live-home-hero.jpg", th: "t-velora-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Velora home page on desktop: a dark hero with the serif headline Elevate Your Everyday Style beside two models and a cream Shop the Collection button." },
+        { src: "velora-live-collections.jpg", th: "t-velora-live-collections.jpg", w: 1200, h: 900, label: "Category tiles", alt: "Velora home page row of six category tiles for women, men, shoes, bags, accessories and hats, above a four-item promise strip." },
+        { src: "velora-live-bestsellers.jpg", th: "t-velora-live-bestsellers.jpg", w: 1200, h: 900, label: "Sale and best sellers", alt: "Velora sale banner reading Up to 50% Off above a best sellers row of five products with Add to Cart buttons." },
+        { src: "velora-live-lookbook.jpg", th: "t-velora-live-lookbook.jpg", w: 1200, h: 900, label: "Lookbook and reviews", alt: "Velora lookbook banner reading Get Inspired above three customer review cards." },
+        { src: "velora-live-collection-page.jpg", th: "t-velora-live-collection-page.jpg", w: 1200, h: 900, label: "Collection page", alt: "Velora collection page on desktop: availability and price filters at the left and a product grid with sale and new badges." },
+        { src: "velora-live-product-page.jpg", th: "t-velora-live-product-page.jpg", w: 1200, h: 900, label: "Product page", alt: "Velora product page on desktop: a model photograph with thumbnails beside quantity break tiers and an Add to Cart button." },
+        { src: "velora-live-bundle.jpg", th: "t-velora-live-bundle.jpg", w: 1200, h: 900, label: "Quantity breaks (Sleek Bundles app)", alt: "Quantity break tiers on a Velora product page, added with the Sleek Bundles app, beside the cart drawer showing the discount on three tops." },
+        { src: "velora-live-cart.jpg", th: "t-velora-live-cart.jpg", w: 1200, h: 900, label: "Cart page", alt: "Velora cart page on desktop: three discounted tops with quantity controls and an order summary." },
+        { src: "velora-product-mobile.jpg", th: "t-velora-product-mobile.jpg", w: 520, h: 925, label: "Product on a phone", fit: "phone", alt: "Velora product page on a phone: a size guide link and quantity break tiers with a size picker for each item." },
+        { src: "velora-mobile.jpg", th: "t-velora-mobile.jpg", w: 520, h: 925, label: "Home on a phone", fit: "phone", alt: "Velora home page on a phone: the header with menu, search, account and bag icons above the fashion hero." }
+      ]
     }
   ],
   detailsH2: "What is inside each theme",
@@ -172,7 +207,7 @@ var DATA = {
   ],
   faqH2: "Questions before you buy",
   faq: [
-    ["Which Shopify plans can use these themes?", "Any plan that lets you upload a theme. All four use Online Store 2.0, the current Shopify theme architecture."],
+    ["Which Shopify plans can use these themes?", "Any plan that lets you upload a theme. All five use Online Store 2.0, the current Shopify theme architecture."],
     ["Are the photos and products in the screenshots included?", "No. The screenshots come from demo stores with sample photography and products. You get the theme itself, with starter layouts that you fill with your own content."],
     ["Can I use one theme on more than one store?", "One license covers one Shopify store. If you build for clients, buy one license for each client store."],
     ["Does support come with the price?", "Yes. Lifetime support is included. We answer within 2 business days and help with installing the theme, its settings and bugs in the theme. Custom design, code changes and adding your products are paid services."],
@@ -204,9 +239,9 @@ var CSS = [
 ".jump{display:none;gap:8px;margin:10px 0 0;padding:0;list-style:none;flex-wrap:wrap}",
 ".jump button{border:1px solid var(--line2);background:var(--paper);border-radius:999px;min-height:44px;padding:0 16px;font-weight:600;font-size:14.5px;cursor:pointer}.jump button:hover{background:var(--gold-soft);border-color:var(--gold)}",
 "@container pg (max-width:700px){.jump{display:flex}}",
-".grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:clamp(24px,3.4cqi,40px)}",
-"@container pg (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}",
-"@container pg (max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}",
+".grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding-bottom:clamp(24px,3.4cqi,40px)}.grid>.card{flex:0 0 calc((100% - 28px)/3)}",
+"@container pg (max-width:900px){.grid>.card{flex-basis:calc((100% - 14px)/2)}}",
+"@container pg (max-width:640px){.grid>.card{flex-basis:100%}}",
 ".card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line2);border-radius:14px;background:var(--paper);overflow:hidden;scroll-margin-top:90px}",
 ".view{position:relative;aspect-ratio:4/3;background:var(--st-paper);overflow:hidden}",
 ".view.dark{background:var(--st-dark)}.view.volt{background:var(--st-volt)}",
@@ -226,6 +261,7 @@ var CSS = [
 ".tname.f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500;letter-spacing:-.01em}",
 ".tname.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600;letter-spacing:-.005em}",
 ".tname.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:-.01em}",
+".tname.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}",
 ".tname.f-vyvora{font-family:\"Bricolage Grotesque\",var(--head);font-weight:800;letter-spacing:-.045em}",
 ".niche{margin:0;font:600 15px/1.3 var(--head);letter-spacing:-.005em;color:var(--gold-ink)}",
 ".tag{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.5}",
@@ -444,7 +480,7 @@ function ensureAssets() {
 /* Theme product pages: demo access under the description, questions under the payment buttons, other themes below, and no app promo section there. */
 /* Setup offer: the themes that have it. The site's checkout service (post_themeSetup in the Wix backend) puts the theme,
    with its download, and the $49.99 setup fee on one order, with the buyer's email and WhatsApp number. */
-var SETUP = { footlight: 1, ourlet: 1, vyvora: 1, luxora: 1 };
+var SETUP = { footlight: 1, ourlet: 1, vyvora: 1, luxora: 1, velora: 1 };
 function startCheckout(t, fresh, email, whatsapp) {
   var ctl = window.AbortController ? new AbortController() : null, timer = ctl && setTimeout(function () { ctl.abort(); }, 25000);
   function stop() { if (timer) clearTimeout(timer); }
@@ -510,7 +546,7 @@ var PCSS = [
   ".cb{display:flex;flex-direction:column;gap:3px;flex:1;padding:12px 14px 14px}",
   ".nm{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}",
   ".nm h3{font-size:25px;line-height:1.15}",
-  ".f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500}.f-vyvora{font-family:\"Bricolage Grotesque\",sans-serif;font-weight:800;letter-spacing:-.045em}",
+  ".f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500}.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.f-vyvora{font-family:\"Bricolage Grotesque\",sans-serif;font-weight:800;letter-spacing:-.045em}",
   ".pr{font:700 15px var(--head)}",
   ".ni{margin:0 0 10px;color:var(--muted);font-size:14px}",
   ".acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}",
@@ -565,7 +601,7 @@ function faqHtml(t) {
   return '<div class="p"><section class="faq" aria-labelledby="fq"><h2 id="fq">Frequently asked questions</h2>' + q.map(function (x) { return "<details><summary>" + esc(x[0]) + "</summary><p>" + x[1] + "</p></details>"; }).join("") + "</section></div>";
 }
 function relHtml(t) {
-  var cards = DATA.themes.filter(function (o) { return o.id !== t.id; }).map(function (o) {
+  var cards = DATA.themes.filter(function (o) { return o.id !== t.id; }).reverse().slice(0, 3).map(function (o) {
     var a = o.gallery[0];
     return '<li><article class="c"><a class="v ' + o.stage + '" href="' + esc(o.buy) + '" tabindex="-1" aria-hidden="true"><img src="' + IMG + a.src + '" width="' + a.w + '" height="' + a.h + '" alt="" loading="lazy" decoding="async"></a>' +
       '<div class="cb"><div class="nm"><h3 class="f-' + o.font + '">' + esc(o.name) + '</h3><span class="pr">$' + esc(o.price) + '</span></div><p class="ni">' + esc(o.niche) + "</p>" +
