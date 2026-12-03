@@ -34,7 +34,13 @@ var CSS=[
  /* trust points */
  H+'#es-co-trust{list-style:none;margin:22px 0 0;padding:16px 0 0;border-top:1px solid #e2e2e2;display:flex;flex-direction:column;gap:12px;width:100%;box-sizing:border-box;text-align:left}',
  'html.es-co body.device-mobile-optimized #es-co-trust{width:auto;margin:8px 20px 20px}',
- H+'#es-co-trust li{display:grid;grid-template-columns:20px 1fr;column-gap:12px;align-items:start}',
+ H+'#es-co-trust>li{display:grid;grid-template-columns:20px 1fr;column-gap:12px;align-items:start}',
+ /* slim row of accepted payment brands, above the trust points */
+ H+'#es-co-trust>li.es-co-pay{display:block;margin-bottom:4px}',
+ H+'#es-co-pay{list-style:none;margin:0;padding:0;display:flex;gap:6px}',
+ H+'#es-co-pay li{flex:0 1 40px;min-width:0;height:26px;box-sizing:border-box;border:1px solid #dcdcdc;border-radius:4px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}',
+ H+'#es-co-pay img{display:block;width:100%;height:100%;object-fit:contain}',
+ H+'#es-co-pay img[alt="Apple Pay"]{box-sizing:border-box;padding:3px 4px}',
  H+'#es-co-trust svg{width:20px;height:20px;color:#0a0a0a;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}',
  H+'#es-co-trust b{display:block;font-size:13px;line-height:1.45;font-weight:700;color:#0a0a0a}',
  H+'#es-co-trust span{display:block;font-size:12px;line-height:1.5;color:#5c5c5c}',
@@ -91,6 +97,19 @@ function kind(){
  return WHAT[k]?k:'other';
 }
 function row(i,b,sp){return '<li>'+i+'<div><b>'+b+'</b><span>'+sp+'</span></div></li>'}
+/* Brands Wix reports as accepted here, with Wix's own icons. The third value marks wallets that
+   only take one-time payments, so a subscription checkout leaves them out. */
+var PB='https://wixmp-6613fa290e8c1ac70a0297b6.wixmp.com/payment-method-types/buyer/';
+var PAY=[
+ ['Visa','96061c72-767b-49b1-b4ad-5df65cb2b691_33_logo_large_rectangle_light_.svg'],
+ ['Mastercard','9880a85b-48ec-4ae0-8526-5c6e4877ed57_38_logo_large_rectangle_light_.svg'],
+ ['American Express','723423ab-3b29-4684-883f-e8cef2d68293_41_logo_large_rectangle_light_.svg'],
+ ['Discover','b1fd2313-82d4-48b0-9721-920cbf504fa4_36_logo_large_rectangle_light_.svg'],
+ ['PayPal','850b8046-dfd5-4a49-a88f-22509da560b3_65_logo_large_rectangle_light__.svg'],
+ ['Apple Pay','b6489285-3606-4e03-b569-497d8591f6aa_48__.svg',1],
+ ['Google Pay','3e591b16-b494-40a5-93a2-58e685f6f1cf_36_logo_large_rectangle_light_.svg',1]
+];
+function pay(k){return '<li class="es-co-pay"><ul id="es-co-pay" role="list" aria-label="Accepted payment methods">'+PAY.filter(function(p){return !(k==='sub'&&p[2])}).map(function(p){return '<li><img src="'+PB+p[1]+'" alt="'+p[0]+'" width="38" height="24"></li>'}).join('')+'</ul></li>'}
 function trust(){
  var k=kind(),w=WHAT[k];
  /* on two columns they live inside Wix's sticky summary, so they stay put under the total while the form scrolls */
@@ -99,7 +118,7 @@ function trust(){
  var u=document.getElementById('es-co-trust');
  if(!box){return}
  if(!u){u=document.createElement('ul');u.id='es-co-trust';u.setAttribute('aria-label','Before you pay')}
- if(u.getAttribute('data-k')!==k){u.setAttribute('data-k',k);u.innerHTML=row(I.lock,'Encrypted payment','Card details go straight to the payment provider.')+row(w[0],w[1],w[2])+row(I.shield,'10-day refund cover','If your order is not delivered or you cannot access it. '+link('/refund-policy','Refund policy'))}
+ if(u.getAttribute('data-k')!==k){u.setAttribute('data-k',k);u.innerHTML=pay(k)+row(I.lock,'Encrypted payment','Card details go straight to the payment provider.')+row(w[0],w[1],w[2])+row(I.shield,'10-day refund cover','If your order is not delivered or you cannot access it. '+link('/refund-policy','Refund policy'));[].forEach.call(u.querySelectorAll('img'),function(m){m.onerror=function(){var l=m.parentNode;if(l)l.remove()}})}
  if(u.parentNode!==box||box.lastElementChild!==u)box.appendChild(u);
 }
 /* One flow: once the three details are in and the buyer has left the fields, open payment for them. */
