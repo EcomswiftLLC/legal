@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-w/phymush3gZSX+iqxpm3vbuSBgIPV8v4DjfDrMxwkE='; style-src 'sha256-q/YGJLWtfzU4c3Asi6nXvuOEUiQrVsyFPeT5UclVr0o='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-ajlz5tDrApIn+oxtFHApQOxj+6h6BDnDBAXB2/hfyCE='; style-src 'sha256-q/YGJLWtfzU4c3Asi6nXvuOEUiQrVsyFPeT5UclVr0o='; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Returning to Etsify</title>
+<title>Returning to Syncora</title>
 <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:light}
@@ -21,14 +21,14 @@ small{display:block;margin-top:28px;padding-top:18px;border-top:1px solid #E4E0D
 <body>
 <main aria-live="polite">
 <svg viewBox="0 0 1000 1000" width="56" height="56" aria-hidden="true" focusable="false"><rect width="1000" height="1000" rx="220" fill="#221F52"/><path d="M257.08 401.85A262 262 0 0 1 703.42 334.89M742.92 598.15A262 262 0 0 1 296.58 665.11" fill="none" stroke="#F7F1E6" stroke-width="70"/><path d="M763.98 285.73 761.4 406.32 642.86 384.04ZM236.02 714.27 238.6 593.68 357.14 615.96Z" fill="#F7F1E6"/><g transform="rotate(-18 500 500)"><rect x="382" y="380" width="236" height="240" rx="60" fill="#6FE0BF"/><circle cx="500" cy="434" r="21" fill="#17153B"/><rect x="438" y="494" width="124" height="16" rx="8" fill="#17153B"/><rect x="438" y="536" width="82" height="16" rx="8" fill="#17153B"/></g></svg>
-<h1 id="title">Returning to Etsify</h1>
+<h1 id="title">Returning to Syncora</h1>
 <p id="text">One moment while we take you back.</p>
-<noscript><p>JavaScript is needed to finish. Turn it on, then start again from Etsify.</p></noscript>
+<noscript><p>JavaScript is needed to finish. Turn it on, then start again from Syncora.</p></noscript>
 <small>The term 'Etsy' is a trademark of Etsy, Inc. This Application uses Etsy's API, but is not endorsed or certified by Etsy.</small>
 </main>
 <script>
 (function () {
-  var target = "https://kaiauc-963026f228bf8563-ecomswiftllc.wix-host.com/etsy/callback";
+  var target = "https://k868ac-963026f228bf8563-ecomswiftllc.wix-host.com/etsy/callback";
   var received = new URLSearchParams(window.location.search);
   var forward = new URLSearchParams();
   ["code","state","error","error_description"].forEach(function (name) {
@@ -37,7 +37,7 @@ small{display:block;margin-top:28px;padding-top:18px;border-top:1px solid #E4E0D
   });
   if (!forward.get('state') || !(forward.get('code') || forward.get('error'))) {
     document.getElementById('title').textContent = 'Connection not completed';
-    document.getElementById('text').textContent = 'This link is incomplete. Close this window and start again from Etsify.';
+    document.getElementById('text').textContent = 'This link is incomplete. Close this window and start again from Syncora.';
     return;
   }
   window.location.replace(target + '?' + forward.toString());
