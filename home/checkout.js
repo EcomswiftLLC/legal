@@ -97,7 +97,8 @@ function kind(){
  return WHAT[k]?k:'other';
 }
 /* InvoiceOak Pro has its own, longer refund window than the rest of the site. */
-function oak(){var r=document.querySelector(h('CheckoutAppDataHook.root'));return !!r&&/InvoiceOak/i.test(r.textContent)}
+/* Phones keep the item names folded away, so the add-on also marks the checkout address. */
+function oak(){if(/[?&]esapp=invoiceoak(&|$)/.test(location.search))return true;var r=document.querySelector(h('CheckoutAppDataHook.root'));return !!r&&/InvoiceOak/i.test(r.textContent)}
 function row(i,b,sp){return '<li>'+i+'<div><b>'+b+'</b><span>'+sp+'</span></div></li>'}
 /* Brands Wix reports as accepted here, with Wix's own icons. The third value marks wallets that
    only take one-time payments, so a subscription checkout leaves them out. */
