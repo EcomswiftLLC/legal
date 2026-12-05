@@ -652,7 +652,7 @@ if (WP) { DATA = {
  "foot": "Prices are in US dollars and are one-time. Screenshots show demo stores with sample content. WordPress and WooCommerce are trademarks of their owners; these themes are made by Ecom Swift LLC and are not endorsed by them."
 };
 /* Themes that are written up above but not on sale yet. Empty this list to release them. */
-var HOLD = ["dewmora"];
+var HOLD = [];
 if (HOLD.length) {
   DATA.themes = DATA.themes.filter(function (t) { return HOLD.indexOf(t.id) < 0; });
   DATA.h1 = "WordPress themes for fashion stores";
