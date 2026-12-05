@@ -75,7 +75,7 @@
   </ul>
 
   <h2>4. Emails and tags</h2>
-  <p>Subscription emails are off until the merchant turns them on. Emails to customers go to the address Shopify holds for them. Emails to the merchant go to the store's email address. If the merchant turns tags on, the app adds the chosen tag to subscribing customers and their renewal orders in Shopify.</p>
+  <p>Subscription emails are off until the merchant turns them on. Emails to customers go to the address Shopify holds for them. Emails to the merchant go to the store's email address. When Shopify passes the app a customer's request for their data, the app emails the subscription records it holds about that customer to the store's email address, so the merchant can answer. This email is sent even when subscription emails are off. If the merchant turns tags on, the app adds the chosen tag to subscribing customers and their renewal orders in Shopify.</p>
 
   <h2>5. In the shopper's browser</h2>
   <p>The storefront widget uses the browser's local and session storage to load bundles faster, keep an A/B test version consistent and count views without identifying anyone. The app sets no advertising or tracking cookies and does not follow shoppers across websites.</p>
@@ -84,7 +84,7 @@
   <ul>
     <li><strong>Shopify</strong> provides the store, customer accounts, checkout and payments.</li>
     <li><strong>Cloudflare</strong> hosts the app and its database. It processes technical request data, such as IP addresses, to deliver the service and block abuse. The app does not save IP addresses in its database.</li>
-    <li><strong>Resend</strong> delivers subscription emails when the merchant turns them on. It receives the recipient's address and the message.</li>
+    <li><strong>Resend</strong> delivers subscription emails when the merchant turns them on, and the email that answers a customer data request. It receives the recipient's address and the message.</li>
   </ul>
   <p>These providers may process data in countries other than yours, under their own safeguards. We may also disclose information if the law requires it. We do not sell personal data, and we do not share it for advertising.</p>
 
