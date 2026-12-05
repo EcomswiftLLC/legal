@@ -4,7 +4,9 @@
 if (window.__esThemes) return;
 var P = location.pathname.replace(/\/+$/, "").toLowerCase();
 var PRE = /^\/product-page\/(footlight|ourlet|vyvora|luxora|velora)-shopify-theme$/;
-if (P !== "/shopify-themes" && !PRE.test(P)) return;
+var WPRE = /^\/product-page\/(dewmora-beauty|aurelle|vyvora)-wordpress-theme$/;
+var WP = P === "/wordpress-themes" || WPRE.test(P);
+if (P !== "/shopify-themes" && !PRE.test(P) && !WP) return;
 window.__esThemes = 1;
 var VER = 2;
 var IMG = "https://ecomswiftllc.github.io/legal/home/themes/";
@@ -219,6 +221,451 @@ var DATA = {
   foot: "Prices are in US dollars and are one-time. Screenshots show demo stores with sample content. Shopify is a trademark of Shopify Inc.; these themes are made by Ecom Swift LLC and are not endorsed by Shopify."
 };
 /*END*/
+/*WPDATA*/
+if (WP) { DATA = {
+ "title": "WordPress themes for WooCommerce stores | Ecom Swift LLC",
+ "kicker": "WordPress themes",
+ "h1": "WordPress themes for beauty and fashion stores",
+ "sub": "Three WooCommerce themes from Ecom Swift LLC, from $34.99, paid once. You get the download straight after checkout and upload it to your own WordPress site.",
+ "quick": [
+  "From $34.99, paid once",
+  "Download straight after checkout",
+  "Set up like the demo for $49.99",
+  "Free upgrades & lifetime support"
+ ],
+ "themes": [
+  {
+   "id": "dewmora",
+   "name": "Dewmora Beauty",
+   "font": "dewmora",
+   "price": "39.99",
+   "niche": "For skincare and beauty stores",
+   "title": "Dewmora Beauty WordPress theme for skincare and cosmetics stores",
+   "tagline": "A light, editorial beauty storefront with a one-click demo store.",
+   "forWho": "Skincare, cosmetics, fragrance and body care brands that want a calm, premium WooCommerce store that is quick to set up.",
+   "features": [
+    "Home page with hero promises, category circles, brand feature, bestsellers, four-step routine, before and after slider, customer quotes and newsletter band",
+    "Product page with the saving spelled out, dispatch note, promise tiles and a sticky buy bar",
+    "Side cart with a free shipping progress bar",
+    "Included plugin: quantity offers (Buy 2 or Buy 3 at your discount) and routine sets added in one click",
+    "Included plugin: wishlist, newsletter sign-up storage and Cookies Settings page",
+    "Included plugin: one-click demo store with 12 sample products and original product artwork"
+   ],
+   "facts": [
+    [
+     "Version",
+     "1.0.0"
+    ],
+    [
+     "Type",
+     "WordPress theme + plugin"
+    ],
+    [
+     "Demo import",
+     "One click"
+    ]
+   ],
+   "buy": "/product-page/dewmora-beauty-wordpress-theme",
+   "docs": "",
+   "stage": "paper",
+   "gallery": [
+    {
+     "src": "dewmora-devices.jpg",
+     "th": "t-dewmora-devices.jpg",
+     "w": 1600,
+     "h": 1200,
+     "label": "On every screen",
+     "alt": "Dewmora Beauty shown on a laptop, a tablet and a phone: a light skincare home page on each screen."
+    },
+    {
+     "src": "dewmora-live-home-hero.jpg",
+     "th": "t-dewmora-live-home-hero.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Home page",
+     "alt": "Dewmora Beauty home page on desktop with a serif headline beside a model and four promises."
+    },
+    {
+     "src": "dewmora-live-bestsellers.jpg",
+     "th": "t-dewmora-live-bestsellers.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Bestsellers",
+     "alt": "Dewmora Beauty bestsellers row with product artwork, prices and add to cart buttons."
+    },
+    {
+     "src": "dewmora-live-routine.jpg",
+     "th": "t-dewmora-live-routine.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Routine section",
+     "alt": "Dewmora Beauty four-step skincare routine section."
+    },
+    {
+     "src": "dewmora-live-collection-page.jpg",
+     "th": "t-dewmora-live-collection-page.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Shop page",
+     "alt": "Dewmora Beauty shop page with a product grid."
+    },
+    {
+     "src": "dewmora-live-product-page.jpg",
+     "th": "t-dewmora-live-product-page.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Product page",
+     "alt": "Dewmora Beauty product page with a large product image, price and buy buttons."
+    },
+    {
+     "src": "dewmora-live-offers.jpg",
+     "th": "t-dewmora-live-offers.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Quantity offers",
+     "alt": "Dewmora Beauty quantity offers on a product page."
+    },
+    {
+     "src": "dewmora-live-journal.jpg",
+     "th": "t-dewmora-live-journal.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Journal",
+     "alt": "Dewmora Beauty blog page."
+    },
+    {
+     "src": "dewmora-product-mobile.jpg",
+     "th": "t-dewmora-product-mobile.jpg",
+     "w": 520,
+     "h": 925,
+     "label": "Product on a phone",
+     "alt": "Dewmora Beauty product page on a phone.",
+     "fit": "phone"
+    },
+    {
+     "src": "dewmora-mobile.jpg",
+     "th": "t-dewmora-mobile.jpg",
+     "w": 520,
+     "h": 925,
+     "label": "Home on a phone",
+     "alt": "Dewmora Beauty home page on a phone.",
+     "fit": "phone"
+    }
+   ]
+  },
+  {
+   "id": "aurelle",
+   "name": "Aurelle",
+   "font": "aurelle",
+   "price": "34.99",
+   "niche": "For luxury fashion stores",
+   "title": "Aurelle WordPress theme for luxury fashion stores",
+   "tagline": "Ivory, soft black and large photography for a considered fashion store.",
+   "forWho": "Fashion labels and boutiques selling through WooCommerce who want an editorial, quietly luxurious store.",
+   "features": [
+    "Full WordPress block theme: edit headers, footers, templates and sections in the Site Editor",
+    "13 ready patterns including hero, collections, new arrivals, campaign, shop the look, story and gallery",
+    "Mega menu, search, account and a slide-out mini cart",
+    "Wear it together bundle on product pages, each piece added at its normal price",
+    "Sticky add to cart bar, recently viewed, trust badges and product accordions",
+    "Four color styles, with Instrument Serif and Albert Sans bundled"
+   ],
+   "facts": [
+    [
+     "Version",
+     "1.0.1"
+    ],
+    [
+     "Type",
+     "Block theme"
+    ],
+    [
+     "Color styles",
+     "4"
+    ]
+   ],
+   "buy": "/product-page/aurelle-wordpress-theme",
+   "docs": "",
+   "stage": "paper",
+   "gallery": [
+    {
+     "src": "aurelle-devices.jpg",
+     "th": "t-aurelle-devices.jpg",
+     "w": 1600,
+     "h": 1200,
+     "label": "On every screen",
+     "alt": "Aurelle shown on a laptop, a tablet and a phone: a dark editorial hero and the shop grid."
+    },
+    {
+     "src": "aurelle-live-home-hero.jpg",
+     "th": "t-aurelle-live-home-hero.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Home page",
+     "alt": "Aurelle home page on desktop with the headline The new season, considered."
+    },
+    {
+     "src": "aurelle-live-collections.jpg",
+     "th": "t-aurelle-live-collections.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Collections",
+     "alt": "Aurelle collections section with three tall photographs above new arrivals."
+    },
+    {
+     "src": "aurelle-live-bestsellers.jpg",
+     "th": "t-aurelle-live-bestsellers.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Bestsellers",
+     "alt": "Aurelle bestsellers row of four products."
+    },
+    {
+     "src": "aurelle-live-collection-page.jpg",
+     "th": "t-aurelle-live-collection-page.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Shop page",
+     "alt": "Aurelle shop page with price and availability filters beside a product grid."
+    },
+    {
+     "src": "aurelle-live-product-page.jpg",
+     "th": "t-aurelle-live-product-page.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Product page",
+     "alt": "Aurelle product page with a large coat photograph, size and color choices and add to cart."
+    },
+    {
+     "src": "aurelle-live-bundle.jpg",
+     "th": "t-aurelle-live-bundle.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Wear it together",
+     "alt": "Aurelle bundle section pairing three pieces with a set total."
+    },
+    {
+     "src": "aurelle-live-journal.jpg",
+     "th": "t-aurelle-live-journal.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Journal",
+     "alt": "Aurelle journal page with three articles."
+    },
+    {
+     "src": "aurelle-product-mobile.jpg",
+     "th": "t-aurelle-product-mobile.jpg",
+     "w": 520,
+     "h": 925,
+     "label": "Product on a phone",
+     "alt": "Aurelle product page on a phone with a sticky add to cart bar.",
+     "fit": "phone"
+    },
+    {
+     "src": "aurelle-mobile.jpg",
+     "th": "t-aurelle-mobile.jpg",
+     "w": 520,
+     "h": 925,
+     "label": "Home on a phone",
+     "alt": "Aurelle home page on a phone.",
+     "fit": "phone"
+    }
+   ]
+  },
+  {
+   "id": "vyvora-wp",
+   "name": "Vyvora",
+   "font": "vyvorawp",
+   "price": "34.99",
+   "niche": "For streetwear stores",
+   "title": "Vyvora WordPress theme for streetwear stores",
+   "tagline": "Bold color blocks, wide headlines and size pills for streetwear drops.",
+   "forWho": "Streetwear and sneaker shops on WooCommerce that launch drops and want a loud, fast storefront.",
+   "features": [
+    "Full WordPress block theme: edit headers, footers, templates and sections in the Site Editor",
+    "Color-block home page with ticker band, new drops, drop countdown and best sellers",
+    "Size pills on product pages and a sticky add to cart bar",
+    "Build your fit: shoppers pick sizes and add the whole outfit in one tap, each piece at its normal price",
+    "Recently viewed, trust badges and product accordions",
+    "Four color styles, with Anybody and Hanken Grotesk bundled"
+   ],
+   "facts": [
+    [
+     "Version",
+     "1.0.0"
+    ],
+    [
+     "Type",
+     "Block theme"
+    ],
+    [
+     "Color styles",
+     "4"
+    ]
+   ],
+   "buy": "/product-page/vyvora-wordpress-theme",
+   "docs": "",
+   "stage": "volt",
+   "gallery": [
+    {
+     "src": "vyvora-wp-devices.jpg",
+     "th": "t-vyvora-wp-devices.jpg",
+     "w": 1600,
+     "h": 1200,
+     "label": "On every screen",
+     "alt": "Vyvora shown on a laptop, a tablet and a phone: a lime hero reading Wear it loud."
+    },
+    {
+     "src": "vyvora-wp-live-home-hero.jpg",
+     "th": "t-vyvora-wp-live-home-hero.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Home page",
+     "alt": "Vyvora home page on desktop with a lime hero block and the newest product."
+    },
+    {
+     "src": "vyvora-wp-live-new-drops.jpg",
+     "th": "t-vyvora-wp-live-new-drops.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "New drops",
+     "alt": "Vyvora new drops row with color tiles and a countdown."
+    },
+    {
+     "src": "vyvora-wp-live-bestsellers.jpg",
+     "th": "t-vyvora-wp-live-bestsellers.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Best sellers",
+     "alt": "Vyvora best sellers grid."
+    },
+    {
+     "src": "vyvora-wp-live-collection-page.jpg",
+     "th": "t-vyvora-wp-live-collection-page.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Shop page",
+     "alt": "Vyvora shop page with filters and a product grid."
+    },
+    {
+     "src": "vyvora-wp-live-product-page.jpg",
+     "th": "t-vyvora-wp-live-product-page.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Product page",
+     "alt": "Vyvora product page with a hoodie photograph, size pills and add to cart."
+    },
+    {
+     "src": "vyvora-wp-live-bundle.jpg",
+     "th": "t-vyvora-wp-live-bundle.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Build your fit",
+     "alt": "Vyvora fit builder pairing three pieces with a total."
+    },
+    {
+     "src": "vyvora-wp-live-journal.jpg",
+     "th": "t-vyvora-wp-live-journal.jpg",
+     "w": 1200,
+     "h": 900,
+     "label": "Journal",
+     "alt": "Vyvora journal page with three articles."
+    },
+    {
+     "src": "vyvora-wp-product-mobile.jpg",
+     "th": "t-vyvora-wp-product-mobile.jpg",
+     "w": 520,
+     "h": 925,
+     "label": "Product on a phone",
+     "alt": "Vyvora product page on a phone with a sticky add to cart bar.",
+     "fit": "phone"
+    },
+    {
+     "src": "vyvora-wp-mobile.jpg",
+     "th": "t-vyvora-wp-mobile.jpg",
+     "w": 520,
+     "h": 925,
+     "label": "Home on a phone",
+     "alt": "Vyvora home page on a phone.",
+     "fit": "phone"
+    }
+   ]
+  }
+ ],
+ "detailsH2": "What is inside each theme",
+ "stepsH2": "How buying works",
+ "steps": [
+  [
+   "Pay at checkout",
+   "Click Buy, then pay securely at checkout. Prices are in US dollars."
+  ],
+  [
+   "Download the zip",
+   "A download link appears on the confirmation page and arrives by email. The zip holds the theme file, a setup guide and the license."
+  ],
+  [
+   "Upload it to WordPress",
+   "Install the free WooCommerce plugin, then go to Appearance, Themes, Add New, Upload Theme."
+  ],
+  [
+   "Add your content",
+   "Add your products and photos and arrange the home page. Or order the setup and we lay it out like the demo."
+  ]
+ ],
+ "faqH2": "Questions before you buy",
+ "faq": [
+  [
+   "What do I need to use these themes?",
+   "Your own WordPress site that allows theme uploads, with the free WooCommerce plugin. Aurelle and Vyvora need WordPress 6.6 or newer, Dewmora Beauty 6.5 or newer, all with PHP 7.4 or newer."
+  ],
+  [
+   "Are the photos and products in the screenshots included?",
+   "Aurelle and Vyvora come without photos or products; the screenshots show sample content. Dewmora Beauty includes a one-click demo store with sample products and its original product artwork."
+  ],
+  [
+   "Is there a demo import?",
+   "Dewmora Beauty has a one-click demo import. Aurelle and Vyvora have ready patterns you fill with your own content, or we set them up like the demo for $49.99."
+  ],
+  [
+   "What is the $49.99 setup?",
+   "We install the theme on your WordPress site and lay it out like the demo. It takes 2 to 3 days. Hosting, paid plugins and adding your product catalogue are not included."
+  ],
+  [
+   "Does support come with the price?",
+   "Yes. Lifetime support is included. We answer within 2 business days and help with installing the theme, its settings and bugs in the theme. Custom design and code changes are quoted separately."
+  ],
+  [
+   "What if the theme is not right for me?",
+   "Refunds follow our refund policy at www.ecomswiftllc.com/refund-policy."
+  ],
+  [
+   "Will I get upgrades?",
+   "Yes, upgrades are free. Write to support@ecomswiftllc.com and we send you the latest zip."
+  ]
+ ],
+ "cta": {
+  "h2": "Want a WordPress store built for you?",
+  "p": "We set up WordPress and WooCommerce stores, add your products and adjust the design to your brand.",
+  "btn": "Contact us",
+  "href": "/contact"
+ },
+ "foot": "Prices are in US dollars and are one-time. Screenshots show demo stores with sample content. WordPress and WooCommerce are trademarks of their owners; these themes are made by Ecom Swift LLC and are not endorsed by them."
+};
+/* Themes that are written up above but not on sale yet. Empty this list to release them. */
+var HOLD = ["dewmora"];
+if (HOLD.length) {
+  DATA.themes = DATA.themes.filter(function (t) { return HOLD.indexOf(t.id) < 0; });
+  DATA.h1 = "WordPress themes for fashion stores";
+  DATA.sub = "Two WooCommerce block themes from Ecom Swift LLC, $34.99 each, paid once. You get the download straight after checkout and upload it to your own WordPress site.";
+  DATA.quick[0] = "$34.99 each, paid once";
+  DATA.faq[0][1] = "Your own WordPress site that allows theme uploads, with the free WooCommerce plugin, WordPress 6.6 or newer and PHP 7.4 or newer.";
+  DATA.faq[1][1] = "No. Aurelle and Vyvora come without photos or products; the screenshots show sample content.";
+  DATA.faq[2][1] = "There is no one-click demo import. Both themes have ready patterns you fill with your own content, or we set them up like the demo for $49.99.";
+}
+PRE = WPRE; }
+var PAGE = WP ? { path: "/wordpress-themes", name: "WordPress themes" } : { path: "/shopify-themes", name: "Shopify themes" };
+/* product page address -> theme id */
+function slugId(s) { return WP ? ({ "dewmora-beauty": "dewmora", vyvora: "vyvora-wp" }[s] || s) : s; }
 var CSS = [
 ":host{display:block;--bg:#FBFAF7;--paper:#FFFFFF;--soft:#F8F7F4;--ink:#14120E;--ink2:#3A362D;--muted:#5E584B;--line:#E7E3D9;--line2:#D6D0C1;--gold:#B8923A;--gold-ink:#7A5A12;--gold-soft:#F5EDDA;--band:#14120E;--band-fg:#F5F1E6;--band-muted:#B9B09B;--band-gold:#DDB85F;--st-dark:#2A1D16;--st-paper:#E9DECB;--st-volt:#C8F032;--head:\"Schibsted Grotesk\",\"Segoe UI\",system-ui,sans-serif;--body:\"Hanken Grotesk\",\"Segoe UI\",system-ui,sans-serif;color-scheme:light}",
 "*{box-sizing:border-box}",
@@ -261,6 +708,7 @@ var CSS = [
 ".tname.f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500;letter-spacing:-.01em}",
 ".tname.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600;letter-spacing:-.005em}",
 ".tname.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:-.01em}",
+".tname.f-dewmora{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:34px;line-height:1.15}.tname.f-aurelle{font-family:\"Instrument Serif\",Georgia,serif;font-weight:400}.tname.f-vyvorawp{font-family:Anybody,\"Arial Black\",sans-serif;font-weight:800;font-stretch:125%;font-size:34px;line-height:1.15}",
 ".tname.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}",
 ".tname.f-vyvora{font-family:\"Bricolage Grotesque\",var(--head);font-weight:800;letter-spacing:-.045em}",
 ".niche{margin:0;font:600 15px/1.3 var(--head);letter-spacing:-.005em;color:var(--gold-ink)}",
@@ -363,7 +811,7 @@ function detail(t) {
 }
 function build() {
   var h = '<div class="es"><div class="wrap"><div class="frame"><main>';
-  h += '<nav class="crumbs in" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Shopify themes</span></li></ol></nav>';
+  h += '<nav class="crumbs in" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">' + PAGE.name + '</span></li></ol></nav>';
   h += '<section class="hero in"><h1>' + esc(DATA.h1) + '</h1><p class="sub">' + esc(DATA.sub) + "</p>";
   h += '<ul class="quick">' + DATA.quick.map(tick).join("") + "</ul>";
   h += '<ul class="jump" aria-label="Jump to a theme">' + DATA.themes.map(function (t) { return '<li><button type="button" data-jump="' + t.id + '">' + esc(t.name) + "</button></li>"; }).join("") + "</ul></section>";
@@ -447,8 +895,8 @@ function ld() {
     return { "@type": "ListItem", "position": i + 1, "item": { "@type": "Product", "name": t.title, "description": t.tagline + " " + t.forWho, "brand": { "@type": "Brand", "name": "Ecom Swift LLC" }, "image": t.gallery.map(function (g) { return IMG + g.src; }), "url": "https://www.ecomswiftllc.com" + t.buy, "offers": { "@type": "Offer", "price": t.price, "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.ecomswiftllc.com" + t.buy } } };
   });
   s.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": [
-    { "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.ecomswiftllc.com/" }, { "@type": "ListItem", "position": 2, "name": "Shopify themes", "item": "https://www.ecomswiftllc.com/shopify-themes" }] },
-    { "@type": "ItemList", "name": "Shopify themes by Ecom Swift LLC", "itemListElement": items }
+    { "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.ecomswiftllc.com/" }, { "@type": "ListItem", "position": 2, "name": PAGE.name, "item": "https://www.ecomswiftllc.com" + PAGE.path }] },
+    { "@type": "ItemList", "name": PAGE.name + " by Ecom Swift LLC", "itemListElement": items }
   ] });
   document.head.appendChild(s);
 }
@@ -475,12 +923,12 @@ function ensureAssets() {
   if (!document.getElementById("es-themes-hide")) { var hs = document.createElement("style"); hs.id = "es-themes-hide"; hs.textContent = HIDE; document.head.appendChild(hs); }
   if (!document.getElementById("es-font")) { var l = document.createElement("link"); l.id = "es-font"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap"; document.head.appendChild(l); }
   if (!document.getElementById("es-proc-font")) { var f = document.createElement("link"); f.id = "es-proc-font"; f.rel = "stylesheet"; f.href = "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap"; document.head.appendChild(f); }
-  if (!document.getElementById("es-themes-font")) { var g = document.createElement("link"); g.id = "es-themes-font"; g.rel = "stylesheet"; g.href = "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Cormorant+Garamond:wght@600&family=Bricolage+Grotesque:wght@800&family=Playfair+Display:wght@500&display=swap"; document.head.appendChild(g); }
+  if (!document.getElementById("es-themes-font")) { var g = document.createElement("link"); g.id = "es-themes-font"; g.rel = "stylesheet"; g.href = "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Cormorant+Garamond:wght@600&family=Bricolage+Grotesque:wght@800&family=Playfair+Display:wght@500&family=Newsreader:opsz,wght@6..72,500&family=Instrument+Serif&family=Anybody:wdth,wght@125,800&display=swap"; document.head.appendChild(g); }
 }
 /* Theme product pages: demo access under the description, questions under the payment buttons, other themes below, and no app promo section there. */
 /* Setup offer: the themes that have it. The site's checkout service (post_themeSetup in the Wix backend) puts the theme,
    with its download, and the $49.99 setup fee on one order, with the buyer's email and WhatsApp number. */
-var SETUP = { footlight: 1, ourlet: 1, vyvora: 1, luxora: 1, velora: 1 };
+var SETUP = { footlight: 1, ourlet: 1, vyvora: 1, luxora: 1, velora: 1, dewmora: 1, aurelle: 1, "vyvora-wp": 1 };
 function startCheckout(t, fresh, email, whatsapp) {
   var ctl = window.AbortController ? new AbortController() : null, timer = ctl && setTimeout(function () { ctl.abort(); }, 25000);
   function stop() { if (timer) clearTimeout(timer); }
@@ -546,6 +994,7 @@ var PCSS = [
   ".cb{display:flex;flex-direction:column;gap:3px;flex:1;padding:12px 14px 14px}",
   ".nm{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}",
   ".nm h3{font-size:25px;line-height:1.15}",
+  ".f-dewmora{font-family:Newsreader,Georgia,serif;font-weight:500}.nm h3.f-dewmora{font-size:22px}.f-aurelle{font-family:\"Instrument Serif\",Georgia,serif;font-weight:400}.f-vyvorawp{font-family:Anybody,sans-serif;font-weight:800;font-stretch:125%}.nm h3.f-vyvorawp{font-size:21px}",
   ".f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500}.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.f-vyvora{font-family:\"Bricolage Grotesque\",sans-serif;font-weight:800;letter-spacing:-.045em}",
   ".pr{font:700 15px var(--head)}",
   ".ni{margin:0 0 10px;color:var(--muted);font-size:14px}",
@@ -565,25 +1014,38 @@ function demoHtml(t) {
     '<a class="view" href="' + esc(t.demo.url) + '" target="_blank" rel="noopener">Open demo' + I_OUT + '<span class="sr"> store (opens in a new tab)</span></a>' +
     "</div>" + (t.demo.password ? '<span class="sr say" role="status"></span>' : "") + "</div>";
 }
+function total(t) { return (Math.round((parseFloat(t.price) + 49.99) * 100) / 100).toFixed(2); }
 function offerHtml(t) {
   if (!SETUP[t.id]) return "";
   var n = esc(t.name);
   return '<div class="p"><div class="addon"><div class="box" role="group" aria-label="Add-ons for ' + n + '">' +
     '<label class="row"><input type="checkbox" id="st" aria-labelledby="stl stp"><span class="tx" id="stl">Set up like the demo</span><span class="am" id="stp"><s><span class="sr">regular price </span>$299</s><strong>+$49.99</strong></span></label>' +
-    '<label class="row"><input type="checkbox" id="nw" aria-labelledby="nwl nwp"><span class="tx" id="nwl">I don’t have a store yet, develop one for me</span><span class="am" id="nwp"><strong>Free</strong></span></label>' +
+    '<label class="row"><input type="checkbox" id="nw" aria-labelledby="nwl nwp"><span class="tx" id="nwl">' + (WP ? "I don’t have a website yet, build one for me" : "I don’t have a store yet, develop one for me") + '</span><span class="am" id="nwp"><strong>Free</strong></span></label>' +
     "</div>" +
-    '<div class="act" hidden><button type="button" class="go" aria-haspopup="dialog">Buy theme + setup for $99.98</button></div>' +
+    '<div class="act" hidden><button type="button" class="go" aria-haspopup="dialog">Buy theme + setup for $' + total(t) + '</button></div>' +
     '<span class="sr say" role="status"></span></div>' +
     '<dialog aria-labelledby="dt"><form novalidate>' +
     '<div class="dh"><h2 id="dt">Where should we reach you?</h2><button type="button" class="dx" aria-label="Close">×</button></div>' +
-    '<p class="pick"><span class="what"></span><strong>$99.98</strong></p>' +
+    '<p class="pick"><span class="what"></span><strong>$' + total(t) + '</strong></p>' +
     '<div class="fl"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="eme"><p class="err" id="eme" aria-live="polite"></p></div>' +
     '<div class="fl"><label for="wa">WhatsApp number</label><input id="wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" required aria-describedby="wah wae"><p class="hint" id="wah">Start with your country code, like <i class="nb">+1 555 123 4567</i>.</p><p class="err" id="wae" aria-live="polite"></p></div>' +
-    '<p class="when"><b>Your store takes <i class="nb">2–3 days</i> to complete.</b> Our team will contact you by email or WhatsApp once it is fully built. Shopify plan, products and paid apps are not included.</p>' +
+    '<p class="when"><b>Your store takes <i class="nb">2–3 days</i> to complete.</b> Our team will contact you by email or WhatsApp once it is fully built. ' + (WP ? "Hosting, products and paid plugins are not included." : "Shopify plan, products and paid apps are not included.") + '</p>' +
     '<button type="submit" class="pay">Continue to payment</button>' +
     '<p class="fail" role="alert"></p>' +
     '<p class="priv">We use these details for your order only. <a href="/privacy-policy" target="_blank" rel="noopener">Privacy policy<span class="sr"> (opens in a new tab)</span></a></p>' +
     "</form></dialog></div>";
+}
+function wpFaq(t) {
+  var dm = t.id === "dewmora";
+  return [
+    ["What do I get after checkout?", "A download link on the confirmation page and by email. The zip holds the theme file" + (dm ? ", the companion plugin" : "") + ", a setup guide and the license."],
+    ["How do I install the theme?", "Install the free WooCommerce plugin, then go to Appearance, Themes, Add New, Upload Theme, choose the theme file from the zip and activate it."],
+    ["What do I need?", "Your own WordPress site that allows theme uploads, WordPress " + (dm ? "6.5" : "6.6") + " or newer, PHP 7.4 or newer and WooCommerce."],
+    ["Are the demo photos and products included?", dm ? "Yes for the demo store: the included plugin imports sample products and original product artwork in one click. Replace sample reviews and results with your own before selling." : "No. The screenshots use sample photography and products. You add your own."],
+    ["Are upgrades and support included?", "Yes. Upgrades are free and lifetime support is included. We answer within 2 business days and help with installing the theme, its settings and bugs in the theme. Custom design and code changes are quoted separately."],
+    ["What happens after I buy the setup?", "We install " + t.name + " on your WordPress site and lay it out like the demo with your logo, colors and menus. It takes 2\u20133 days, and our team contacts you by email or WhatsApp. Hosting, paid plugins and your product catalogue are not included."],
+    ["What if I do not have a website yet?", "Tick \u201cI don\u2019t have a website yet, build one for me\u201d above the Buy Now button. We build the site and add the theme. The site is yours, and you pay your own hosting and domain."]
+  ];
 }
 function faqHtml(t) {
   var q = [
@@ -595,7 +1057,9 @@ function faqHtml(t) {
     ["Are the demo photos and products included?", "No. The demo store uses sample photography and products. You get the theme with starter layouts that you fill with your own content."],
     ["What happens after I buy the setup?", "We install " + t.name + ", lay out the home, collection and product pages like the demo, and add your logo, colors and menus. It takes 2\u20133 days, and our team contacts you by email or WhatsApp once your store is complete. If you already have a store, we first ask you for access to it. Adding products, paid apps and code changes are not part of the setup."],
     ["What if I do not have a Shopify store yet?", "Tick \u201cI don\u2019t have a store yet, develop one for me\u201d above the Buy Now button. We build the store from scratch and add the theme. The store is yours, and you pay Shopify for its plan."]
-  ].map(function (x) { return [x[0], esc(x[1])]; });
+  ];
+  if (WP) q = wpFaq(t);
+  q = q.map(function (x) { return [x[0], esc(x[1])]; });
   q.push(["What if the theme is not right for me?", 'Refunds follow our <a href="/refund-policy">refund policy</a>.']);
   if (t.docs) q.push(["Where is the documentation?", '<a href="' + esc(t.docs) + '">Read the ' + esc(t.name) + " documentation</a>. It lists every section and setting."]);
   return '<div class="p"><section class="faq" aria-labelledby="fq"><h2 id="fq">Frequently asked questions</h2>' + q.map(function (x) { return "<details><summary>" + esc(x[0]) + "</summary><p>" + x[1] + "</p></details>"; }).join("") + "</section></div>";
@@ -609,7 +1073,7 @@ function relHtml(t) {
       (o.demo ? '<a class="btn g" href="' + esc(o.demo.url) + '" target="_blank" rel="noopener">See demo<span class="sr"> of ' + esc(o.name) + " (opens in a new tab)</span></a>" : "") +
       "</div>" + (o.demo && o.demo.password ? '<p class="dp">Demo password: <b>' + esc(o.demo.password) + "</b></p>" : "") + "</div></article></li>";
   }).join("");
-  return '<div class="p rw"><section class="rel" aria-labelledby="rt"><div class="rh"><h2 id="rt">You may also like</h2><a href="/shopify-themes">See all Shopify themes</a></div><ul class="rg">' + cards + "</ul></section></div>";
+  return '<div class="p rw"><section class="rel" aria-labelledby="rt"><div class="rh"><h2 id="rt">You may also like</h2><a href="' + PAGE.path + '">See all ' + PAGE.name + '</a></div><ul class="rg">' + cards + "</ul></section></div>";
 }
 function productPage() {
   var made = {}, curId = null, timer = 0;
@@ -644,11 +1108,11 @@ function productPage() {
     var f = dlg.querySelector("form"), em = f.querySelector("#em"), wa = f.querySelector("#wa"), pay = f.querySelector(".pay"), fail = f.querySelector(".fail"), busy = false;
     function sync(announce) {
       var on = st.checked;
-      go.textContent = nw.checked ? "Buy theme + new store for $99.98" : "Buy theme + setup for $99.98";
+      go.textContent = (nw.checked ? "Buy theme + new store for $" : "Buy theme + setup for $") + total(t);
       R.querySelector(".act").hidden = !on;
       R.querySelector(".box").classList.toggle("on", on);
       st.closest("label").classList.toggle("on", on); nw.closest("label").classList.toggle("on", nw.checked);
-      if (announce) R.querySelector(".say").textContent = on ? "Setup added. Total $99.98." : "Setup removed. Theme only, $" + t.price + ".";
+      if (announce) R.querySelector(".say").textContent = on ? "Setup added. Total $" + total(t) + "." : "Setup removed. Theme only, $" + t.price + ".";
       h.setAttribute("data-on", on ? "1" : "");
       later();
     }
@@ -694,7 +1158,7 @@ function productPage() {
   }
   function tick() {
     timer = 0;
-    var m = PRE.exec(location.pathname.replace(/\/+$/, "").toLowerCase()), t = m && byId(m[1]), de = document.documentElement, k;
+    var m = PRE.exec(location.pathname.replace(/\/+$/, "").toLowerCase()), t = m && byId(slugId(m[1])), de = document.documentElement, k;
     if (!t || curId !== t.id) { for (k in made) made[k].remove(); made = {}; curId = null; buyButtons(null, false); }
     if (!t) { if (de.classList.contains("es-theme-product")) de.classList.remove("es-theme-product"); return; }
     if (!de.classList.contains("es-theme-product")) de.classList.add("es-theme-product");
@@ -750,6 +1214,7 @@ function again() {
   if (!host.isConnected) sp.appendChild(host);
   [].forEach.call(sp.children, function (c) { if (c !== host && c.getAttribute("aria-hidden") !== "true") takeover(); });
 }
+if (WP && !PRE.test(P)) { try { document.title = DATA.title; } catch (e) {} }
 if (PRE.test(P)) {
   try { productPage(); } catch (e) { /* keep the native page usable */ }
 } else {

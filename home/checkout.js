@@ -91,7 +91,7 @@ function kind(){
  if(/one-time payment/i.test(t))return 'life';
  var n=[].map.call(document.querySelectorAll(h('LineItemDataHooks.Name')),function(e){return e.textContent}).join(' | ');
  if(/store setup|new store|build.{0,12}store from/i.test(n))return 'setup';
- if(/shopify theme/i.test(n))return 'theme';
+ if(/(shopify|wordpress) theme/i.test(n))return 'theme';
  if(n)return 'other';
  var k='';try{k=sessionStorage.getItem('es-kind')||''}catch(e){}
  return WHAT[k]?k:'other';
