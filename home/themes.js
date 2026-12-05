@@ -1019,7 +1019,7 @@ function offerHtml(t) {
   if (!SETUP[t.id]) return "";
   var n = esc(t.name);
   return '<div class="p"><div class="addon"><div class="box" role="group" aria-label="Add-ons for ' + n + '">' +
-    '<label class="row"><input type="checkbox" id="st" aria-labelledby="stl stp"><span class="tx" id="stl">Set up like the demo</span><span class="am" id="stp"><s><span class="sr">regular price </span>$299</s><strong>+$49.99</strong></span></label>' +
+    '<label class="row"><input type="checkbox" id="st" aria-labelledby="stl stp"><span class="tx" id="stl">Set up like the demo</span><span class="am" id="stp">' + (WP ? "" : '<s><span class="sr">regular price </span>$299</s>') + '<strong>+$49.99</strong></span></label>' +
     '<label class="row"><input type="checkbox" id="nw" aria-labelledby="nwl nwp"><span class="tx" id="nwl">' + (WP ? "I don’t have a website yet, build one for me" : "I don’t have a store yet, develop one for me") + '</span><span class="am" id="nwp"><strong>Free</strong></span></label>' +
     "</div>" +
     '<div class="act" hidden><button type="button" class="go" aria-haspopup="dialog">Buy theme + setup for $' + total(t) + '</button></div>' +
