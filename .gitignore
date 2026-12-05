@@ -75,3 +75,6 @@ key.properties
 .dev.vars
 *.key
 local.properties
+
+# the theme demos need WordPress's own dist/ scripts and styles
+!demo/**/dist/
