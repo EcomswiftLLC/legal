@@ -114,8 +114,10 @@ var PAY=[
 ];
 function pay(k){return '<li class="es-co-pay"><ul id="es-co-pay" role="list" aria-label="Accepted payment methods">'+PAY.filter(function(p){return !(k==='sub'&&p[2])}).map(function(p){return '<li><img src="'+PB+p[1]+'" alt="'+p[0]+'" width="38" height="24"></li>'}).join('')+'</ul></li>'}
 function trust(){
- var k=kind(),w=WHAT[k],io=oak(),key=io?k+'-'+io:k;
- if(io&&(k==='sub'||k==='life'))w=[w[0],w[1],'Use your Google account email: Pro unlocks with it.'];
+ /* A lifetime plan also reads "until canceled" in Wix, but it is a single payment with nothing to cancel. */
+ var r=document.querySelector(h('CheckoutAppDataHook.root')),once=!!r&&/one-time payment of/i.test(r.textContent);
+ var k=kind(),n=once&&k==='sub'?'life':k,w=WHAT[n],io=oak(),key=k+(once?'-once':'')+(io?'-'+io:'');
+ if(io&&(n==='sub'||n==='life'))w=[w[0],w[1],'Use your Google account email: Pro unlocks with it.'];
  /* on two columns they live inside Wix's sticky summary, so they stay put under the total while the form scrolls */
  var col=document.querySelector(h('CheckoutAppDataHook.twoColumnViewSummary'));
  var box=col?(col.querySelector(h('CheckoutAppDataHook.summary'))||col):document.querySelector(h('CheckoutAppDataHook.mainSection'));
