@@ -708,7 +708,7 @@ var CSS = [
 ".tname.f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500;letter-spacing:-.01em}",
 ".tname.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600;letter-spacing:-.005em}",
 ".tname.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:-.01em}",
-".tname.f-dewmora{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:34px;line-height:1.15}.tname.f-aurelle{font-family:\"Instrument Serif\",Georgia,serif;font-weight:400}.tname.f-vyvorawp{font-family:Anybody,\"Arial Black\",sans-serif;font-weight:800;font-stretch:125%;font-size:34px;line-height:1.15}",
+".tname.f-dewmora{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:34px;line-height:1.15}.hd .tname.f-dewmora{font-size:28px}.dets summary .tname.f-dewmora{font-size:20px;white-space:nowrap}.tname.f-aurelle{font-family:\"Instrument Serif\",Georgia,serif;font-weight:400}.tname.f-vyvorawp{font-family:Anybody,\"Arial Black\",sans-serif;font-weight:800;font-stretch:125%;font-size:34px;line-height:1.15}",
 ".tname.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}",
 ".tname.f-vyvora{font-family:\"Bricolage Grotesque\",var(--head);font-weight:800;letter-spacing:-.045em}",
 ".niche{margin:0;font:600 15px/1.3 var(--head);letter-spacing:-.005em;color:var(--gold-ink)}",
