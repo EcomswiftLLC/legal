@@ -1,0 +1,29 @@
+/* Ecom Swift LLC demo chrome. Deliberately neutral so it is never mistaken for part of the theme. */
+.esd-bar, .esd-pill, .esd-dlg, .esd-bar *, .esd-dlg * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: 0; text-transform: none; }
+body .esd-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; width: 100%; max-width: none; margin: 0; padding: 8px clamp(14px, 3vw, 32px); background: #12233f; color: #fff; font-size: 13.5px; line-height: 1.45; position: relative; z-index: 5; }
+.esd-bar p { margin: 0; flex: 1 1 320px; color: #dbe3f0; font-size: 13.5px; }
+.esd-bar p strong { color: #fff; font-weight: 650; }
+.esd-bar nav { display: flex; align-items: center; gap: 8px; margin: 0; }
+body .esd-bar a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 13.5px; font-weight: 650; line-height: 1; text-decoration: none; white-space: nowrap; }
+body .esd-bar a.esd-all { color: #fff; border: 1px solid #5c7099; }
+body .esd-bar a.esd-buy { color: #14110a; background: #f0bf4c; border: 1px solid #f0bf4c; }
+body .esd-bar a:hover { text-decoration: underline; }
+body .esd-bar a:focus-visible, body a.esd-pill:focus-visible, .esd-dlg a:focus-visible, .esd-dlg button:focus-visible { outline: 3px solid #2f6fed; outline-offset: 2px; }
+body a.esd-pill { position: fixed; left: 14px; bottom: 96px; z-index: 99990; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #12233f; border: 1px solid #5c7099; color: #fff; font-size: 14px; font-weight: 650; text-decoration: none; box-shadow: 0 8px 24px rgba(6, 14, 30, .28); visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
+body a.esd-pill.on { visibility: visible; opacity: 1; }
+body dialog.esd-dlg { width: min(500px, calc(100vw - 32px)); margin: auto; padding: 24px; border: 0; border-radius: 16px; background: #fff; color: #14171f; box-shadow: 0 24px 70px rgba(6, 14, 30, .35); z-index: 100000; }
+body dialog.esd-dlg::backdrop { background: rgba(9, 15, 28, .55); }
+body .esd-dlg h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; font-weight: 700; color: #14171f; text-align: left; }
+body .esd-dlg p { margin: 0 0 18px; font-size: 15px; line-height: 1.55; color: #474d5c; text-align: left; }
+.esd-row { display: flex; flex-wrap: wrap; gap: 8px; }
+body .esd-row a, body .esd-row button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin: 0; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 650; line-height: 1; text-decoration: none; cursor: pointer; width: auto; }
+body .esd-row a.esd-buy { background: #12233f; border: 1px solid #12233f; color: #fff; }
+body .esd-row a.esd-alt, body .esd-row button.esd-close { background: #fff; border: 1px solid #8a93a8; color: #14171f; }
+body .esd-sample { margin: 0; padding: 12px clamp(14px, 3vw, 32px); background: #fff4d6; color: #3d2f05; font: 600 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
+@media (max-width: 600px) {
+  .esd-bar p { flex-basis: 100%; font-size: 12.5px; }
+  .esd-bar nav { width: 100%; }
+  body .esd-bar a { flex: 1 1 0; justify-content: center; min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { body a.esd-pill { transition: none; } }
+@media print { .esd-bar, .esd-pill { display: none !important; } }

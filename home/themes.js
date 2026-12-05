@@ -266,6 +266,7 @@ if (WP) { DATA = {
     ]
    ],
    "buy": "/product-page/dewmora-beauty-wordpress-theme",
+   "demo": {"url": "https://ecomswiftllc.github.io/legal/demo/dewmora-beauty/"},
    "docs": "",
    "stage": "paper",
    "gallery": [
@@ -385,6 +386,7 @@ if (WP) { DATA = {
     ]
    ],
    "buy": "/product-page/aurelle-wordpress-theme",
+   "demo": {"url": "https://ecomswiftllc.github.io/legal/demo/aurelle/"},
    "docs": "",
    "stage": "paper",
    "gallery": [
@@ -504,6 +506,7 @@ if (WP) { DATA = {
     ]
    ],
    "buy": "/product-page/vyvora-wordpress-theme",
+   "demo": {"url": "https://ecomswiftllc.github.io/legal/demo/vyvora/"},
    "docs": "",
    "stage": "volt",
    "gallery": [
@@ -627,6 +630,10 @@ if (WP) { DATA = {
    "Dewmora Beauty has a one-click demo import. Aurelle and Vyvora have ready patterns you fill with your own content, or we set them up like the demo for $49.99."
   ],
   [
+   "Can I try a theme before I buy?",
+   "Yes. Every theme has a live demo you can browse on a computer or phone. It is a fixed copy of a sample store: menus and product pages work, while ordering, search, filters, accounts and forms are switched off."
+  ],
+ [
    "What is the $49.99 setup?",
    "We install the theme on your WordPress site and lay it out like the demo. It takes 2 to 3 days. Hosting, paid plugins and adding your product catalogue are not included."
   ],
@@ -780,7 +787,7 @@ function byId(id) { return DATA.themes.filter(function (x) { return x.id === id;
 function nameOf(t) { return '<span class="tname f-' + t.font + '">' + esc(t.name) + "</span>"; }
 function actions(t, inDetails) {
   var h = '<div class="acts"><a class="btn" href="' + esc(t.buy) + '">Buy ' + esc(t.name) + "</a>";
-  if (t.demo) h += '<a class="btn ghost" href="' + esc(t.demo.url) + '" target="_blank" rel="noopener">See demo<span class="sr"> of ' + esc(t.name) + " (opens in a new tab)</span></a>";
+  if (t.demo) h += '<a class="btn ghost" href="' + esc(t.demo.url) + '" target="_blank" rel="noopener">' + (WP ? "Live demo" : "See demo") + '<span class="sr"> of ' + esc(t.name) + " (opens in a new tab)</span></a>";
   if (inDetails && t.docs) h += '<a class="btn ghost" href="' + esc(t.docs) + '">Documentation<span class="sr"> for ' + esc(t.name) + "</span></a>";
   return h + "</div>";
 }
@@ -948,7 +955,7 @@ var PCSS = [
   ".dn{padding:0 4px 0 12px;font:700 14px/1.3 var(--head);letter-spacing:-.01em;white-space:nowrap}",
   ".copy{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;margin-left:auto;min-height:36px;padding:0 13px;border:0;border-radius:999px;background:var(--gold-soft);font:500 13px/1.2 var(--body);color:var(--ink);cursor:pointer;white-space:nowrap}.copy:hover{background:#F1E8CF}",
   ".copy .cl{color:var(--muted)}.pw{font:700 13.5px/1.2 var(--head);letter-spacing:.05em}.copy svg{flex:none}.copy .ok,.copy.done .cp{display:none}.copy.done .ok{display:block}",
-  ".view{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 16px;border-radius:999px;background:#14120E;color:#fff;font:700 13.5px/1.2 var(--head);text-decoration:none;white-space:nowrap}.view:hover{background:#39342A}",
+  ".view{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 16px;border-radius:999px;background:#14120E;color:#fff;font:700 13.5px/1.2 var(--head);text-decoration:none;white-space:nowrap}.view:hover{background:#39342A}.view:only-child{flex:1 1 auto;min-height:44px}",
   "@media (pointer:coarse){.copy,.view{min-height:40px}}",
   "@container (max-width:400px){.dn{display:none}.demo{gap:5px}.copy{flex:1 1 auto;gap:5px;padding:0 8px;font-size:12.5px}.pw{font-size:13px;letter-spacing:.02em}.view{margin-left:auto;padding:0 12px;gap:5px;font-size:13px}}",
   ".addon{margin:0 0 8px}.nb{font-style:normal;white-space:nowrap}",
@@ -1009,9 +1016,9 @@ var I_COPY = '<svg class="cp" width="14" height="14" viewBox="0 0 24 24" fill="n
 function demoHtml(t) {
   if (!t.demo) return "";
   var n = esc(t.name);
-  return '<div class="p"><div class="demo" role="group" aria-label="' + n + ' demo store"><span class="dn">Live demo</span>' +
+  return '<div class="p"><div class="demo" role="group" aria-label="' + n + ' demo store">' + (WP ? "" : '<span class="dn">Live demo</span>') +
     (t.demo.password ? '<button type="button" class="copy" title="Copy password"><span class="cl">Password</span> <b class="pw">' + esc(t.demo.password) + "</b>" + I_COPY + '<span class="sr">, copy</span></button>' : "") +
-    '<a class="view" href="' + esc(t.demo.url) + '" target="_blank" rel="noopener">Open demo' + I_OUT + '<span class="sr"> store (opens in a new tab)</span></a>' +
+    '<a class="view" href="' + esc(t.demo.url) + '" target="_blank" rel="noopener">' + (WP ? "Open live demo" : "Open demo") + I_OUT + '<span class="sr"> store (opens in a new tab)</span></a>' +
     "</div>" + (t.demo.password ? '<span class="sr say" role="status"></span>' : "") + "</div>";
 }
 function total(t) { return (Math.round((parseFloat(t.price) + 49.99) * 100) / 100).toFixed(2); }
@@ -1070,7 +1077,7 @@ function relHtml(t) {
     return '<li><article class="c"><a class="v ' + o.stage + '" href="' + esc(o.buy) + '" tabindex="-1" aria-hidden="true"><img src="' + IMG + a.src + '" width="' + a.w + '" height="' + a.h + '" alt="" loading="lazy" decoding="async"></a>' +
       '<div class="cb"><div class="nm"><h3 class="f-' + o.font + '">' + esc(o.name) + '</h3><span class="pr">$' + esc(o.price) + '</span></div><p class="ni">' + esc(o.niche) + "</p>" +
       '<div class="acts"><a class="btn" href="' + esc(o.buy) + '">View theme<span class="sr"> ' + esc(o.name) + "</span></a>" +
-      (o.demo ? '<a class="btn g" href="' + esc(o.demo.url) + '" target="_blank" rel="noopener">See demo<span class="sr"> of ' + esc(o.name) + " (opens in a new tab)</span></a>" : "") +
+      (o.demo ? '<a class="btn g" href="' + esc(o.demo.url) + '" target="_blank" rel="noopener">' + (WP ? "Live demo" : "See demo") + '<span class="sr"> of ' + esc(o.name) + " (opens in a new tab)</span></a>" : "") +
       "</div>" + (o.demo && o.demo.password ? '<p class="dp">Demo password: <b>' + esc(o.demo.password) + "</b></p>" : "") + "</div></article></li>";
   }).join("");
   return '<div class="p rw"><section class="rel" aria-labelledby="rt"><div class="rh"><h2 id="rt">You may also like</h2><a href="' + PAGE.path + '">See all ' + PAGE.name + '</a></div><ul class="rg">' + cards + "</ul></section></div>";

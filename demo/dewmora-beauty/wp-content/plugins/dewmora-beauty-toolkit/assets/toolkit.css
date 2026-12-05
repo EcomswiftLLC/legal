@@ -1,0 +1,58 @@
+/* Dewmora Beauty Toolkit. Uses the theme's colour tokens, with fallbacks for other themes. */
+.dewmora-offers { flex: 0 0 100%; width: 100%; margin: 0 0 6px; padding: 0; border: 0; min-width: 0; }
+.dewmora-offers legend { margin-bottom: 14px; padding: 0; font: 500 1.35rem/1.3 var(--serif, Georgia, serif); }
+.offer-list { display: grid; gap: 11px; }
+.offer { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 15px 18px; background: var(--paper, #fcf7f2); border: 1.5px solid var(--line, rgba(61, 42, 28, .18)); border-radius: 12px; cursor: pointer; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.offer:hover { border-color: var(--field-line, rgba(61, 42, 28, .42)); }
+.offer:has(input:checked) { border-color: var(--ink, #1a1816); background: #fff; box-shadow: 0 16px 30px -24px rgba(90, 52, 26, .6); }
+.offer:has(input:focus-visible) { outline: 2px solid var(--ink, #1a1816); outline-offset: 2px; }
+.offer input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink, #1a1816); }
+.offer-main, .offer-price { display: flex; flex-direction: column; line-height: 1.45; }
+.offer-price { align-items: flex-end; }
+.offer-name { font-weight: 700; }
+.offer-note, .offer-each { font-size: 13px; color: var(--muted, #655a52); }
+.offer-save { display: block; font-size: 13px; font-weight: 700; color: #8c2344; }
+.offer-price strong { font-size: 18px; }
+.offer-tag { position: absolute; top: -10px; right: 16px; padding: 1px 11px; border-radius: 30px; background: var(--ink, #1a1816); color: #fff; font-size: 11.5px; font-weight: 600; line-height: 1.7; }
+
+.dewmora-set { grid-column: 1 / -1; margin-top: 56px; padding: clamp(22px, 3vw, 38px); background: #f0e0d3; border-radius: 16px; clear: both; }
+.dewmora-set h2 { margin: 0 0 22px; text-align: center; font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.set-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 46px; margin: 0 0 24px; padding: 0; list-style: none; }
+.set-items li { position: relative; display: flex; flex-direction: column; align-items: center; width: 160px; text-align: center; }
+.set-items li + li::before { content: "+"; position: absolute; left: -31px; top: 62px; font: 400 26px var(--serif, Georgia, serif); }
+.set-items a { display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; }
+.set-items img { width: 150px; height: 150px; object-fit: cover; border-radius: 12px; }
+.set-name { font-weight: 600; font-size: 14px; line-height: 1.4; }
+.set-price { font-size: 14px; color: var(--muted, #655a52); }
+.set-buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 34px; margin: 0; padding-top: 22px; border-top: 1px solid var(--line, rgba(61, 42, 28, .18)); }
+.set-buy p { margin: 0; text-align: center; }
+.set-total { display: flex; justify-content: center; align-items: baseline; gap: 10px; font-size: 26px; font-weight: 700; }
+.set-total del { font-size: 17px; font-weight: 400; color: var(--muted, #655a52); }
+.set-buy .button { min-width: 230px; }
+
+.wish-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0; background: none; border: 0; color: inherit; cursor: pointer; }
+.card-media .wish-button { position: absolute; z-index: 4; top: 4px; right: 4px; width: 40px; height: 40px; border-radius: 50%; }
+.card-media .wish-button:hover { background: rgba(255, 255, 255, .8); }
+.card-media .wish-icon { width: 19px; height: 19px; }
+.wish-button[aria-pressed="true"] .wish-icon { fill: var(--rose, #b8355f); stroke: var(--rose, #b8355f); }
+.wish-button-text { min-height: 44px; margin: 0 0 16px; font: 600 14px var(--sans, sans-serif); text-decoration: underline; text-underline-offset: .25em; }
+.wish-link { position: relative; }
+.wish-count { position: absolute; top: 3px; right: 1px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 20px; background: var(--ink, #1a1816); color: #fff; font: 700 10.5px/17px var(--sans, sans-serif); text-align: center; }
+.wishlist-items { margin: 0; padding: 0; list-style: none; }
+.wishlist-items li { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding: 18px 0; border-bottom: 1px solid var(--line, rgba(61, 42, 28, .18)); }
+.wishlist-items img { width: 88px; height: 88px; object-fit: cover; border-radius: 10px; }
+.wishlist-items li > div { display: flex; flex-direction: column; flex: 1 1 180px; }
+.wishlist-name { font-weight: 600; text-decoration: none; }
+.wishlist-remove { min-height: 44px; padding: 0 6px; background: none; border: 0; text-decoration: underline; cursor: pointer; font: inherit; font-size: 14px; }
+.wishlist-empty { padding: 30px 0; text-align: center; }
+.signup-trap { position: absolute; left: -9999px; }
+
+@media (max-width: 600px) {
+	.offer { gap: 11px; padding: 14px 13px; }
+	.set-items { flex-direction: column; align-items: stretch; gap: 10px; }
+	.set-items li { flex-direction: row; align-items: center; gap: 12px; width: auto; text-align: left; }
+	.set-items li + li::before { content: none; }
+	.set-items a { flex-direction: row; flex: 1; }
+	.set-items img { width: 64px; height: 64px; }
+	.set-buy .button { width: 100%; }
+}
