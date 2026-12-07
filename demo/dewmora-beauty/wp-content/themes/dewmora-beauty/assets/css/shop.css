@@ -87,7 +87,7 @@ p.stars:not(.selected) a:hover ~ a::before { color: #b49c8a; }
 .single-product .shop-main { padding-bottom: 80px; }
 .single-product div.product { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 0 clamp(28px, 4.6vw, 66px); align-items: start; }
 .single-product div.product > .woocommerce-notices-wrapper { grid-column: 1 / -1; }
-.single-product div.product > .woocommerce-product-gallery { grid-column: 1; grid-row: 1; position: sticky; top: 24px; min-width: 0; }
+.single-product div.product > .woocommerce-product-gallery { grid-column: 1; grid-row: 1; position: relative; min-width: 0; }
 .single-product div.product > .summary { grid-column: 2; grid-row: 1; min-width: 0; }
 .single-product div.product > .woocommerce-tabs, .single-product div.product > section.products, .single-product div.product > .woocommerce-product-details__tabs { grid-column: 1 / -1; }
 .single-badge { top: 14px; left: 14px; font-size: 13px; z-index: 9; }
