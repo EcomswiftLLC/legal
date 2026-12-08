@@ -93,7 +93,9 @@
     if (!cards.length) return false;
     if (!document.getElementById("es-sfaq-a11y")) {
       var st = document.createElement("style"); st.id = "es-sfaq-a11y";
-      st.textContent = "#comp-mwj9nd3a a:focus-visible,#comp-mwjb2xgf a:focus-visible,#comp-mwjaxv7m a:focus-visible,#comp-mwjb2xgf:focus-visible,#comp-mwjaxv7m:focus-visible{outline:2px solid #fff!important;outline-offset:3px!important;border-radius:999px}";
+      st.textContent = "#comp-mwj9nd3a a:focus-visible,#comp-mwjb2xgf a:focus-visible,#comp-mwjaxv7m a:focus-visible,#comp-mwjb2xgf:focus-visible,#comp-mwjaxv7m:focus-visible{outline:2px solid #fff!important;outline-offset:3px!important;border-radius:999px}" +
+        /* Phones: one card's text box has its own line height; match all twelve. */
+        "@media(max-width:768px){#comp-mwj9nd3a .wixui-repeater__item p{line-height:1.4!important}}";
       document.head.appendChild(st);
     }
     var n = 0;
