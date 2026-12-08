@@ -95,7 +95,7 @@
     return true;
   }
   /* Accessibility + SEO polish for the service cards: real alt text instead of file names,
-     unique link names instead of twelve identical "Read more" links, visible keyboard focus. */
+     a distinct spoken name for each of the identical "View packages" links. */
   function polish() {
     var cards = document.querySelectorAll(".wixui-repeater__item");
     if (!cards.length) return false;
@@ -116,7 +116,11 @@
         img.setAttribute("decoding", "async");
       }
       var a = c.querySelector("a");
-      if (a) { a.setAttribute("aria-label", "Read more about " + title); n++; }
+      if (a) {
+        /* The spoken name starts with the visible button text, then names the service. */
+        a.setAttribute("aria-label", (txt(a) || "View") + " for " + title);
+        n++;
+      }
     });
     return n >= cards.length;
   }
