@@ -88,7 +88,7 @@ function card(it) {
 
 function shopHtml(d, cat) {
   var items = cat < 0 ? d.items : d.items.filter(function (i) { return i[2] === cat; });
-  var title = cat < 0 ? "Canva editable invitation templates" : "Canva editable " + d.cats[cat].name.replace(/ Templates$/, " templates");
+  var title = cat < 0 ? "Canva editable invitation templates" : "Canva editable " + d.cats[cat].name.toLowerCase();
   var lead = (cat < 0 ? items.length + " designs for birthdays, weddings, baby showers, holidays and more." : items.length + " designs in this collection.") +
     " Instant download: open your design in a free Canva account, change the wording, then print it or send it.";
   var first = function (c) { return d.items.filter(function (i) { return i[2] === c; }); };
