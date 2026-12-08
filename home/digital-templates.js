@@ -37,7 +37,7 @@ var CSS = BASECSS +
   ".wrap{max-width:1160px;margin:0 auto;padding:28px 24px 72px}" +
   ".crumbs{font-size:14px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}.crumbs a{text-underline-offset:3px}" +
   ".hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding:30px 0 44px}" +
-  "h1{font-size:clamp(34px,4.6vw,54px)}.lead{margin-top:18px;max-width:54ch;color:var(--muted);font-size:18px}" +
+  ".cq{container-type:inline-size}h1{font-size:clamp(34px,4.6cqw,54px)}.lead{margin-top:18px;max-width:54ch;color:var(--muted);font-size:18px}" +
   ".facts{display:grid;grid-template-columns:repeat(2,max-content);gap:8px 28px;margin-top:22px;font-size:15px;font-weight:500}" +
   ".facts li::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--wax);margin-right:10px;vertical-align:2px}" +
   ".btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;background:var(--wax);color:#fff;font:600 16px var(--body);text-decoration:none;border:0;cursor:pointer}" +
@@ -47,7 +47,7 @@ var CSS = BASECSS +
   ".table a{position:absolute;width:58%;background:#fff;padding:8px;box-shadow:0 18px 40px -18px rgba(40,20,20,.45);border-radius:4px}" +
   ".table img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}" +
   ".table a:nth-child(1){left:0;top:12%;transform:rotate(-7deg)}.table a:nth-child(2){right:0;top:3%;transform:rotate(6deg)}.table a:nth-child(3){left:21%;top:30%;transform:rotate(-1deg)}" +
-  "h2{font-size:clamp(26px,3vw,34px);margin-bottom:18px}" +
+  "h2{font-size:clamp(26px,3cqw,34px);margin-bottom:18px}" +
   ".occ{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 16px;margin-bottom:56px}" +
   ".occ a{display:block;text-decoration:none}.occ img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--line)}" +
   ".occ strong{display:block;margin-top:10px;font:600 15px/1.35 var(--body)}.occ span{font-size:14px;color:var(--muted)}.occ a:hover strong{text-decoration:underline;text-underline-offset:4px}" +
@@ -70,8 +70,8 @@ var CSS = BASECSS +
   ".faq{margin-top:60px;max-width:780px}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}" +
   "summary::-webkit-details-marker{display:none}summary::after{content:'+';font-size:20px;line-height:1.2;color:var(--wax)}details[open] summary::after{content:'\\2212'}details p{padding:0 0 18px;color:var(--muted)}" +
   "[hidden]{display:none!important}" +
-  "@media(max-width:1000px){.occ{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}" +
-  "@media(max-width:760px){.wrap{padding:18px 16px 56px}.hero{grid-template-columns:1fr;gap:22px;padding:22px 0 34px}.facts{grid-template-columns:1fr;gap:4px;margin-top:18px}.occ{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.how{padding:24px}.how ol{grid-template-columns:1fr}input[type=search]{width:100%}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px}}" +
+  "@container (max-width:1000px){.occ{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}" +
+  "@container (max-width:760px){.wrap{padding:18px 16px 56px}.hero{grid-template-columns:1fr;gap:22px;padding:22px 0 34px}.facts{grid-template-columns:1fr;gap:4px;margin-top:18px}.occ{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.how{padding:24px}.how ol{grid-template-columns:1fr}input[type=search]{width:100%}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px}}" +
   "@media(prefers-reduced-motion:reduce){*{transition:none!important}}";
 
 var FAQ = [
@@ -171,7 +171,7 @@ function shop() {
     var host = document.createElement("div");
     host.id = "es-dt-host";
     var root = host.attachShadow({ mode: "open" });
-    root.innerHTML = "<style>" + CSS + "h2{scroll-margin-top:100px}</style><div></div>";
+    root.innerHTML = "<style>" + CSS + "h2{scroll-margin-top:100px}</style><div class='cq'></div>";
     root.lastChild.innerHTML = shopHtml(d, cat);
     wire(root, d, cat);
     var style = document.createElement("style");
