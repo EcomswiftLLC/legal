@@ -3,6 +3,17 @@
   "use strict";
   var C = window.ES_DEMO;
   if (!C) return;
+  /* ?preview=1 is the link for marketplace listings: nothing on the page sells the theme elsewhere */
+  var PREVIEW = /[?&]preview=1\b/.test(location.search);
+  try {
+    if (PREVIEW) sessionStorage.setItem("es-preview", "1");
+    PREVIEW = sessionStorage.getItem("es-preview") === "1";
+  } catch (x) {}
+  if (PREVIEW) {
+    var hide = document.createElement("style");
+    hide.textContent = ".esd-bar nav,a.esd-pill{display:none!important}";
+    document.head.appendChild(hide);
+  }
   var BLOCK = /\/wp-json\b|[?&]rest_route=|admin-ajax\.php|[?&]wc-ajax=|wp-comments-post|wp-login|xmlrpc/i;
 
   /* network: nothing leaves the page except reading the demo's own files */
@@ -52,7 +63,7 @@
     dlg.setAttribute("aria-labelledby", "esd-h");
     var h = el("h2", "", t[0]); h.id = "esd-h";
     var row = el("div", "esd-row");
-    row.appendChild(link("esd-buy", C.buy, "Buy " + C.name + ", $" + C.price));
+    if (!PREVIEW) row.appendChild(link("esd-buy", C.buy, "Buy " + C.name + ", $" + C.price));
     if (kind === "cart" && !/\/cart\/$/.test(location.pathname)) row.appendChild(link("esd-alt", C.base + "/cart/", "See a sample cart"));
     var close = el("button", "esd-close", "Keep browsing"); close.type = "button";
     close.addEventListener("click", function () { dlg.close(); });
@@ -106,6 +117,11 @@
   HTMLFormElement.prototype.submit = function () { notice("form"); };
 
   document.addEventListener("DOMContentLoaded", function () {
+    if (PREVIEW) {
+      var nav = document.querySelector(".esd-bar nav");
+      if (nav) nav.remove();
+      return;
+    }
     var pill = link("esd-pill", C.buy, "Buy theme, $" + C.price);
     pill.setAttribute("aria-label", "Buy " + C.name + " theme, $" + C.price);
     document.body.appendChild(pill);
