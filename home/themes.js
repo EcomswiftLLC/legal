@@ -1224,7 +1224,7 @@ function again() {
   if (!host.isConnected) sp.appendChild(host);
   [].forEach.call(sp.children, function (c) { if (c !== host && c.getAttribute("aria-hidden") !== "true") takeover(); });
 }
-if (WP && !PRE.test(P)) { try { document.title = DATA.title; } catch (e) {} }
+// Page titles come from the site's SEO settings; do not overwrite document.title here.
 if (PRE.test(P)) {
   try { productPage(); } catch (e) { /* keep the native page usable */ }
 } else {
