@@ -108,7 +108,21 @@
         img.setAttribute("decoding", "async");
       }
       var a = c.querySelector("a");
-      if (a) { a.setAttribute("aria-label", "Read more about " + title); n++; }
+      if (a) {
+        var want = "View " + title;
+        var label = [].filter.call(a.querySelectorAll("*"), function (e) {
+          var t = (e.textContent || "").trim();
+          return !e.children.length && (/^read more$/i.test(t) || t === want);
+        })[0];
+        if (label) {
+          /* Write only on change: this runs from a MutationObserver. */
+          if (label.textContent !== want) label.textContent = want;
+          a.removeAttribute("aria-label");
+        } else {
+          a.setAttribute("aria-label", "Read more about " + title);
+        }
+        n++;
+      }
     });
     return n >= cards.length;
   }
