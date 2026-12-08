@@ -226,9 +226,9 @@ if (WP) { DATA = {
  "title": "WordPress themes for WooCommerce stores | Ecom Swift LLC",
  "kicker": "WordPress themes",
  "h1": "WordPress themes for beauty and fashion stores",
- "sub": "Three WooCommerce themes from Ecom Swift LLC, from $34.99, paid once. You get the download straight after checkout and upload it to your own WordPress site.",
+ "sub": "Three WooCommerce themes from Ecom Swift LLC, $49.99 each, paid once. You get the download straight after checkout and upload it to your own WordPress site.",
  "quick": [
-  "From $34.99, paid once",
+  "$49.99 each, paid once",
   "Download straight after checkout",
   "Set up like the demo for $49.99",
   "Free upgrades & lifetime support"
@@ -238,7 +238,7 @@ if (WP) { DATA = {
    "id": "dewmora",
    "name": "Dewmora Beauty",
    "font": "dewmora",
-   "price": "39.99",
+   "price": "49.99",
    "niche": "For skincare and beauty stores",
    "title": "Dewmora Beauty WordPress theme for skincare and cosmetics stores",
    "tagline": "A light, editorial beauty storefront with a one-click demo store.",
@@ -358,7 +358,7 @@ if (WP) { DATA = {
    "id": "aurelle",
    "name": "Aurelle",
    "font": "aurelle",
-   "price": "34.99",
+   "price": "49.99",
    "niche": "For luxury fashion stores",
    "title": "Aurelle WordPress theme for luxury fashion stores",
    "tagline": "Ivory, soft black and large photography for a considered fashion store.",
@@ -478,7 +478,7 @@ if (WP) { DATA = {
    "id": "vyvora-wp",
    "name": "Vyvora",
    "font": "vyvorawp",
-   "price": "34.99",
+   "price": "49.99",
    "niche": "For streetwear stores",
    "title": "Vyvora WordPress theme for streetwear stores",
    "tagline": "Bold color blocks, wide headlines and size pills for streetwear drops.",
@@ -663,8 +663,8 @@ var HOLD = [];
 if (HOLD.length) {
   DATA.themes = DATA.themes.filter(function (t) { return HOLD.indexOf(t.id) < 0; });
   DATA.h1 = "WordPress themes for fashion stores";
-  DATA.sub = "Two WooCommerce block themes from Ecom Swift LLC, $34.99 each, paid once. You get the download straight after checkout and upload it to your own WordPress site.";
-  DATA.quick[0] = "$34.99 each, paid once";
+  DATA.sub = "Two WooCommerce block themes from Ecom Swift LLC, $49.99 each, paid once. You get the download straight after checkout and upload it to your own WordPress site.";
+  DATA.quick[0] = "$49.99 each, paid once";
   DATA.faq[0][1] = "Your own WordPress site that allows theme uploads, with the free WooCommerce plugin, WordPress 6.6 or newer and PHP 7.4 or newer.";
   DATA.faq[1][1] = "No. Aurelle and Vyvora come without photos or products; the screenshots show sample content.";
   DATA.faq[2][1] = "There is no one-click demo import. Both themes have ready patterns you fill with your own content, or we set them up like the demo for $49.99.";
@@ -730,6 +730,7 @@ var CSS = [
 ".btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--gold-soft)}",
 ".btn.gold{background:var(--band-gold);border-color:var(--band-gold);color:var(--ink);flex:none;padding-inline:22px}.btn.gold:hover{background:#E8C676}",
 ".sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
+".was{font:500 14px/1 var(--head);color:#5c6270;text-decoration:line-through;margin-right:6px;white-space:nowrap}",
 ".demo-note{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}.demo-note b{color:var(--ink);font-weight:700;letter-spacing:.03em;user-select:all}",
 ".lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:14.5px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;background:none;border:0;padding:0;cursor:pointer}.lnk:hover{color:var(--gold-ink)}",
 ".sec{padding-block:clamp(26px,4cqi,44px);border-top:1px solid var(--line)}",
@@ -802,14 +803,15 @@ function card(t, i) {
   h += '<div class="thumbs" role="group" aria-label="' + esc(t.name) + ' screenshots" data-th="' + t.id + '">' + g.map(function (s, n) {
     return '<button type="button" data-g="' + t.id + '" data-n="' + n + '" aria-current="' + (n === 0 ? "true" : "false") + '" aria-label="' + esc(s.label) + '"><img src="' + IMG + s.th + '" width="240" height="180" alt="" loading="lazy" decoding="async"></button>';
   }).join("") + "</div>";
-  h += '<div class="cb"><div class="hd"><h2 id="h-' + t.id + '" class="tname f-' + t.font + '">' + esc(t.name) + '</h2><span class="pr"><b>$' + esc(t.price) + "</b><i>once</i></span></div>";
+  h += '<div class="cb"><div class="hd"><h2 id="h-' + t.id + '" class="tname f-' + t.font + '">' + esc(t.name) + '</h2><span class="pr">' + was() + '<b>$' + esc(t.price) + "</b><i>once</i></span></div>";
   h += '<p class="niche">' + esc(t.niche) + '</p><p class="tag">' + esc(t.tagline) + "</p>" + actions(t, false);
   h += '<div class="meta">' + (t.demo && t.demo.password ? '<p class="demo-note">Demo password: <b>' + esc(t.demo.password) + "</b></p>" : "");
   h += '<button type="button" class="lnk" data-open="' + t.id + '">Details<span class="sr"> about ' + esc(t.name) + "</span></button></div>";
   return h + "</div></article>";
 }
+function was() { return '<s class="was"><span class="sr">original price </span>$99.99</s><span class="sr">, now </span>'; }
 function detail(t) {
-  var h = '<details id="d-' + t.id + '"><summary>' + nameOf(t) + '<span class="sp">' + esc(t.tagline) + '</span><span class="pp">$' + esc(t.price) + "</span></summary>";
+  var h = '<details id="d-' + t.id + '"><summary>' + nameOf(t) + '<span class="sp">' + esc(t.tagline) + '</span><span class="pp">' + was() + '$' + esc(t.price) + "</span></summary>";
   h += '<div class="dbody"><div><p class="who">' + esc(t.forWho) + "</p>";
   h += '<dl class="facts">' + t.facts.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>" + actions(t, true);
   if (t.demo && t.demo.password) h += '<p class="demo-note">The demo store asks for a password. Enter <b>' + esc(t.demo.password) + "</b> to view it.</p>";
@@ -951,6 +953,7 @@ var PCSS = [
   "a{color:inherit}",
   ":focus-visible{outline:2px solid var(--gold-ink);outline-offset:2px}",
   ".sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
+".was{font:500 14px/1 var(--head);color:#5c6270;text-decoration:line-through;margin-right:6px;white-space:nowrap}",
   ".demo{display:flex;align-items:center;gap:8px;margin:4px 0 0;padding:5px;border:1px solid var(--line2);border-radius:999px;background:#fff}",
   ".dn{padding:0 4px 0 12px;font:700 14px/1.3 var(--head);letter-spacing:-.01em;white-space:nowrap}",
   ".copy{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;margin-left:auto;min-height:36px;padding:0 13px;border:0;border-radius:999px;background:var(--gold-soft);font:500 13px/1.2 var(--body);color:var(--ink);cursor:pointer;white-space:nowrap}.copy:hover{background:#F1E8CF}",
@@ -1075,7 +1078,7 @@ function relHtml(t) {
   var cards = DATA.themes.filter(function (o) { return o.id !== t.id; }).reverse().slice(0, 3).map(function (o) {
     var a = o.gallery[0];
     return '<li><article class="c"><a class="v ' + o.stage + '" href="' + esc(o.buy) + '" tabindex="-1" aria-hidden="true"><img src="' + IMG + a.src + '" width="' + a.w + '" height="' + a.h + '" alt="" loading="lazy" decoding="async"></a>' +
-      '<div class="cb"><div class="nm"><h3 class="f-' + o.font + '">' + esc(o.name) + '</h3><span class="pr">$' + esc(o.price) + '</span></div><p class="ni">' + esc(o.niche) + "</p>" +
+      '<div class="cb"><div class="nm"><h3 class="f-' + o.font + '">' + esc(o.name) + '</h3><span class="pr">' + was() + '$' + esc(o.price) + '</span></div><p class="ni">' + esc(o.niche) + "</p>" +
       '<div class="acts"><a class="btn" href="' + esc(o.buy) + '">View theme<span class="sr"> ' + esc(o.name) + "</span></a>" +
       (o.demo ? '<a class="btn g" href="' + esc(o.demo.url) + '" target="_blank" rel="noopener">' + (WP ? "Live demo" : "See demo") + '<span class="sr"> of ' + esc(o.name) + " (opens in a new tab)</span></a>" : "") +
       "</div>" + (o.demo && o.demo.password ? '<p class="dp">Demo password: <b>' + esc(o.demo.password) + "</b></p>" : "") + "</div></article></li>";
