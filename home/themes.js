@@ -1103,6 +1103,7 @@ function faqHtml(t) {
     ["What if I do not have a Shopify store yet?", "Tick \u201cI don\u2019t have a store yet, develop one for me\u201d above the Buy Now button. We build the store from scratch and add the theme. The store is yours, and you pay Shopify for its plan."]
   ];
   if (WP) q = wpFaq(t);
+  if (!SETUP[t.id]) q = q.filter(function (x) { return !/buy the setup|do not have a Shopify store/.test(x[0]); });
   q = q.map(function (x) { return [x[0], esc(x[1])]; });
   q.push(["What if the theme is not right for me?", 'Refunds follow our <a href="/refund-policy">refund policy</a>.']);
   if (t.docs) q.push(["Where is the documentation?", '<a href="' + esc(t.docs) + '">Read the ' + esc(t.name) + " documentation</a>. It lists every section and setting."]);
