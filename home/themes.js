@@ -3,7 +3,7 @@
 /* Ecom Swift LLC - /shopify-themes shop page. The native Wix page holds the same copy as real text for search engines; this script draws the page. */
 if (window.__esThemes) return;
 var P = location.pathname.replace(/\/+$/, "").toLowerCase();
-var PRE = /^\/product-page\/(footlight|ourlet|vyvora|luxora|velora)-shopify-theme$/;
+var PRE = /^\/product-page\/(footlight|ourlet|vyvora|luxora|velora|regent)-shopify-theme$/;
 var WPRE = /^\/product-page\/(dewmora-beauty|aurelle|vyvora)-wordpress-theme$/;
 var WP = P === "/wordpress-themes" || WPRE.test(P);
 if (P !== "/shopify-themes" && !PRE.test(P) && !WP) return;
@@ -17,7 +17,7 @@ var DATA = {
   title: "Shopify themes: premium themes for online stores | Ecom Swift LLC",
   kicker: "Shopify themes",
   h1: "Shopify themes for fashion, apparel and jewelry stores",
-  sub: "Five original Online Store 2.0 themes from Ecom Swift LLC. Each costs $49.99 once. You get the theme file straight after checkout and upload it to your own Shopify store.",
+  sub: "Six original Online Store 2.0 themes from Ecom Swift LLC. Each costs $49.99 once. You get the theme file straight after checkout and upload it to your own Shopify store.",
   quick: ["$49.99 per theme, paid once", "Download straight after checkout", "One license covers one store", "Free upgrades & lifetime support"],
   themes: [
     {
@@ -197,6 +197,39 @@ var DATA = {
         { src: "velora-product-mobile.jpg", th: "t-velora-product-mobile.jpg", w: 520, h: 925, label: "Product on a phone", fit: "phone", alt: "Velora product page on a phone: a size guide link and quantity break tiers with a size picker for each item." },
         { src: "velora-mobile.jpg", th: "t-velora-mobile.jpg", w: 520, h: 925, label: "Home on a phone", fit: "phone", alt: "Velora home page on a phone: the header with menu, search, account and bag icons above the fashion hero." }
       ]
+    },
+    {
+      id: "regent", name: "Regent", font: "regent", price: "49.99",
+      niche: "For clothing brands",
+      title: "Regent dark Shopify theme for clothing brands",
+      tagline: "A dark, editorial theme for apparel brands with a short, focused range.",
+      forWho: "Apparel and lifestyle brands with a small range that want a calm, dark storefront with a wide hero, a boxed product grid and quantity offers on the product page.",
+      features: [
+        "Home page sections: hero with the photo on the right, promise strip, boxed product grid with a tagline and Add to Cart, lifestyle banner, values strip and newsletter band",
+        "Star ratings under product titles on product cards, from your review app. A product without a rating shows none",
+        "Product page with color and size picker, size guide, sticky Add to Cart, express checkout buttons, collapsible rows and recommendations",
+        "Ready for quantity breaks with our free Sleek Bundles app",
+        "Collection pages with filters and sorting, a slide-out cart drawer with a free shipping bar, search suggestions and a wishlist that needs no extra app",
+        "Edit, reorder or remove sections in the theme editor. Colors, fonts, logo, menus and social links are settings"
+      ],
+      facts: [["Version", "1.0.0"], ["Color schemes", "Seven"], ["Install guide", "6-page PDF"]],
+      buy: "/product-page/regent-shopify-theme", docs: "",
+      stage: "paper",
+      shots: [{ label: "Regent", desktop: "regent-home.jpg", dw: 1200, dh: 900, mobile: "regent-mobile.jpg", mw: 520, mh: 925,
+        alt: "Regent home page on desktop: a dark hero with a large serif headline beside a man looking out over the sea, and a copper button.",
+        malt: "Regent home page on a phone: the header with menu, search and bag icons above the hero." }],
+      gallery: [
+        { src: "regent-devices.jpg", th: "t-regent-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Regent shown on a laptop, a tablet and a phone: the dark teal hero on each screen." },
+        { src: "regent-live-home-hero.jpg", th: "t-regent-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Regent home page on desktop: a dark hero with a large serif headline beside a man looking out over the sea, a copper button and a strip of store promises." },
+        { src: "regent-live-grid.jpg", th: "t-regent-live-grid.jpg", w: 1200, h: 900, label: "Product grid", alt: "Regent product grid with five boxed cards, each with a star rating, a one-line tagline, a price and Add to Cart. The ratings are samples." },
+        { src: "regent-live-banner.jpg", th: "t-regent-live-banner.jpg", w: 1200, h: 900, label: "Banner, values and signup", alt: "Regent lifestyle banner over a misty lake, a row of four values and a newsletter signup band." },
+        { src: "regent-live-collection-page.jpg", th: "t-regent-live-collection-page.jpg", w: 1200, h: 900, label: "Collection page", alt: "Regent collection page on desktop: a Products heading and a grid of garment cards." },
+        { src: "regent-live-product-page.jpg", th: "t-regent-live-product-page.jpg", w: 1200, h: 900, label: "Product page", alt: "Regent product page on desktop: a sweatshirt photograph beside the price, color and size pickers, quantity and Add to Cart." },
+        { src: "regent-live-bundle.jpg", th: "t-regent-live-bundle.jpg", w: 1200, h: 900, label: "Quantity breaks (Sleek Bundles app)", alt: "Quantity break tiers on a Regent product page, added with the free Sleek Bundles app." },
+        { src: "regent-live-cart.jpg", th: "t-regent-live-cart.jpg", w: 1200, h: 900, label: "Cart page", alt: "Regent cart page on desktop: two items with quantity controls and an order summary." },
+        { src: "regent-product-mobile.jpg", th: "t-regent-product-mobile.jpg", w: 520, h: 925, label: "Product on a phone", fit: "phone", alt: "Regent product page on a phone: the header, a sweatshirt photograph, the title and price." },
+        { src: "regent-mobile.jpg", th: "t-regent-mobile.jpg", w: 520, h: 925, label: "Home on a phone", fit: "phone", alt: "Regent home page on a phone: the header with menu, search and bag icons above the hero." }
+      ]
     }
   ],
   detailsH2: "What is inside each theme",
@@ -209,7 +242,7 @@ var DATA = {
   ],
   faqH2: "Questions before you buy",
   faq: [
-    ["Which Shopify plans can use these themes?", "Any plan that lets you upload a theme. All five use Online Store 2.0, the current Shopify theme architecture."],
+    ["Which Shopify plans can use these themes?", "Any plan that lets you upload a theme. All six use Online Store 2.0, the current Shopify theme architecture."],
     ["Are the photos and products in the screenshots included?", "No. The screenshots come from demo stores with sample photography and products. You get the theme itself, with starter layouts that you fill with your own content."],
     ["Can I use one theme on more than one store?", "One license covers one Shopify store. If you build for clients, buy one license for each client store."],
     ["Does support come with the price?", "Yes. Lifetime support is included. We answer within 2 business days and help with installing the theme, its settings and bugs in the theme. Custom design, code changes and adding your products are paid services."],
@@ -716,6 +749,7 @@ var CSS = [
 ".tname.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600;letter-spacing:-.005em}",
 ".tname.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:-.01em}",
 ".tname.f-dewmora{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:34px;line-height:1.15}.hd .tname.f-dewmora{font-size:28px}.dets summary .tname.f-dewmora{font-size:20px;white-space:nowrap}.tname.f-aurelle{font-family:\"Instrument Serif\",Georgia,serif;font-weight:400}.tname.f-vyvorawp{font-family:Anybody,\"Arial Black\",sans-serif;font-weight:800;font-stretch:125%;font-size:34px;line-height:1.15}",
+".tname.f-regent{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600;letter-spacing:.02em}",
 ".tname.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}",
 ".tname.f-vyvora{font-family:\"Bricolage Grotesque\",var(--head);font-weight:800;letter-spacing:-.045em}",
 ".niche{margin:0;font:600 15px/1.3 var(--head);letter-spacing:-.005em;color:var(--gold-ink)}",
@@ -1005,7 +1039,7 @@ var PCSS = [
   ".nm{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}",
   ".nm h3{font-size:25px;line-height:1.15}",
   ".f-dewmora{font-family:Newsreader,Georgia,serif;font-weight:500}.nm h3.f-dewmora{font-size:22px}.f-aurelle{font-family:\"Instrument Serif\",Georgia,serif;font-weight:400}.f-vyvorawp{font-family:Anybody,sans-serif;font-weight:800;font-stretch:125%}.nm h3.f-vyvorawp{font-size:21px}",
-  ".f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500}.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.f-vyvora{font-family:\"Bricolage Grotesque\",sans-serif;font-weight:800;letter-spacing:-.045em}",
+  ".f-regent{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500}.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.f-vyvora{font-family:\"Bricolage Grotesque\",sans-serif;font-weight:800;letter-spacing:-.045em}",
   ".pr{font:700 15px var(--head)}",
   ".ni{margin:0 0 10px;color:var(--muted);font-size:14px}",
   ".acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}",
