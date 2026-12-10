@@ -216,11 +216,11 @@ var DATA = {
       buy: "/product-page/regent-shopify-theme", docs: "",
       stage: "paper",
       shots: [{ label: "Regent", desktop: "regent-home.jpg", dw: 1200, dh: 900, mobile: "regent-mobile.jpg", mw: 520, mh: 925,
-        alt: "Regent home page on desktop: a dark hero with a large serif headline beside a man looking out over the sea, and a copper button.",
+        alt: "Regent home page on desktop: a dark hero with a large serif headline beside a man in a teal sweatshirt facing the camera, and a copper button.",
         malt: "Regent home page on a phone: the header with menu, search and bag icons above the hero." }],
       gallery: [
         { src: "regent-devices.jpg", th: "t-regent-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Regent shown on a laptop, a tablet and a phone: the dark teal hero on each screen." },
-        { src: "regent-live-home-hero.jpg", th: "t-regent-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Regent home page on desktop: a dark hero with a large serif headline beside a man looking out over the sea, a copper button and a strip of store promises." },
+        { src: "regent-live-home-hero.jpg", th: "t-regent-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Regent home page on desktop: a dark hero with a large serif headline beside a man in a teal sweatshirt facing the camera, a copper button and a strip of store promises." },
         { src: "regent-live-grid.jpg", th: "t-regent-live-grid.jpg", w: 1200, h: 900, label: "Product grid", alt: "Regent product grid with five boxed cards, each with a star rating, a one-line tagline, a price and Add to Cart. The ratings are samples." },
         { src: "regent-live-banner.jpg", th: "t-regent-live-banner.jpg", w: 1200, h: 900, label: "Banner, values and signup", alt: "Regent lifestyle banner over a misty lake, a row of four values and a newsletter signup band." },
         { src: "regent-live-collection-page.jpg", th: "t-regent-live-collection-page.jpg", w: 1200, h: 900, label: "Collection page", alt: "Regent collection page on desktop: a Products heading and a grid of garment cards." },
