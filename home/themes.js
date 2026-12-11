@@ -3,7 +3,7 @@
 /* Ecom Swift LLC - /shopify-themes shop page. The native Wix page holds the same copy as real text for search engines; this script draws the page. */
 if (window.__esThemes) return;
 var P = location.pathname.replace(/\/+$/, "").toLowerCase();
-var PRE = /^\/product-page\/(footlight|ourlet|vyvora|luxora|velora|regent)-shopify-theme$/;
+var PRE = /^\/product-page\/(footlight|ourlet|vyvora|luxora|velora|regent|goldhound)-shopify-theme$/;
 var WPRE = /^\/product-page\/(dewmora-beauty|aurelle|vyvora)-wordpress-theme$/;
 var WP = P === "/wordpress-themes" || WPRE.test(P);
 if (P !== "/shopify-themes" && !PRE.test(P) && !WP) return;
@@ -16,10 +16,43 @@ var IMG = "https://ecomswiftllc.github.io/legal/home/themes/";
 var DATA = {
   title: "Shopify themes: premium themes for online stores | Ecom Swift LLC",
   kicker: "Shopify themes",
-  h1: "Shopify themes for fashion, apparel and jewelry stores",
-  sub: "Six original Online Store 2.0 themes from Ecom Swift LLC. Each costs $49.99 once. You get the theme file straight after checkout and upload it to your own Shopify store.",
+  h1: "Shopify themes for fashion, jewelry and pet stores",
+  sub: "Seven original Online Store 2.0 themes from Ecom Swift LLC. Each costs $49.99 once. You get the theme file straight after checkout and upload it to your own Shopify store.",
   quick: ["$49.99 per theme, paid once", "Download straight after checkout", "One license covers one store", "Free upgrades & lifetime support"],
   themes: [
+    {
+      id: "goldhound", name: "Goldhound", font: "goldhound", price: "49.99",
+      niche: "For dog and pet stores",
+      title: "Goldhound Shopify theme for dog and pet stores",
+      tagline: "A black and gold theme for dog brands, with category cards and a boutique product grid.",
+      forWho: "Dog and pet brands that want a premium storefront with a wide photo hero, category cards, a featured collection and a brand story.",
+      features: [
+        "Home page sections: photo hero, category cards, promise strip, featured collection with Add to Cart, brand story banner, customer quote slider and email signup",
+        "Product page with size and color picker, size guide, sticky Add to Cart, collapsible description and related products",
+        "Slide-out cart drawer with a free shipping message, search suggestions, collection filters and sorting",
+        "Quick add and a wishlist heart on product cards, with no extra app",
+        "Cart, search, blog and article, contact, wishlist, 404, password and gift card pages",
+        "Edit, reorder or remove sections in the theme editor. Images, text and colors are settings"
+      ],
+      facts: [["Version", "1.0.0"], ["Starter catalog", "8 products"], ["Install guide", "6-page PDF"]],
+      buy: "/product-page/goldhound-shopify-theme", docs: "",
+      demo: { url: "https://dont-edit10.myshopify.com/", password: "bushaw" },
+      stage: "paper",
+      shots: [{ label: "Goldhound", desktop: "goldhound-devices.jpg", dw: 1600, dh: 1200, mobile: "goldhound-mobile.jpg", mw: 1600, mh: 1200,
+        alt: "Goldhound theme on a laptop, a tablet and a phone.",
+        malt: "Goldhound layouts on a tablet and three phones." }],
+      gallery: [
+        { src: "goldhound-devices.jpg", th: "t-goldhound-devices.jpg", w: 1600, h: 1200, label: "All devices", alt: "Goldhound theme on a laptop, a tablet and a phone." },
+        { src: "goldhound-full-home.jpg", th: "t-goldhound-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Goldhound whole home page on desktop, from the header to the footer." },
+        { src: "goldhound-featured.jpg", th: "t-goldhound-featured.jpg", w: 1600, h: 1200, label: "Featured collection", alt: "Goldhound category cards and featured dog products." },
+        { src: "goldhound-product.jpg", th: "t-goldhound-product.jpg", w: 1600, h: 1200, label: "Product page", alt: "Goldhound dog harness product page on desktop and phone." },
+        { src: "goldhound-collection.jpg", th: "t-goldhound-collection.jpg", w: 1600, h: 1200, label: "Collection page", alt: "Goldhound collection page with eight dog products." },
+        { src: "goldhound-cart.jpg", th: "t-goldhound-cart.jpg", w: 1600, h: 1200, label: "Cart drawer", alt: "Goldhound slide-out cart with a free shipping message." },
+        { src: "goldhound-story.jpg", th: "t-goldhound-story.jpg", w: 1600, h: 1200, label: "Brand story", alt: "Goldhound brand story banner and customer quote slider." },
+        { src: "goldhound-pages.jpg", th: "t-goldhound-pages.jpg", w: 1600, h: 1200, label: "More pages", alt: "Goldhound cart, journal and contact pages." },
+        { src: "goldhound-mobile.jpg", th: "t-goldhound-mobile.jpg", w: 1600, h: 1200, label: "Tablet and phone", alt: "Goldhound layouts on a tablet and three phones." }
+      ]
+    },
     {
       id: "regent", name: "Regent", font: "regent", price: "49.99",
       niche: "For clothing brands",
@@ -44,7 +77,7 @@ var DATA = {
         { src: "regent-devices.jpg", th: "t-regent-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Regent shown on a laptop, a tablet and a phone: the dark teal hero on each screen." },
         { src: "regent-full-home.jpg", th: "t-regent-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Regent whole home page on desktop, from the header to the footer, shown in columns read left to right." },
         { src: "regent-live-home-hero.jpg", th: "t-regent-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Regent home page on desktop: a dark hero with a large serif headline beside a man in a teal sweatshirt facing the camera, a copper button and a strip of store promises." },
-        { src: "regent-live-grid.jpg", th: "t-regent-live-grid.jpg", w: 1200, h: 900, label: "Product grid", alt: "Regent product grid with five boxed cards, each with a star rating, a one-line tagline, a price and Add to Cart. The ratings are samples." },
+        { src: "regent-live-grid.jpg", th: "t-regent-live-grid.jpg", w: 1200, h: 900, label: "Product grid", alt: "Regent product grid with five boxed cards, each with a star rating, a one-line tagline, a price and Add to Cart." },
         { src: "regent-live-banner.jpg", th: "t-regent-live-banner.jpg", w: 1200, h: 900, label: "Banner, values and signup", alt: "Regent lifestyle banner over a misty lake, a row of four values and a newsletter signup band." },
         { src: "regent-live-collection-page.jpg", th: "t-regent-live-collection-page.jpg", w: 1200, h: 900, label: "Collection page", alt: "Regent collection page on desktop: a Products heading and a grid of garment cards." },
         { src: "regent-live-product-page.jpg", th: "t-regent-live-product-page.jpg", w: 1200, h: 900, label: "Product page", alt: "Regent product page on desktop: a sweatshirt photograph beside the price, color and size pickers, quantity and Add to Cart." },
@@ -245,7 +278,7 @@ var DATA = {
   ],
   faqH2: "Questions before you buy",
   faq: [
-    ["Which Shopify plans can use these themes?", "Any plan that lets you upload a theme. All six use Online Store 2.0, the current Shopify theme architecture."],
+    ["Which Shopify plans can use these themes?", "Any plan that lets you upload a theme. All seven use Online Store 2.0, the current Shopify theme architecture."],
     ["Are the photos and products in the screenshots included?", "No. The screenshots come from demo stores with sample photography and products. You get the theme itself, with starter layouts that you fill with your own content."],
     ["Can I use one theme on more than one store?", "One license covers one Shopify store. If you build for clients, buy one license for each client store."],
     ["Does support come with the price?", "Yes. Lifetime support is included. We answer within 2 business days and help with installing the theme, its settings and bugs in the theme. Custom design, code changes and adding your products are paid services."],
@@ -776,6 +809,7 @@ var CSS = [
 ".tname.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600;letter-spacing:-.005em}",
 ".tname.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:-.01em}",
 ".tname.f-dewmora{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:34px;line-height:1.15}.hd .tname.f-dewmora{font-size:28px}.dets summary .tname.f-dewmora{font-size:20px;white-space:nowrap}.tname.f-aurelle{font-family:\"Instrument Serif\",Georgia,serif;font-weight:400}.tname.f-vyvorawp{font-family:Anybody,\"Arial Black\",sans-serif;font-weight:800;font-stretch:125%;font-size:34px;line-height:1.15}",
+".tname.f-goldhound{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}",
 ".tname.f-regent{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600;letter-spacing:.02em}",
 ".tname.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}",
 ".tname.f-vyvora{font-family:\"Bricolage Grotesque\",var(--head);font-weight:800;letter-spacing:-.045em}",
@@ -1066,7 +1100,7 @@ var PCSS = [
   ".nm{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}",
   ".nm h3{font-size:25px;line-height:1.15}",
   ".f-dewmora{font-family:Newsreader,Georgia,serif;font-weight:500}.nm h3.f-dewmora{font-size:22px}.f-aurelle{font-family:\"Instrument Serif\",Georgia,serif;font-weight:400}.f-vyvorawp{font-family:Anybody,sans-serif;font-weight:800;font-stretch:125%}.nm h3.f-vyvorawp{font-size:21px}",
-  ".f-regent{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500}.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.f-vyvora{font-family:\"Bricolage Grotesque\",sans-serif;font-weight:800;letter-spacing:-.045em}",
+  ".f-goldhound{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-regent{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500}.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.f-vyvora{font-family:\"Bricolage Grotesque\",sans-serif;font-weight:800;letter-spacing:-.045em}",
   ".pr{font:700 15px var(--head)}",
   ".ni{margin:0 0 10px;color:var(--muted);font-size:14px}",
   ".acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}",
