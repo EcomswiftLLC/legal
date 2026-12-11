@@ -315,7 +315,7 @@ var DATA = {
   ],
   faqH2: "Questions before you buy",
   faq: [
-    ["Which Shopify plans can use these themes?", "Any plan that lets you upload a theme. All seven use Online Store 2.0, the current Shopify theme architecture."],
+    ["Which Shopify plans can use these themes?", "Any plan that lets you upload a theme. All of them use Online Store 2.0, the current Shopify theme architecture."],
     ["Are the photos and products in the screenshots included?", "No. The screenshots come from demo stores with sample photography and products. You get the theme itself, with starter layouts that you fill with your own content."],
     ["Can I use one theme on more than one store?", "One license covers one Shopify store. If you build for clients, buy one license for each client store."],
     ["Does support come with the price?", "Yes. Lifetime support is included. We answer within 2 business days and help with installing the theme, its settings and bugs in the theme. Custom design, code changes and adding your products are paid services."],
@@ -788,6 +788,24 @@ if (WP) { DATA = {
  },
  "foot": "Prices are in US dollars and are one-time. Screenshots show demo stores with sample content. WordPress and WooCommerce are trademarks of their owners; these themes are made by Ecom Swift LLC and are not endorsed by them."
 };
+/* Affordable premium themes: wording for new and growing stores (owner order 2026-12-11). */
+DATA.title = (WP ? "Affordable premium WordPress themes" : "Affordable premium Shopify themes") + " for new and growing stores | Ecom Swift LLC";
+DATA.h1 = WP ? "Affordable premium WordPress themes for new and growing stores" : "Affordable premium Shopify themes for new and growing stores";
+DATA.sub = WP
+  ? "Looking for a cheap premium WordPress theme for your first online store? These WooCommerce block themes are $49.99 each, paid once, with no monthly fee. Download straight after checkout and upload to your own site."
+  : "Looking for a cheap premium Shopify theme for your first store? Each original Online Store 2.0 theme is $49.99, paid once, with no monthly fee. Pick one for your niche and download it straight away, or let our team set it up.";
+DATA.quick[0] = WP ? "$49.99 each, paid once, no monthly fee" : "$49.99 per theme, paid once, no monthly fee";
+DATA.faq.unshift.apply(DATA.faq, WP ? [
+  ["What is the best affordable WordPress theme for a new online store?", "The best one is the one that fits what you sell. Each of these WooCommerce themes costs $49.99 once (regularly $99.99), with no monthly fee, so you choose by style: beauty, luxury fashion or streetwear. You get lifetime support and free upgrades with every one."],
+  ["Are cheap WordPress themes good enough for beginners?", "A low price is fine when the theme is built well. Ours are WooCommerce block themes, so you change colors, fonts and sections in the WordPress editor without writing code. Aurelle and Vyvora ship with ready patterns you fill with your own content."],
+  ["How much does a WordPress theme cost?", "$49.99 per theme, paid once, reduced from $99.99. There is no yearly fee for the theme. Setup like the demo is optional at $29.99. WordPress hosting and the free WooCommerce plugin are separate."]
+] : [
+  ["What is the best affordable Shopify theme for a new store?", "The best one is the theme that fits what you sell. Every theme here is $49.99 once (regularly $99.99), so price does not decide it. All of them use Online Store 2.0, work on phones and come with lifetime support. Start with the niche: fashion, streetwear, jewelry or pets."],
+  ["Are cheap Shopify themes good enough for beginners?", "Often, yes, if the theme is well built. For a first store you want clear sections you can edit without code, product pages that work on phones, and support when you get stuck. Our themes have all three, for $49.99 paid once."],
+  ["Do I need a premium theme to start selling?", "No. A free theme can sell, too. A premium theme saves you design time: you get ready home, product and collection layouts made for your niche, instead of building them yourself. At $49.99 once, with no monthly fee, it is a small cost for a first store."],
+  ["How much does a Shopify theme cost?", "$49.99 per theme, paid once, reduced from $99.99. You can look at a free demo first. Setup like the demo is optional at $29.99, and you can add the free Sleek Bundles app for quantity breaks. Your Shopify plan is billed separately by Shopify."],
+  ["Which theme should I pick when I am just starting or growing?", "Choose by what you sell. Pick a fashion theme for clothing, Vyvora for streetwear, Luxora for jewelry or PawElite for pets. If you are growing, look for quick add, a cart drawer and a place for quantity breaks on the product page. Not sure? Write to support@ecomswiftllc.com."]
+]);
 /* Themes that are written up above but not on sale yet. Empty this list to release them. */
 var HOLD = [];
 if (HOLD.length) {
@@ -1066,7 +1084,7 @@ function picker() {
   h += '<li><h2>We set it up like the demo<span><s><span class="sr">regular price </span>$299</s>+$29.99</span></h2><p>Home, collection and product pages, your logo, colors and menus. Takes 2\u20133 days.</p></li>';
   h += '<li><h2>No store yet?<span>Free</span></h2><p>Add the setup and we build your store from scratch at no extra charge. Your Shopify plan is billed by Shopify.</p></li></ul></section></div>';
   h += '<div class="in"><ul class="quick trust">' + DATA.quick.slice(1).map(tick).join("") + "</ul>";
-  h += '<div class="shelf" id="shelf"><h2 tabindex="-1">Find your niche</h2><p>More niches are on the way. <a href="/contact">Tell us what you sell</a></p></div>';
+  h += '<div class="shelf" id="shelf"><h2 tabindex="-1">Affordable premium themes</h2><p>Made for new store owners and growing stores. Find your niche below. More niches are on the way. <a href="/contact">Tell us what you sell</a></p></div>';
   h += '<ul class="niches" aria-label="Filter themes by niche">' + NICHES.map(function (n) {
     var list = inNiche(n);
     return '<li><button type="button" class="nb2" data-niche="' + n.key + '" aria-pressed="' + (n.key === on) + '"><span class="stack" aria-hidden="true">' +
@@ -1186,7 +1204,8 @@ function ld() {
   });
   s.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": [
     { "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.ecomswiftllc.com/" }, { "@type": "ListItem", "position": 2, "name": PAGE.name, "item": "https://www.ecomswiftllc.com" + PAGE.path }] },
-    { "@type": "ItemList", "name": PAGE.name + " by Ecom Swift LLC", "itemListElement": items }
+    { "@type": "ItemList", "name": PAGE.name + " by Ecom Swift LLC", "itemListElement": items },
+    { "@type": "FAQPage", "mainEntity": DATA.faq.map(function (q) { return { "@type": "Question", "name": q[0], "acceptedAnswer": { "@type": "Answer", "text": q[1] } }; }) }
   ] });
   document.head.appendChild(s);
 }
