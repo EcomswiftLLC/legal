@@ -800,9 +800,39 @@ if (HOLD.length) {
   DATA.faq[2][1] = "There is no one-click demo import. Both themes have ready patterns you fill with your own content, or we set them up like the demo for $29.99.";
 }
 PRE = WPRE; }
+var ANIM = {"velora": 2.176, "luxora": 2.334, "vyvora": 4.6, "ourlet": 4.6, "footlight": 3.885, "pawelite": 1.608, "goldhound": 1.501, "regent": 1.771, "aurelle": 4.6, "dewmora": 2.944, "vyvora-wp": 3.824};
+DATA.themes.forEach(function (t) {
+  var a = ANIM[t.id], d = t.gallery[0]; if (!a) return;
+  t.gallery.unshift({ live: true, src: d.src, th: d.th, w: d.w, h: d.h, r: a, label: "Live preview", alt: t.name + " home page scrolling on a laptop, a tablet and a phone." });
+});
 var PAGE = WP ? { path: "/wordpress-themes", name: "WordPress themes" } : { path: "/shopify-themes", name: "Shopify themes" };
 /* product page address -> theme id */
 function slugId(s) { return WP ? ({ "dewmora-beauty": "dewmora", vyvora: "vyvora-wp" }[s] || s) : s; }
+var SCENE_CSS = [
+  ".scene{position:absolute;inset:0;display:block;container-type:size;overflow:hidden;pointer-events:none}",
+  ".scene::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 72% 58% at 50% 42%,rgba(255,255,255,.4),transparent 72%)}",
+  ".dark .scene::before{background:radial-gradient(ellipse 72% 58% at 50% 42%,rgba(255,255,255,.13),transparent 72%)}",
+  ".dv{position:absolute;display:block}",
+  ".scr{display:block;position:relative;overflow:hidden;background:#fff;width:var(--sw);height:var(--sh)}",
+  ".lap{--z:1;left:10cqw;top:6.5cqw;width:80cqw;--sw:77.8cqw;--sh:48.6cqw;filter:drop-shadow(0 2.6cqw 2.8cqw rgba(0,0,0,.34))}",
+  ".lid{display:block;position:relative;padding:1.1cqw;background:linear-gradient(160deg,#2e2f34,#0a0a0c 62%);border-radius:1.7cqw 1.7cqw .5cqw .5cqw;box-shadow:inset 0 0 0 .15cqw rgba(255,255,255,.17)}",
+  ".lap .scr{border-radius:.5cqw}",
+  ".cam{position:absolute;left:50%;top:.38cqw;width:.45cqw;height:.45cqw;margin-left:-.22cqw;border-radius:50%;background:#1c2331;box-shadow:inset 0 0 0 .1cqw #3b4458}",
+  ".base{display:block;position:relative;height:2.3cqw;margin:0 -4.5cqw;background:linear-gradient(#e8eaed,#b5b9c0 55%,#8e929a);border-radius:.3cqw .3cqw 2.4cqw 2.4cqw/.3cqw .3cqw 1.6cqw 1.6cqw;box-shadow:inset 0 .15cqw 0 rgba(255,255,255,.75)}",
+  ".base::after{content:'';position:absolute;left:50%;top:0;width:14cqw;height:.9cqw;margin-left:-7cqw;background:linear-gradient(#9a9ea5,#c7cacf);border-radius:0 0 1.2cqw 1.2cqw}",
+  ".tab{left:2.2cqw;bottom:10cqw;padding:1.1cqw;--sw:21.8cqw;--sh:29cqw;--z:1.5;background:#0d0d10;border-radius:2.3cqw;box-shadow:0 0 0 .16cqw #55565c,0 0 0 .32cqw rgba(0,0,0,.22),0 2.2cqw 3.6cqw rgba(0,0,0,.42),0 .5cqw 1cqw rgba(0,0,0,.3)}",
+  ".tab .scr{border-radius:1.2cqw}",
+  ".pho{right:3.2cqw;bottom:10cqw;padding:.6cqw;--sw:10.4cqw;--sh:22.4cqw;--z:2.5;background:#0d0d10;border-radius:2.2cqw;box-shadow:0 0 0 .14cqw #55565c,0 0 0 .3cqw rgba(0,0,0,.22),0 2cqw 3.2cqw rgba(0,0,0,.45),0 .5cqw 1cqw rgba(0,0,0,.3)}",
+  ".pho .scr{border-radius:1.7cqw}",
+  ".isl{position:absolute;left:50%;top:1.2cqw;width:3.2cqw;height:.9cqw;margin-left:-1.6cqw;border-radius:1cqw;background:#050506}",
+  ".scene .pg{display:block;width:max(calc(var(--sw)*var(--z)),calc(var(--sh)/var(--r)));margin-left:calc((var(--sw) - max(calc(var(--sw)*var(--z)),calc(var(--sh)/var(--r))))/2);height:auto;max-width:none;object-fit:fill;--ty:calc(max(var(--r)*var(--sw)*var(--z) - var(--sh),0cqw)*-1);transform:translate3d(0,0,0);will-change:transform;animation:espg var(--d,36s) ease-in-out infinite;animation-play-state:paused}",
+  ".scene .tab .pg{animation-duration:calc(var(--d,36s)*.8);animation-delay:calc(var(--d,36s)*-.3)}",
+  ".scene .pho .pg{animation-duration:calc(var(--d,36s)*.65);animation-delay:calc(var(--d,36s)*-.5)}",
+  ".scene.on .pg{animation-play-state:running}",
+  ".view.hold .scene .pg{animation-play-state:paused}",
+  "@keyframes espg{0%,7%{transform:translate3d(0,0,0)}47%,55%{transform:translate3d(0,var(--ty),0)}95%,100%{transform:translate3d(0,0,0)}}",
+  "@media (prefers-reduced-motion:reduce){.scene .pg{animation:none!important}.mo{display:none!important}}"
+].join("");
 var CSS = [
 ":host{display:block;--bg:#FBFAF7;--paper:#FFFFFF;--soft:#F8F7F4;--ink:#14120E;--ink2:#3A362D;--muted:#5E584B;--line:#E7E3D9;--line2:#D6D0C1;--gold:#B8923A;--gold-ink:#7A5A12;--gold-soft:#F5EDDA;--band:#14120E;--band-fg:#F5F1E6;--band-muted:#B9B09B;--band-gold:#DDB85F;--st-dark:#2A1D16;--st-paper:#E9DECB;--st-volt:#C8F032;--head:\"Schibsted Grotesk\",\"Segoe UI\",system-ui,sans-serif;--body:\"Hanken Grotesk\",\"Segoe UI\",system-ui,sans-serif;color-scheme:light}",
 "*{box-sizing:border-box}",
@@ -940,6 +970,11 @@ var CSS = [
 ".lb .x{position:absolute;top:-52px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer}",
 ".lb .nav.p{left:4px}.lb .nav.n{right:4px}",
 "@media (max-width:560px){.cap{font-size:12.5px}.lb .x{top:-50px}}",
+SCENE_CSS,
+".zoom.live>img{display:none}.zoom:not(.live)>.scene{display:none}.zoom .scene{pointer-events:none}",
+".mo{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);display:none;place-items:center;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.55)}",
+".mo::after{content:\"\";position:absolute;inset:-6px}.zoom.live~.mo{display:grid}.mo .pl,.view.hold .mo .ps{display:none}.view.hold .mo .pl{display:block}",
+".thumbs button{position:relative}.lv{position:absolute;left:3px;bottom:3px;padding:2px 4px;border-radius:99px;background:rgba(20,18,14,.88);color:#fff;font:700 9px/1 var(--head);letter-spacing:.06em}",
 "@media (prefers-reduced-motion:no-preference){.btn{transition:background .2s,border-color .2s}.thumbs button{transition:opacity .15s}}",
 "@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}"
 ].join("");
@@ -956,16 +991,36 @@ function actions(t, inDetails) {
   if (inDetails && t.docs) h += '<a class="btn ghost" href="' + esc(t.docs) + '">Documentation<span class="sr"> for ' + esc(t.name) + "</span></a>";
   return h + "</div>";
 }
+var MO = '<svg class="ps" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1"/><rect x="13.5" y="5" width="4.5" height="14" rx="1"/></svg><svg class="pl" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+/* Live cover: the theme's whole home page scrolls on a laptop, a tablet and a phone. Pictures live in home/themes/anim/<id>-l|t|p.webp (1000, 600, 360 wide). */
+function scene(t, eager) {
+  var r = t.gallery[0].r, u = IMG + "anim/" + t.id + "-";
+  var d = Math.round(Math.min(48, Math.max(28, 16 + r * 7)));
+  function im(k, w, lazy) { return '<img class="pg" src="' + u + k + '.webp?v=1" width="' + w + '" height="' + Math.round(w * r) + '" alt="" decoding="async"' + (lazy ? ' loading="lazy"' : "") + ">"; }
+  return '<span class="scene" aria-hidden="true" style="--r:' + r + ";--d:" + d + 's">' +
+    '<span class="dv lap"><span class="lid"><span class="cam"></span><span class="scr">' + im("l", 1000, !eager) + '</span></span><span class="base"></span></span>' +
+    '<span class="dv tab"><span class="scr">' + im("t", 600, true) + '</span></span>' +
+    '<span class="dv pho"><span class="scr">' + im("p", 360, true) + '</span><span class="isl"></span></span></span>';
+}
+/* Motion runs only while a cover is on screen. */
+function scenes(root) {
+  var l = root.querySelectorAll(".scene"); if (!l.length) return;
+  if (!("IntersectionObserver" in window)) { [].forEach.call(l, function (e) { e.classList.add("on"); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("on", e.isIntersecting); }); }, { threshold: 0.2 });
+  [].forEach.call(l, function (e) { io.observe(e); });
+}
 function card(t, i) {
   var g = t.gallery, a = g[0];
   var h = '<article class="card" id="c-' + t.id + '" aria-labelledby="h-' + t.id + '" data-id="' + t.id + '">';
-  h += '<div class="view ' + t.stage + '"><button type="button" class="zoom' + (a.fit === "phone" ? " phone" : "") + '" data-zoom="' + t.id + '" aria-label="Enlarge screenshot: ' + esc(a.label) + '">';
-  h += '<img src="' + IMG + a.src + '" width="' + a.w + '" height="' + a.h + '" alt="' + esc(a.alt) + '"' + (i < 2 ? "" : ' loading="lazy"') + ' decoding="async"></button>';
+  h += '<div class="view ' + t.stage + '"><button type="button" class="zoom' + (a.fit === "phone" ? " phone" : "") + (a.live ? " live" : "") + '" data-zoom="' + t.id + '" aria-label="Enlarge screenshot: ' + esc(a.label) + '">';
+  if (a.live) h += scene(t, i < 2);
+  h += '<img' + (a.live ? "" : ' src="' + IMG + a.src + '"') + ' width="' + a.w + '" height="' + a.h + '" alt="' + esc(a.alt) + '"' + (i < 2 ? "" : ' loading="lazy"') + ' decoding="async"></button>';
+  h += '<button type="button" class="mo" data-mo="1" aria-pressed="false" aria-label="Pause the live preview">' + MO + "</button>";
   h += '<button type="button" class="nav p" data-step="-1" data-g="' + t.id + '" aria-label="Previous screenshot of ' + esc(t.name) + '">' + ic(LEFT, 18) + "</button>";
   h += '<button type="button" class="nav n" data-step="1" data-g="' + t.id + '" aria-label="Next screenshot of ' + esc(t.name) + '">' + ic(RIGHT, 18) + "</button>";
   h += '<span class="cap" aria-live="polite" data-cap="' + t.id + '">' + esc(a.label) + "</span></div>";
   h += '<div class="thumbs" role="group" aria-label="' + esc(t.name) + ' screenshots" data-th="' + t.id + '">' + g.map(function (s, n) {
-    return '<button type="button" data-g="' + t.id + '" data-n="' + n + '" aria-current="' + (n === 0 ? "true" : "false") + '" aria-label="' + esc(s.label) + '"><img src="' + IMG + s.th + '" width="240" height="180" alt="" loading="lazy" decoding="async"></button>';
+    return '<button type="button" data-g="' + t.id + '" data-n="' + n + '" aria-current="' + (n === 0 ? "true" : "false") + '" aria-label="' + esc(s.label) + '"><img src="' + IMG + s.th + '" width="240" height="180" alt="" loading="lazy" decoding="async">' + (s.live ? '<i class="lv" aria-hidden="true">LIVE</i>' : "") + "</button>";
   }).join("") + "</div>";
   h += '<div class="cb"><div class="hd"><h2 id="h-' + t.id + '" class="tname f-' + t.font + '">' + esc(t.name) + '</h2><span class="pr">' + was() + '<b>$' + esc(t.price) + "</b><i>once</i></span></div>";
   h += '<p class="niche">' + esc(t.niche) + '</p>' + (WP ? '<p class="tag">' + esc(t.tagline) + "</p>" : "") + actions(t, false);
@@ -1052,8 +1107,9 @@ function show(id, n) {
   var s = g[n];
   var card = R.querySelector('[data-id="' + id + '"]');
   var z = card.querySelector(".zoom"), im = z.querySelector("img");
-  im.src = IMG + s.src; im.width = s.w; im.height = s.h; im.alt = s.alt;
-  z.className = "zoom" + (s.fit === "phone" ? " phone" : "");
+  if (!s.live) im.src = IMG + s.src;
+  im.width = s.w; im.height = s.h; im.alt = s.live ? "" : s.alt;
+  z.className = "zoom" + (s.fit === "phone" ? " phone" : "") + (s.live ? " live" : "");
   z.setAttribute("aria-label", "Enlarge screenshot: " + s.label);
   card.querySelector("[data-cap]").textContent = s.label;
   [].forEach.call(card.querySelectorAll(".thumbs button"), function (b, k) { b.setAttribute("aria-current", k === n ? "true" : "false"); });
@@ -1097,6 +1153,7 @@ function bind() {
       history.replaceState(history.state, "", location.pathname + (q.length ? "?" + q.join("&") : "") + location.hash);
       return;
     }
+    if ((b = t.closest("button[data-mo]"))) { var on = b.closest(".view").classList.toggle("hold"); b.setAttribute("aria-pressed", on ? "true" : "false"); b.setAttribute("aria-label", on ? "Play the live preview" : "Pause the live preview"); return; }
     if ((b = t.closest("button[data-step]"))) { var id = b.getAttribute("data-g"); show(id, (cur[id] || 0) + +b.getAttribute("data-step")); return; }
     if ((b = t.closest(".thumbs button"))) { show(b.getAttribute("data-g"), +b.getAttribute("data-n")); return; }
     if ((b = t.closest("button[data-zoom]"))) { lbId = b.getAttribute("data-zoom"); fillLb(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); return; }
@@ -1125,7 +1182,7 @@ function ld() {
   var old = document.getElementById("es-themes-ld"); if (old) old.remove();
   var s = document.createElement("script"); s.type = "application/ld+json"; s.id = "es-themes-ld";
   var items = DATA.themes.map(function (t, i) {
-    return { "@type": "ListItem", "position": i + 1, "item": { "@type": "Product", "name": t.title, "description": t.tagline + " " + t.forWho, "brand": { "@type": "Brand", "name": "Ecom Swift LLC" }, "image": t.gallery.map(function (g) { return IMG + g.src; }), "url": "https://www.ecomswiftllc.com" + t.buy, "offers": { "@type": "Offer", "price": t.price, "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.ecomswiftllc.com" + t.buy } } };
+    return { "@type": "ListItem", "position": i + 1, "item": { "@type": "Product", "name": t.title, "description": t.tagline + " " + t.forWho, "brand": { "@type": "Brand", "name": "Ecom Swift LLC" }, "image": t.gallery.filter(function (x) { return !x.live; }).map(function (g) { return IMG + g.src; }), "url": "https://www.ecomswiftllc.com" + t.buy, "offers": { "@type": "Offer", "price": t.price, "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.ecomswiftllc.com" + t.buy } } };
   });
   s.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": [
     { "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.ecomswiftllc.com/" }, { "@type": "ListItem", "position": 2, "name": PAGE.name, "item": "https://www.ecomswiftllc.com" + PAGE.path }] },
@@ -1147,6 +1204,7 @@ function takeover() {
     R = host.attachShadow({ mode: "open" });
     R.innerHTML = "<style>" + CSS + "</style>" + build();
     bind();
+    scenes(R);
     if (!WP) applyNiche(nicheNow());
   }
   if (!host.isConnected) sp.appendChild(host);
@@ -1224,7 +1282,7 @@ var PCSS = [
   ".rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}",
   "@container (max-width:680px){.rg{grid-template-columns:minmax(0,1fr)}}",
   ".c{display:flex;flex-direction:column;height:100%;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#fff}",
-  ".v{display:block;aspect-ratio:4/3;overflow:hidden;background:#E9DECB}.v.dark{background:#2A1D16}.v.volt{background:#C8F032}",
+  ".v{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;background:#E9DECB}.v.dark{background:#2A1D16}.v.volt{background:#C8F032}",
   ".v img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}",
   ".cb{display:flex;flex-direction:column;gap:3px;flex:1;padding:12px 14px 14px}",
   ".nm{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}",
@@ -1305,7 +1363,7 @@ function relHtml(t) {
   if (WP) others.reverse();
   var cards = others.slice(0, 3).map(function (o) {
     var a = o.gallery[0];
-    return '<li><article class="c"><a class="v ' + o.stage + '" href="' + esc(o.buy) + '" tabindex="-1" aria-hidden="true"><img src="' + IMG + a.src + '" width="' + a.w + '" height="' + a.h + '" alt="" loading="lazy" decoding="async"></a>' +
+    return '<li><article class="c"><a class="v ' + o.stage + '" href="' + esc(o.buy) + '" tabindex="-1" aria-hidden="true">' + (a.live ? scene(o, false) : '<img src="' + IMG + a.src + '" width="' + a.w + '" height="' + a.h + '" alt="" loading="lazy" decoding="async">') + '</a>' +
       '<div class="cb"><div class="nm"><h3 class="f-' + o.font + '">' + esc(o.name) + '</h3><span class="pr">' + was() + '$' + esc(o.price) + '</span></div><p class="ni">' + esc(o.niche) + "</p>" +
       '<div class="acts"><a class="btn" href="' + esc(o.buy) + '">View theme<span class="sr"> ' + esc(o.name) + "</span></a>" +
       (o.demo ? '<a class="btn g" href="' + esc(o.demo.url) + '" target="_blank" rel="noopener">' + (WP ? "Live demo" : "See demo") + '<span class="sr"> of ' + esc(o.name) + " (opens in a new tab)</span></a>" : "") +
@@ -1328,7 +1386,8 @@ function productPage() {
   }
   function make(key, html) {
     var h = document.createElement("div"); h.id = "es-tp-" + key;
-    h.attachShadow({ mode: "open" }).innerHTML = "<style>" + PCSS + "</style>" + html;
+    h.attachShadow({ mode: "open" }).innerHTML = "<style>" + PCSS + SCENE_CSS + "</style>" + html;
+    scenes(h.shadowRoot);
     return h;
   }
   function bindCopy(h, t) {
