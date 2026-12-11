@@ -16,8 +16,8 @@ var IMG = "https://ecomswiftllc.github.io/legal/home/themes/";
 var DATA = {
   title: "Shopify themes: premium themes for online stores | Ecom Swift LLC",
   kicker: "Shopify themes",
-  h1: "Shopify themes for fashion, jewelry and pet stores",
-  sub: "Seven original Online Store 2.0 themes from Ecom Swift LLC. Each costs $49.99 once. You get the theme file straight after checkout and upload it to your own Shopify store.",
+  h1: "A Shopify theme made for what you sell",
+  sub: "Choose your niche to see the themes designed for it. Each is an original Online Store 2.0 theme: $49.99 once, with the file ready straight after checkout.",
   quick: ["$49.99 per theme, paid once", "Download straight after checkout", "One license covers one store", "Free upgrades & lifetime support"],
   themes: [
     {
@@ -789,6 +789,22 @@ var CSS = [
 ".grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding-bottom:clamp(24px,3.4cqi,40px)}.grid>.card{flex:0 0 calc((100% - 28px)/3)}",
 "@container pg (max-width:900px){.grid>.card{flex-basis:calc((100% - 14px)/2)}}",
 "@container pg (max-width:640px){.grid>.card{flex-basis:100%}}",
+".grid>.card[hidden]{display:none}",
+".pick{margin:12px 0 14px;border-radius:18px;background:radial-gradient(120% 90% at 85% 0%,#33291A 0%,var(--band) 55%);color:var(--band-fg);padding:clamp(20px,3.4cqi,40px) clamp(14px,2.8cqi,34px) clamp(14px,2.4cqi,26px)}",
+".pick h1{color:var(--band-fg);font:700 clamp(28px,4.2cqi,48px)/1.06 var(--head);letter-spacing:-.035em;max-width:18ch}",
+".pick .sub{margin:12px 0 0;color:#D5CDBA;font-size:clamp(15px,1.5cqi,17px);line-height:1.55;max-width:62ch}",
+".phead{display:grid;gap:12px}@container pg (min-width:901px){.phead{grid-template-columns:auto minmax(0,40ch);justify-content:space-between;align-items:end;gap:40px}.phead .sub{margin:0 0 4px}}",
+".niches{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:10px;margin:clamp(18px,2.6cqi,28px) 0 0;padding:0;list-style:none}",
+".niches li{display:flex;min-width:0}",
+".nb2{flex:1;min-width:0;display:grid;gap:10px;align-content:start;justify-items:start;text-align:left;padding:12px;border:1px solid rgba(221,184,95,.28);border-radius:14px;background:rgba(255,255,255,.05);color:var(--band-fg);cursor:pointer;font-family:inherit}",
+".nb2:hover{background:rgba(255,255,255,.11);border-color:rgba(221,184,95,.65)}",
+".nb2:focus-visible{outline:2px solid var(--band-gold);outline-offset:2px}",
+".nb2[aria-pressed=true]{background:#FFFBF0;border-color:var(--band-gold);color:var(--ink);box-shadow:0 0 0 2px var(--band-gold)}",
+".stack{display:flex;padding-left:2px}.stack img{width:60px;height:45px;object-fit:cover;object-position:top;border-radius:8px;border:2px solid #fff;margin-left:-22px;box-shadow:0 6px 14px -8px rgba(0,0,0,.6);background:#fff}.stack img:first-child{margin-left:-2px}",
+".nb2 b{font:700 15px/1.25 var(--head);letter-spacing:-.01em}.nb2 span.ct{margin-top:-6px;font-size:13px;color:#C7BEA8}.nb2[aria-pressed=true] span.ct{color:var(--gold-ink);font-weight:600}",
+".more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;margin:14px 0 0;font-size:14px;color:#C7BEA8}.more p{margin:0}.more a{display:inline-flex;align-items:center;min-height:44px;color:var(--band-gold);font-weight:600;text-underline-offset:4px}",
+"@container pg (max-width:640px){.niches{grid-template-columns:1fr 1fr}.niches li:first-child{grid-column:1/-1}.stack img{width:44px;height:33px;margin-left:-26px}.niches li:first-child .nb2{grid-template-columns:auto 1fr;column-gap:14px;align-items:center}.niches li:first-child .stack{grid-row:span 2}.niches li:first-child span.ct{margin-top:0}}",
+".pick+.quick{margin:0 0 16px}",
 ".card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line2);border-radius:14px;background:var(--paper);overflow:hidden;scroll-margin-top:90px}",
 ".view{position:relative;aspect-ratio:4/3;background:var(--st-paper);overflow:hidden}",
 ".view.dark{background:var(--st-dark)}.view.volt{background:var(--st-volt)}",
@@ -913,13 +929,50 @@ function detail(t) {
   h += '</div><ul class="ticks" aria-label="' + esc(t.name) + ' features">' + t.features.map(tick).join("") + "</ul></div></details>";
   return h;
 }
+/* Niche filter (Shopify page). A new theme only needs its id listed here; counts and previews follow. */
+var NICHES = [
+  { key: "all", label: "All themes" },
+  { key: "fashion", label: "Clothing and fashion", ids: ["regent", "velora", "vyvora", "ourlet", "footlight"] },
+  { key: "active", label: "Streetwear and activewear", ids: ["vyvora"] },
+  { key: "jewelry", label: "Jewelry and watches", ids: ["luxora"] },
+  { key: "pets", label: "Pet stores", ids: ["goldhound"] }
+];
+function inNiche(n) { return DATA.themes.filter(function (t) { return !n.ids || n.ids.indexOf(t.id) > -1; }); }
+function nicheNow() {
+  var m = /[?&]niche=([a-z]+)/.exec(location.search), k = m ? m[1] : "all";
+  return NICHES.some(function (n) { return n.key === k; }) ? k : "all";
+}
+function countText(n) { return n + (n === 1 ? " theme" : " themes"); }
+function picker() {
+  var on = nicheNow();
+  var h = '<div class="in"><section class="pick" aria-labelledby="pk"><div class="phead"><h1 id="pk">' + esc(DATA.h1) + '</h1><p class="sub">' + esc(DATA.sub) + "</p></div>";
+  h += '<ul class="niches" aria-label="Filter themes by niche">' + NICHES.map(function (n) {
+    var list = inNiche(n);
+    return '<li><button type="button" class="nb2" data-niche="' + n.key + '" aria-pressed="' + (n.key === on) + '"><span class="stack" aria-hidden="true">' +
+      list.slice(0, 3).map(function (t) { return '<img src="' + IMG + t.gallery[0].th + '" width="240" height="180" alt="" decoding="async">'; }).join("") +
+      "</span><b>" + esc(n.label) + '</b><span class="ct">' + countText(list.length) + "</span></button></li>";
+  }).join("") + "</ul>";
+  h += '<div class="more"><p>We are building themes for more niches.</p><a href="' + esc(DATA.cta.href) + '">Tell us what you sell</a></div></section>';
+  h += '<p class="sr" role="status" data-found></p></div>';
+  return h;
+}
+function applyNiche(key) {
+  var n = NICHES.filter(function (x) { return x.key === key; })[0] || NICHES[0], shown = 0;
+  [].forEach.call(R.querySelectorAll(".grid>.card"), function (c) {
+    var hit = !n.ids || n.ids.indexOf(c.getAttribute("data-id")) > -1; c.hidden = !hit; if (hit) shown++;
+  });
+  [].forEach.call(R.querySelectorAll("button[data-niche]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-niche") === n.key)); });
+  var f = R.querySelector("[data-found]"); if (f) f.textContent = "Showing " + countText(shown);
+}
 function build() {
   var h = '<div class="es"><div class="wrap"><div class="frame"><main>';
   h += '<nav class="crumbs in" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">' + PAGE.name + '</span></li></ol></nav>';
-  h += '<section class="hero in"><h1>' + esc(DATA.h1) + '</h1><p class="sub">' + esc(DATA.sub) + "</p>";
-  h += '<ul class="quick">' + DATA.quick.map(tick).join("") + "</ul>";
-  h += '<ul class="jump" aria-label="Jump to a theme">' + DATA.themes.map(function (t) { return '<li><button type="button" data-jump="' + t.id + '">' + esc(t.name) + "</button></li>"; }).join("") + "</ul></section>";
-  h += '<section class="in" aria-label="All themes"><div class="grid">' + DATA.themes.map(card).join("") + "</div></section>";
+  if (WP) {
+    h += '<section class="hero in"><h1>' + esc(DATA.h1) + '</h1><p class="sub">' + esc(DATA.sub) + "</p>";
+    h += '<ul class="quick">' + DATA.quick.map(tick).join("") + "</ul>";
+    h += '<ul class="jump" aria-label="Jump to a theme">' + DATA.themes.map(function (t) { return '<li><button type="button" data-jump="' + t.id + '">' + esc(t.name) + "</button></li>"; }).join("") + "</ul></section>";
+  } else h += picker() + '<div class="in"><ul class="quick" style="margin:0 0 16px">' + DATA.quick.map(tick).join("") + "</ul></div>";
+  h += '<section class="in" aria-label="Themes"><div class="grid">' + DATA.themes.map(card).join("") + "</div></section>";
   h += '<section class="sec in" aria-labelledby="hd"><h2 id="hd">' + esc(DATA.detailsH2) + '</h2><div class="dets">' + DATA.themes.map(detail).join("") + "</div></section>";
   h += '<section class="sec in" aria-labelledby="hs"><h2 id="hs">' + esc(DATA.stepsH2) + '</h2><ol class="steps">' + DATA.steps.map(function (s, n) { return '<li><span class="num" aria-hidden="true">' + (n + 1) + "</span><h3>" + esc(s[0]) + "</h3><p>" + esc(s[1]) + "</p></li>"; }).join("") + "</ol></section>";
   h += '<section class="sec in" aria-labelledby="hq"><h2 id="hq">' + esc(DATA.faqH2) + '</h2><div class="faq">' + DATA.faq.map(function (q) { return "<details><summary>" + esc(q[0]) + "</summary><p>" + esc(q[1]) + "</p></details>"; }).join("") + "</div></section>";
@@ -968,6 +1021,13 @@ function bind() {
   R.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target : null; if (!t) return;
     var b;
+    if ((b = t.closest("button[data-niche]"))) {
+      var key = b.getAttribute("data-niche"); applyNiche(key);
+      var q = location.search.replace(/^\?/, "").split("&").filter(function (x) { return x && x.indexOf("niche=") !== 0; });
+      if (key !== "all") q.push("niche=" + key);
+      history.replaceState(history.state, "", location.pathname + (q.length ? "?" + q.join("&") : "") + location.hash);
+      return;
+    }
     if ((b = t.closest("button[data-step]"))) { var id = b.getAttribute("data-g"); show(id, (cur[id] || 0) + +b.getAttribute("data-step")); return; }
     if ((b = t.closest(".thumbs button"))) { show(b.getAttribute("data-g"), +b.getAttribute("data-n")); return; }
     if ((b = t.closest("button[data-zoom]"))) { lbId = b.getAttribute("data-zoom"); fillLb(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); return; }
@@ -1018,6 +1078,7 @@ function takeover() {
     R = host.attachShadow({ mode: "open" });
     R.innerHTML = "<style>" + CSS + "</style>" + build();
     bind();
+    if (!WP) applyNiche(nicheNow());
   }
   if (!host.isConnected) sp.appendChild(host);
   return true;
