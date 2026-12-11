@@ -299,7 +299,7 @@ if (WP) { DATA = {
  "quick": [
   "$49.99 each, paid once",
   "Download straight after checkout",
-  "Set up like the demo for $49.99",
+  "Set up like the demo for $29.99",
   "Free upgrades & lifetime support"
  ],
  "themes": [
@@ -720,14 +720,14 @@ if (WP) { DATA = {
   ],
   [
    "Is there a demo import?",
-   "Dewmora Beauty has a one-click demo import. Aurelle and Vyvora have ready patterns you fill with your own content, or we set them up like the demo for $49.99."
+   "Dewmora Beauty has a one-click demo import. Aurelle and Vyvora have ready patterns you fill with your own content, or we set them up like the demo for $29.99."
   ],
   [
    "Can I try a theme before I buy?",
    "Yes. Every theme has a live demo you can browse on a computer or phone. It is a fixed copy of a sample store: menus and product pages work, while ordering, search, filters, accounts and forms are switched off."
   ],
  [
-   "What is the $49.99 setup?",
+   "What is the $29.99 setup?",
    "We install the theme on your WordPress site and lay it out like the demo. It takes 2 to 3 days. Hosting, paid plugins and adding your product catalogue are not included."
   ],
   [
@@ -760,7 +760,7 @@ if (HOLD.length) {
   DATA.quick[0] = "$49.99 each, paid once";
   DATA.faq[0][1] = "Your own WordPress site that allows theme uploads, with the free WooCommerce plugin, WordPress 6.6 or newer and PHP 7.4 or newer.";
   DATA.faq[1][1] = "No. Aurelle and Vyvora come without photos or products; the screenshots show sample content.";
-  DATA.faq[2][1] = "There is no one-click demo import. Both themes have ready patterns you fill with your own content, or we set them up like the demo for $49.99.";
+  DATA.faq[2][1] = "There is no one-click demo import. Both themes have ready patterns you fill with your own content, or we set them up like the demo for $29.99.";
 }
 PRE = WPRE; }
 var PAGE = WP ? { path: "/wordpress-themes", name: "WordPress themes" } : { path: "/shopify-themes", name: "Shopify themes" };
@@ -1092,8 +1092,8 @@ function ensureAssets() {
 }
 /* Theme product pages: demo access under the description, questions under the payment buttons, other themes below, and no app promo section there. */
 /* Setup offer: the themes that have it. The site's checkout service (post_themeSetup in the Wix backend) puts the theme,
-   with its download, and the $49.99 setup fee on one order, with the buyer's email and WhatsApp number. */
-var SETUP = { footlight: 1, ourlet: 1, vyvora: 1, luxora: 1, velora: 1, dewmora: 1, aurelle: 1, "vyvora-wp": 1 };
+   with its download, and the $29.99 setup fee on one order, with the buyer's email and WhatsApp number. */
+var SETUP = { goldhound: 1, regent: 1, footlight: 1, ourlet: 1, vyvora: 1, luxora: 1, velora: 1, dewmora: 1, aurelle: 1, "vyvora-wp": 1 };
 function startCheckout(t, fresh, email, whatsapp) {
   var ctl = window.AbortController ? new AbortController() : null, timer = ctl && setTimeout(function () { ctl.abort(); }, 25000);
   function stop() { if (timer) clearTimeout(timer); }
@@ -1180,12 +1180,12 @@ function demoHtml(t) {
     '<a class="view" href="' + esc(t.demo.url) + '" target="_blank" rel="noopener">' + (WP ? "Open live demo" : "Open demo") + I_OUT + '<span class="sr"> store (opens in a new tab)</span></a>' +
     "</div>" + (t.demo.password ? '<span class="sr say" role="status"></span>' : "") + "</div>";
 }
-function total(t) { return (Math.round((parseFloat(t.price) + 49.99) * 100) / 100).toFixed(2); }
+function total(t) { return (Math.round((parseFloat(t.price) + 29.99) * 100) / 100).toFixed(2); }
 function offerHtml(t) {
   if (!SETUP[t.id]) return "";
   var n = esc(t.name);
   return '<div class="p"><div class="addon"><div class="box" role="group" aria-label="Add-ons for ' + n + '">' +
-    '<label class="row"><input type="checkbox" id="st" aria-labelledby="stl stp"><span class="tx" id="stl">Set up like the demo</span><span class="am" id="stp">' + (WP ? "" : '<s><span class="sr">regular price </span>$299</s>') + '<strong>+$49.99</strong></span></label>' +
+    '<label class="row"><input type="checkbox" id="st" aria-labelledby="stl stp"><span class="tx" id="stl">Set up like the demo</span><span class="am" id="stp">' + (WP ? "" : '<s><span class="sr">regular price </span>$299</s>') + '<strong>+$29.99</strong></span></label>' +
     '<label class="row"><input type="checkbox" id="nw" aria-labelledby="nwl nwp"><span class="tx" id="nwl">' + (WP ? "I don’t have a website yet, build one for me" : "I don’t have a store yet, develop one for me") + '</span><span class="am" id="nwp"><strong>Free</strong></span></label>' +
     "</div>" +
     '<div class="act" hidden><button type="button" class="go" aria-haspopup="dialog">Buy theme + setup for $' + total(t) + '</button></div>' +
