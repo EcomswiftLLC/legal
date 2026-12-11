@@ -182,6 +182,7 @@ var DATA = {
         malt: "Vyvora product page on a phone: a volt-green ticker, a black header, a product photograph and the dock with menu, search, new, account and bag." }],
       gallery: [
         { src: "vyvora-devices.jpg", th: "t-vyvora-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Vyvora shown on a laptop, a tablet and a phone: the volt-green home page on the laptop, the product grid on the tablet and a product page on the phone." },
+        { src: "vyvora-full-home.jpg", th: "t-vyvora-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Vyvora whole home page on desktop, from the header to the footer, shown in columns read left to right." },
         { src: "vyvora-live-home-hero.jpg", th: "t-vyvora-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Vyvora home page on desktop: a volt-green page with a vertical navigation rail, a huge black headline and a night-time outerwear photograph." },
         { src: "vyvora-live-shop-by-kit.jpg", th: "t-vyvora-live-shop-by-kit.jpg", w: 1200, h: 900, label: "Shop by kit", alt: "Vyvora Shop by kit section on desktop: a dark list of five collections in large type beside a night photograph." },
         { src: "vyvora-live-new-arrivals.jpg", th: "t-vyvora-live-new-arrivals.jpg", w: 1200, h: 900, label: "New arrivals", alt: "Vyvora new arrivals section on desktop: a large hoodie photograph beside a jogger and a pocket tee with prices." },
@@ -222,6 +223,7 @@ var DATA = {
       ],
       gallery: [
         { src: "ourlet-devices.jpg", th: "t-ourlet-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Ourlet shown on a laptop, a tablet and a phone: the ivory home page with a large serif headline on the laptop and a product grid on the tablet." },
+        { src: "ourlet-full-home.jpg", th: "t-ourlet-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Ourlet whole home page on desktop, from the header to the footer, shown in columns read left to right." },
         { src: "ourlet-live-home-hero.jpg", th: "t-ourlet-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Ourlet home page on desktop: an ivory page with a large serif headline and two overlapping fashion photographs." },
         { src: "ourlet-live-collections.jpg", th: "t-ourlet-live-collections.jpg", w: 1200, h: 900, label: "Shop the collections", alt: "Ourlet collections section on desktop: three tall photographs of an evening gown, a day dress and a wedding gown." },
         { src: "ourlet-live-new-arrivals.jpg", th: "t-ourlet-live-new-arrivals.jpg", w: 1200, h: 900, label: "New arrivals", alt: "Ourlet new arrivals grid on desktop: a necklace, a silk scarf, a woven bag and a satin skirt with prices." },
@@ -258,6 +260,7 @@ var DATA = {
         malt: "Footlight home page on a phone: the hero with the menu, search and bag icons above it." }],
       gallery: [
         { src: "footlight-devices.jpg", th: "t-footlight-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Footlight shown on a laptop, a tablet and a phone: the evening gown hero on the laptop and phone, and a product grid of dresses on the tablet." },
+        { src: "footlight-full-home.jpg", th: "t-footlight-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Footlight whole home page on desktop, from the header to the footer, shown in columns read left to right." },
         { src: "footlight-live-home-hero.jpg", th: "t-footlight-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Footlight home page on desktop: a full-screen hero of a bronze evening gown against stone steps, with a large serif headline and the Shop by collection heading below." },
         { src: "footlight-live-collections.jpg", th: "t-footlight-live-collections.jpg", w: 1200, h: 900, label: "Shop by collection", alt: "Footlight collection tiles on desktop: four tall photographs for eveningwear, tailoring, coats and knitwear." },
         { src: "footlight-live-shop-the-look.jpg", th: "t-footlight-live-shop-the-look.jpg", w: 1200, h: 900, label: "Shop the look", alt: "Footlight Shop the look section: a model in black knitwear and a wide hat with two product markers, and the two products listed beside the photograph." },
@@ -974,7 +977,7 @@ function picker() {
   h += '<li><h2>We set it up like the demo<span><s><span class="sr">regular price </span>$299</s>+$29.99</span></h2><p>Home, collection and product pages, your logo, colors and menus. Takes 2\u20133 days.</p></li>';
   h += '<li><h2>No store yet?<span>Free</span></h2><p>Add the setup and we build your store from scratch at no extra charge. Your Shopify plan is billed by Shopify.</p></li></ul></section></div>';
   h += '<div class="in"><ul class="quick trust">' + DATA.quick.slice(1).map(tick).join("") + "</ul>";
-  h += '<div class="shelf" id="shelf"><h2 tabindex="-1">Find your niche</h2><p>More niches are on the way. <a href="' + esc(DATA.cta.href) + '">Tell us what you sell</a></p></div>';
+  h += '<div class="shelf" id="shelf"><h2 tabindex="-1">Find your niche</h2><p>More niches are on the way. <a href="/contact">Tell us what you sell</a></p></div>';
   h += '<ul class="niches" aria-label="Filter themes by niche">' + NICHES.map(function (n) {
     var list = inNiche(n);
     return '<li><button type="button" class="nb2" data-niche="' + n.key + '" aria-pressed="' + (n.key === on) + '"><span class="stack" aria-hidden="true">' +
