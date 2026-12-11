@@ -899,7 +899,7 @@ function card(t, i) {
     return '<button type="button" data-g="' + t.id + '" data-n="' + n + '" aria-current="' + (n === 0 ? "true" : "false") + '" aria-label="' + esc(s.label) + '"><img src="' + IMG + s.th + '" width="240" height="180" alt="" loading="lazy" decoding="async"></button>';
   }).join("") + "</div>";
   h += '<div class="cb"><div class="hd"><h2 id="h-' + t.id + '" class="tname f-' + t.font + '">' + esc(t.name) + '</h2><span class="pr">' + was() + '<b>$' + esc(t.price) + "</b><i>once</i></span></div>";
-  h += '<p class="niche">' + esc(t.niche) + '</p><p class="tag">' + esc(t.tagline) + "</p>" + actions(t, false);
+  h += '<p class="niche">' + esc(t.niche) + '</p>' + (WP ? '<p class="tag">' + esc(t.tagline) + "</p>" : "") + actions(t, false);
   h += '<div class="meta">' + (t.demo && t.demo.password ? '<p class="demo-note">Demo password: <b>' + esc(t.demo.password) + "</b></p>" : "");
   h += '<button type="button" class="lnk" data-open="' + t.id + '">Details<span class="sr"> about ' + esc(t.name) + "</span></button></div>";
   return h + "</div></article>";
