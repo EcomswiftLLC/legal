@@ -3,7 +3,7 @@
 /* Ecom Swift LLC - /shopify-themes shop page. The native Wix page holds the same copy as real text for search engines; this script draws the page. */
 if (window.__esThemes) return;
 var P = location.pathname.replace(/\/+$/, "").toLowerCase();
-var PRE = /^\/product-page\/(footlight|ourlet|vyvora|luxora|velora|regent|goldhound)-shopify-theme$/;
+var PRE = /^\/product-page\/(footlight|ourlet|vyvora|luxora|velora|regent|goldhound|pawelite)-shopify-theme$/;
 var WPRE = /^\/product-page\/(dewmora-beauty|aurelle|vyvora)-wordpress-theme$/;
 var WP = P === "/wordpress-themes" || WPRE.test(P);
 if (P !== "/shopify-themes" && !PRE.test(P) && !WP) return;
@@ -20,6 +20,38 @@ var DATA = {
   sub: "Original Online Store 2.0 themes, each designed around a niche. Pay once and download straight away, or let our team set your store up for you.",
   quick: ["$49.99 per theme, paid once", "Download straight after checkout", "One license covers one store", "Free upgrades & lifetime support"],
   themes: [
+    {
+      id: "pawelite", name: "PawElite", font: "pawelite", price: "49.99",
+      niche: "For pet stores",
+      title: "PawElite Shopify theme for pet stores",
+      tagline: "A dark, warm theme for pet supply brands, with a photo hero, six pet category cards and a boutique product grid.",
+      forWho: "Pet supply and pet lifestyle brands that want a premium storefront with a wide photo hero, category cards for each kind of animal, a seasonal offer banner and a featured collection.",
+      features: [
+        "Home page sections: photo hero with promise blocks, six pet category cards, seasonal offer banner, featured collection with Add to Cart, video feature with service promises and email signup",
+        "Product page with size buttons, quantity, trust row, collapsible details, a questions section and related products",
+        "A place on the product page for a quantity breaks app such as the free Sleek Bundles app, installed separately",
+        "Slide-out cart drawer, search suggestions, collection filters and sorting, and quick add on product cards",
+        "Cart, search, blog and article, contact, gift card, 404 and password pages",
+        "Edit, reorder or remove sections in the theme editor. Colors, fonts, logo and menus are settings"
+      ],
+      facts: [["Version", "1.0.0"], ["Online guide", "Documentation page"], ["Platform", "Online Store 2.0"]],
+      buy: "/product-page/pawelite-shopify-theme", docs: "/pawelite-documentation",
+      demo: { url: "https://dont-edit7-n2ym01zj.myshopify.com/", password: "skeent" },
+      stage: "paper",
+      shots: [{ label: "PawElite", desktop: "pawelite-devices.jpg", dw: 1600, dh: 1200, mobile: "pawelite-mobile.jpg", mw: 1600, mh: 1200,
+        alt: "PawElite theme on a laptop, a tablet and a phone.",
+        malt: "PawElite layouts on a tablet and three phones." }],
+      gallery: [
+        { src: "pawelite-devices.jpg", th: "t-pawelite-devices.jpg", w: 1600, h: 1200, label: "All devices", alt: "PawElite theme on a laptop, a tablet and a phone." },
+        { src: "pawelite-full-home.jpg", th: "t-pawelite-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "PawElite whole home page on desktop, from the header to the footer, shown in columns read left to right." },
+        { src: "pawelite-featured.jpg", th: "t-pawelite-featured.jpg", w: 1600, h: 1200, label: "Categories and top picks", alt: "PawElite pet category cards and a featured collection of five products." },
+        { src: "pawelite-product.jpg", th: "t-pawelite-product.jpg", w: 1600, h: 1200, label: "Product page", alt: "PawElite product page for a pet bed on desktop and phone." },
+        { src: "pawelite-bundle.jpg", th: "t-pawelite-bundle.jpg", w: 1600, h: 1200, label: "Quantity breaks (Sleek Bundles app)", alt: "Quantity break tiers in dark and gold on a PawElite product page, added with the free Sleek Bundles app." },
+        { src: "pawelite-collection.jpg", th: "t-pawelite-collection.jpg", w: 1600, h: 1200, label: "Collection page", alt: "PawElite collection page with filters, sorting and a grid of pet products." },
+        { src: "pawelite-pages.jpg", th: "t-pawelite-pages.jpg", w: 1600, h: 1200, label: "More pages", alt: "PawElite contact page, product details with questions, and the video feature." },
+        { src: "pawelite-mobile.jpg", th: "t-pawelite-mobile.jpg", w: 1600, h: 1200, label: "Tablet and phone", alt: "PawElite layouts on a tablet and three phones." }
+      ]
+    },
     {
       id: "goldhound", name: "Goldhound", font: "goldhound", price: "49.99",
       niche: "For dog and pet stores",
@@ -846,6 +878,7 @@ var CSS = [
 ".tname.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:-.01em}",
 ".tname.f-dewmora{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:34px;line-height:1.15}.hd .tname.f-dewmora{font-size:28px}.dets summary .tname.f-dewmora{font-size:20px;white-space:nowrap}.tname.f-aurelle{font-family:\"Instrument Serif\",Georgia,serif;font-weight:400}.tname.f-vyvorawp{font-family:Anybody,\"Arial Black\",sans-serif;font-weight:800;font-stretch:125%;font-size:34px;line-height:1.15}",
 ".tname.f-goldhound{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}",
+".tname.f-pawelite{font-family:\"Gilda Display\",Georgia,serif;font-weight:400;letter-spacing:.005em}",
 ".tname.f-regent{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600;letter-spacing:.02em}",
 ".tname.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}",
 ".tname.f-vyvora{font-family:\"Bricolage Grotesque\",var(--head);font-weight:800;letter-spacing:-.045em}",
@@ -955,7 +988,7 @@ var NICHES = [
   { key: "fashion", label: "Clothing and fashion", ids: ["regent", "velora", "vyvora", "ourlet", "footlight"] },
   { key: "active", label: "Streetwear and activewear", ids: ["vyvora"] },
   { key: "jewelry", label: "Jewelry and watches", ids: ["luxora"] },
-  { key: "pets", label: "Pet stores", ids: ["goldhound"] }
+  { key: "pets", label: "Pet stores", ids: ["pawelite", "goldhound"] }
 ];
 function inNiche(n) { return DATA.themes.filter(function (t) { return !n.ids || n.ids.indexOf(t.id) > -1; }); }
 function nicheNow() {
@@ -1124,12 +1157,12 @@ function ensureAssets() {
   if (!document.getElementById("es-themes-hide")) { var hs = document.createElement("style"); hs.id = "es-themes-hide"; hs.textContent = HIDE; document.head.appendChild(hs); }
   if (!document.getElementById("es-font")) { var l = document.createElement("link"); l.id = "es-font"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap"; document.head.appendChild(l); }
   if (!document.getElementById("es-proc-font")) { var f = document.createElement("link"); f.id = "es-proc-font"; f.rel = "stylesheet"; f.href = "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap"; document.head.appendChild(f); }
-  if (!document.getElementById("es-themes-font")) { var g = document.createElement("link"); g.id = "es-themes-font"; g.rel = "stylesheet"; g.href = "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Cormorant+Garamond:wght@600&family=Bricolage+Grotesque:wght@800&family=Playfair+Display:wght@500&family=Newsreader:opsz,wght@6..72,500&family=Instrument+Serif&family=Anybody:wdth,wght@125,800&display=swap"; document.head.appendChild(g); }
+  if (!document.getElementById("es-themes-font")) { var g = document.createElement("link"); g.id = "es-themes-font"; g.rel = "stylesheet"; g.href = "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Cormorant+Garamond:wght@600&family=Bricolage+Grotesque:wght@800&family=Playfair+Display:wght@500&family=Newsreader:opsz,wght@6..72,500&family=Instrument+Serif&family=Anybody:wdth,wght@125,800&family=Gilda+Display&display=swap"; document.head.appendChild(g); }
 }
 /* Theme product pages: demo access under the description, questions under the payment buttons, other themes below, and no app promo section there. */
 /* Setup offer: the themes that have it. The site's checkout service (post_themeSetup in the Wix backend) puts the theme,
    with its download, and the $29.99 setup fee on one order, with the buyer's email and WhatsApp number. */
-var SETUP = { goldhound: 1, regent: 1, footlight: 1, ourlet: 1, vyvora: 1, luxora: 1, velora: 1, dewmora: 1, aurelle: 1, "vyvora-wp": 1 };
+var SETUP = { pawelite: 1, goldhound: 1, regent: 1, footlight: 1, ourlet: 1, vyvora: 1, luxora: 1, velora: 1, dewmora: 1, aurelle: 1, "vyvora-wp": 1 };
 function startCheckout(t, fresh, email, whatsapp) {
   var ctl = window.AbortController ? new AbortController() : null, timer = ctl && setTimeout(function () { ctl.abort(); }, 25000);
   function stop() { if (timer) clearTimeout(timer); }
@@ -1197,7 +1230,7 @@ var PCSS = [
   ".nm{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}",
   ".nm h3{font-size:25px;line-height:1.15}",
   ".f-dewmora{font-family:Newsreader,Georgia,serif;font-weight:500}.nm h3.f-dewmora{font-size:22px}.f-aurelle{font-family:\"Instrument Serif\",Georgia,serif;font-weight:400}.f-vyvorawp{font-family:Anybody,sans-serif;font-weight:800;font-stretch:125%}.nm h3.f-vyvorawp{font-size:21px}",
-  ".f-goldhound{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-regent{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500}.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.f-vyvora{font-family:\"Bricolage Grotesque\",sans-serif;font-weight:800;letter-spacing:-.045em}",
+  ".f-pawelite{font-family:\"Gilda Display\",Georgia,serif;font-weight:400}.f-goldhound{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-regent{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500}.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.f-vyvora{font-family:\"Bricolage Grotesque\",sans-serif;font-weight:800;letter-spacing:-.045em}",
   ".pr{font:700 15px var(--head)}",
   ".ni{margin:0 0 10px;color:var(--muted);font-size:14px}",
   ".acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}",
