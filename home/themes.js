@@ -46,6 +46,7 @@ var DATA = {
         { src: "goldhound-full-home.jpg", th: "t-goldhound-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Goldhound whole home page on desktop, from the header to the footer." },
         { src: "goldhound-featured.jpg", th: "t-goldhound-featured.jpg", w: 1600, h: 1200, label: "Featured collection", alt: "Goldhound category cards and featured dog products." },
         { src: "goldhound-product.jpg", th: "t-goldhound-product.jpg", w: 1600, h: 1200, label: "Product page", alt: "Goldhound dog harness product page on desktop and phone." },
+        { src: "goldhound-live-bundle.jpg", th: "t-goldhound-live-bundle.jpg", w: 1200, h: 900, label: "Quantity breaks (Sleek Bundles app)", alt: "Quantity break tiers in black and gold on a Goldhound product page, added with the free Sleek Bundles app." },
         { src: "goldhound-collection.jpg", th: "t-goldhound-collection.jpg", w: 1600, h: 1200, label: "Collection page", alt: "Goldhound collection page with eight dog products." },
         { src: "goldhound-cart.jpg", th: "t-goldhound-cart.jpg", w: 1600, h: 1200, label: "Cart drawer", alt: "Goldhound slide-out cart with a free shipping message." },
         { src: "goldhound-story.jpg", th: "t-goldhound-story.jpg", w: 1600, h: 1200, label: "Brand story", alt: "Goldhound brand story banner and customer quote slider." },
