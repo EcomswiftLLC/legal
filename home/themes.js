@@ -1124,7 +1124,7 @@ function show(id, n) {
   n = (n + g.length) % g.length; cur[id] = n;
   var s = g[n];
   var card = R.querySelector('[data-id="' + id + '"]');
-  var z = card.querySelector(".zoom"), im = z.querySelector("img");
+  var z = card.querySelector(".zoom"), im = z.querySelector(":scope > img");
   if (!s.live) im.src = IMG + s.src;
   im.width = s.w; im.height = s.h; im.alt = s.live ? "" : s.alt;
   z.className = "zoom" + (s.fit === "phone" ? " phone" : "") + (s.live ? " live" : "");
