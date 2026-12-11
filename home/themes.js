@@ -37,12 +37,12 @@ var DATA = {
       facts: [["Version", "1.0.0"], ["Online guide", "Documentation page"], ["Platform", "Online Store 2.0"]],
       buy: "/product-page/pawelite-shopify-theme", docs: "/pawelite-documentation",
       demo: { url: "https://dont-edit7-n2ym01zj.myshopify.com/", password: "skeent" },
-      stage: "paper",
-      shots: [{ label: "PawElite", desktop: "pawelite-devices.jpg", dw: 1600, dh: 1200, mobile: "pawelite-mobile.jpg", mw: 1600, mh: 1200,
+      stage: "dark",
+      shots: [{ label: "PawElite", desktop: "pawelite-devices.jpg?v=2", dw: 1600, dh: 1200, mobile: "pawelite-mobile.jpg", mw: 1600, mh: 1200,
         alt: "PawElite theme on a laptop, a tablet and a phone.",
         malt: "PawElite layouts on a tablet and three phones." }],
       gallery: [
-        { src: "pawelite-devices.jpg", th: "t-pawelite-devices.jpg", w: 1600, h: 1200, label: "All devices", alt: "PawElite theme on a laptop, a tablet and a phone." },
+        { src: "pawelite-devices.jpg?v=2", th: "t-pawelite-devices.jpg?v=2", w: 1600, h: 1200, label: "All devices", alt: "PawElite theme on a laptop, a tablet and a phone." },
         { src: "pawelite-full-home.jpg", th: "t-pawelite-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "PawElite whole home page on desktop, from the header to the footer, shown in columns read left to right." },
         { src: "pawelite-featured.jpg", th: "t-pawelite-featured.jpg", w: 1600, h: 1200, label: "Categories and top picks", alt: "PawElite pet category cards and a featured collection of five products." },
         { src: "pawelite-product.jpg", th: "t-pawelite-product.jpg", w: 1600, h: 1200, label: "Product page", alt: "PawElite product page for a pet bed on desktop and phone." },
@@ -179,7 +179,7 @@ var DATA = {
         alt: "Luxora home page on desktop: an ivory page with a large serif headline over a jewelry model photograph, gold button and collection tiles below.",
         malt: "Luxora home page on a phone: the header with menu, search and bag icons above the jewelry hero." }],
       gallery: [
-        { src: "luxora-devices.jpg", th: "t-luxora-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Luxora shown on a laptop, a tablet and a phone: the dark jewelry hero on the laptop and phone, and a product grid on the tablet." },
+        { src: "luxora-devices.jpg?v=2", th: "t-luxora-devices.jpg?v=2", w: 1600, h: 1200, label: "On every screen", alt: "Luxora shown on a laptop, a tablet and a phone: the dark jewelry hero on the laptop and phone, and a product grid on the tablet." },
         { src: "luxora-full-home.jpg", th: "t-luxora-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Luxora whole home page on desktop, from the header to the footer, shown in columns read left to right." },
         { src: "luxora-live-home-hero.jpg", th: "t-luxora-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Luxora home page on desktop: an ivory header, a dark hero with a large serif headline over a jewelry model photograph and a gold Shop the Collection button." },
         { src: "luxora-live-collections.jpg", th: "t-luxora-live-collections.jpg", w: 1200, h: 900, label: "Collection tiles", alt: "Luxora home page section with a row of six category icons, a four-item promise strip and collection tiles for rings, necklaces, earrings and bracelets." },
@@ -214,7 +214,7 @@ var DATA = {
         alt: "Vyvora home page on desktop: a volt-green page with a vertical navigation rail, a huge black headline and a night-run photograph.",
         malt: "Vyvora product page on a phone: a volt-green ticker, a black header, a product photograph and the dock with menu, search, new, account and bag." }],
       gallery: [
-        { src: "vyvora-devices.jpg", th: "t-vyvora-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Vyvora shown on a laptop, a tablet and a phone: the volt-green home page on the laptop, the product grid on the tablet and a product page on the phone." },
+        { src: "vyvora-devices.jpg?v=2", th: "t-vyvora-devices.jpg?v=2", w: 1600, h: 1200, label: "On every screen", alt: "Vyvora shown on a laptop, a tablet and a phone: the volt-green home page on the laptop, the product grid on the tablet and a product page on the phone." },
         { src: "vyvora-full-home.jpg", th: "t-vyvora-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Vyvora whole home page on desktop, from the header to the footer, shown in columns read left to right." },
         { src: "vyvora-live-home-hero.jpg", th: "t-vyvora-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Vyvora home page on desktop: a volt-green page with a vertical navigation rail, a huge black headline and a night-time outerwear photograph." },
         { src: "vyvora-live-shop-by-kit.jpg", th: "t-vyvora-live-shop-by-kit.jpg", w: 1200, h: 900, label: "Shop by kit", alt: "Vyvora Shop by kit section on desktop: a dark list of five collections in large type beside a night photograph." },
@@ -255,7 +255,7 @@ var DATA = {
           malt: "Bias preset home page on a phone: an oxblood announcement bar, a charcoal header and a full-height campaign photograph." }
       ],
       gallery: [
-        { src: "ourlet-devices.jpg", th: "t-ourlet-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Ourlet shown on a laptop, a tablet and a phone: the ivory home page with a large serif headline on the laptop and a product grid on the tablet." },
+        { src: "ourlet-devices.jpg?v=2", th: "t-ourlet-devices.jpg?v=2", w: 1600, h: 1200, label: "On every screen", alt: "Ourlet shown on a laptop, a tablet and a phone: the ivory home page with a large serif headline on the laptop and a product grid on the tablet." },
         { src: "ourlet-full-home.jpg", th: "t-ourlet-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Ourlet whole home page on desktop, from the header to the footer, shown in columns read left to right." },
         { src: "ourlet-live-home-hero.jpg", th: "t-ourlet-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Ourlet home page on desktop: an ivory page with a large serif headline and two overlapping fashion photographs." },
         { src: "ourlet-live-collections.jpg", th: "t-ourlet-live-collections.jpg", w: 1200, h: 900, label: "Shop the collections", alt: "Ourlet collections section on desktop: three tall photographs of an evening gown, a day dress and a wedding gown." },
@@ -292,7 +292,7 @@ var DATA = {
         alt: "Footlight home page on desktop: a full-height hero with a dark editorial scene and a large serif headline, collection tiles below.",
         malt: "Footlight home page on a phone: the hero with the menu, search and bag icons above it." }],
       gallery: [
-        { src: "footlight-devices.jpg", th: "t-footlight-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Footlight shown on a laptop, a tablet and a phone: the evening gown hero on the laptop and phone, and a product grid of dresses on the tablet." },
+        { src: "footlight-devices.jpg?v=2", th: "t-footlight-devices.jpg?v=2", w: 1600, h: 1200, label: "On every screen", alt: "Footlight shown on a laptop, a tablet and a phone: the evening gown hero on the laptop and phone, and a product grid of dresses on the tablet." },
         { src: "footlight-full-home.jpg", th: "t-footlight-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Footlight whole home page on desktop, from the header to the footer, shown in columns read left to right." },
         { src: "footlight-live-home-hero.jpg", th: "t-footlight-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Footlight home page on desktop: a full-screen hero of a bronze evening gown against stone steps, with a large serif headline and the Shop by collection heading below." },
         { src: "footlight-live-collections.jpg", th: "t-footlight-live-collections.jpg", w: 1200, h: 900, label: "Shop by collection", alt: "Footlight collection tiles on desktop: four tall photographs for eveningwear, tailoring, coats and knitwear." },
