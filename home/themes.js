@@ -17,7 +17,7 @@ var DATA = {
   title: "Shopify themes: premium themes for online stores | Ecom Swift LLC",
   kicker: "Shopify themes",
   h1: "A Shopify theme made for what you sell",
-  sub: "Choose your niche to see the themes designed for it. Each is an original Online Store 2.0 theme: $49.99 once, with the file ready straight after checkout.",
+  sub: "Original Online Store 2.0 themes, each designed around a niche. Pay once and download straight away, or let our team set your store up for you.",
   quick: ["$49.99 per theme, paid once", "Download straight after checkout", "One license covers one store", "Free upgrades & lifetime support"],
   themes: [
     {
@@ -790,21 +790,36 @@ var CSS = [
 "@container pg (max-width:900px){.grid>.card{flex-basis:calc((100% - 14px)/2)}}",
 "@container pg (max-width:640px){.grid>.card{flex-basis:100%}}",
 ".grid>.card[hidden]{display:none}",
-".pick{margin:12px 0 14px;border-radius:18px;background:radial-gradient(120% 90% at 85% 0%,#33291A 0%,var(--band) 55%);color:var(--band-fg);padding:clamp(20px,3.4cqi,40px) clamp(14px,2.8cqi,34px) clamp(14px,2.4cqi,26px)}",
-".pick h1{color:var(--band-fg);font:700 clamp(28px,4.2cqi,48px)/1.06 var(--head);letter-spacing:-.035em;max-width:18ch}",
-".pick .sub{margin:12px 0 0;color:#D5CDBA;font-size:clamp(15px,1.5cqi,17px);line-height:1.55;max-width:62ch}",
-".phead{display:grid;gap:12px}@container pg (min-width:901px){.phead{grid-template-columns:auto minmax(0,40ch);justify-content:space-between;align-items:end;gap:40px}.phead .sub{margin:0 0 4px}}",
-".niches{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:10px;margin:clamp(18px,2.6cqi,28px) 0 0;padding:0;list-style:none}",
-".niches li{display:flex;min-width:0}",
-".nb2{flex:1;min-width:0;display:grid;gap:10px;align-content:start;justify-items:start;text-align:left;padding:12px;border:1px solid rgba(221,184,95,.28);border-radius:14px;background:rgba(255,255,255,.05);color:var(--band-fg);cursor:pointer;font-family:inherit}",
-".nb2:hover{background:rgba(255,255,255,.11);border-color:rgba(221,184,95,.65)}",
-".nb2:focus-visible{outline:2px solid var(--band-gold);outline-offset:2px}",
-".nb2[aria-pressed=true]{background:#FFFBF0;border-color:var(--band-gold);color:var(--ink);box-shadow:0 0 0 2px var(--band-gold)}",
-".stack{display:flex;padding-left:2px}.stack img{width:60px;height:45px;object-fit:cover;object-position:top;border-radius:8px;border:2px solid #fff;margin-left:-22px;box-shadow:0 6px 14px -8px rgba(0,0,0,.6);background:#fff}.stack img:first-child{margin-left:-2px}",
-".nb2 b{font:700 15px/1.25 var(--head);letter-spacing:-.01em}.nb2 span.ct{margin-top:-6px;font-size:13px;color:#C7BEA8}.nb2[aria-pressed=true] span.ct{color:var(--gold-ink);font-weight:600}",
-".more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;margin:14px 0 0;font-size:14px;color:#C7BEA8}.more p{margin:0}.more a{display:inline-flex;align-items:center;min-height:44px;color:var(--band-gold);font-weight:600;text-underline-offset:4px}",
-"@container pg (max-width:640px){.niches{grid-template-columns:1fr 1fr}.niches li:first-child{grid-column:1/-1}.stack img{width:44px;height:33px;margin-left:-26px}.niches li:first-child .nb2{grid-template-columns:auto 1fr;column-gap:14px;align-items:center}.niches li:first-child .stack{grid-row:span 2}.niches li:first-child span.ct{margin-top:0}}",
-".pick+.quick{margin:0 0 16px}",
+".pick{margin:12px 0 0;border-radius:22px;overflow:hidden;background:radial-gradient(90% 110% at 78% 8%,#3B2F1B 0%,#1A160F 48%,#100E0A 100%);color:var(--band-fg);border:1px solid #2C2619}",
+".top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(18px,3cqi,40px);align-items:center;padding:clamp(24px,3.6cqi,46px) clamp(16px,3.4cqi,42px) clamp(22px,3cqi,36px)}",
+".badge{display:inline-flex;align-items:center;gap:9px;min-height:36px;padding:0 15px 0 12px;border:1px solid rgba(221,184,95,.45);border-radius:999px;background:rgba(221,184,95,.09);color:#F1DCA4;font:600 13.5px/1.2 var(--head);text-decoration:none}.badge:hover{background:rgba(221,184,95,.18)}.badge svg{flex:none;color:var(--band-gold)}",
+".pick h1{color:#FBF7EC;font:700 clamp(31px,4.3cqi,52px)/1.04 var(--head);letter-spacing:-.04em;margin:18px 0 0;max-width:15ch}",
+".pick .sub{margin:16px 0 0;color:#D8D0BD;font-size:clamp(15px,1.45cqi,17px);line-height:1.6;max-width:46ch}",
+".cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin:24px 0 0}",
+".choose{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:linear-gradient(180deg,#F0D284,#D9B156);color:#14120E;font:700 15.5px/1.2 var(--head);cursor:pointer;box-shadow:0 14px 34px -16px rgba(221,184,95,.85)}.choose:hover{background:#F3D993}",
+".pick :focus-visible{outline:2px solid var(--band-gold);outline-offset:3px}",
+".from{font-size:14px;color:#C7BEA8}.from b{color:#FBF7EC;font:700 17px var(--head)}.from s{margin-right:6px}",
+".show{position:relative;aspect-ratio:16/11;min-width:0}",
+".show a{position:absolute;display:block;border-radius:14px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 50px -26px rgba(0,0,0,.85)}",
+".show img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top}",
+".show a:nth-child(1){width:66%;left:17%;top:15%;z-index:3}.show a:nth-child(2){width:48%;left:0;top:2%;z-index:1;transform:rotate(-6deg)}.show a:nth-child(3){width:48%;right:0;bottom:1%;z-index:2;transform:rotate(5deg)}",
+".show a:hover{z-index:4;border-color:var(--band-gold)}",
+".newt{position:absolute;left:10px;bottom:10px;padding:5px 11px;border-radius:999px;background:#14120E;color:#F1DCA4;font:700 12px/1.2 var(--head)}",
+"@media (prefers-reduced-motion:no-preference){.show a{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .2s}.show a:nth-child(1):hover{transform:translateY(-6px)}.show a:nth-child(2):hover{transform:rotate(-2deg) translateY(-6px)}.show a:nth-child(3):hover{transform:rotate(2deg) translateY(-6px)}}",
+".offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1px solid rgba(221,184,95,.22);background:rgba(255,255,255,.028)}",
+".offer li{padding:18px clamp(16px,2.4cqi,30px) 20px;border-left:1px solid rgba(221,184,95,.18)}.offer li:first-child{border-left:0}",
+".offer h2{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin:0;color:#FBF7EC;font:700 16px/1.3 var(--head);letter-spacing:-.01em}",
+".offer h2 span{color:var(--band-gold);font-size:17px;white-space:nowrap}.offer h2 s{color:#A89F8A;font-weight:500;font-size:13.5px;margin-right:7px}",
+".offer p{margin:7px 0 0;color:#C7BEA8;font-size:13.5px;line-height:1.55}",
+"@container pg (max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.show{max-width:520px;width:100%;margin:0 auto}.offer{grid-template-columns:minmax(0,1fr)}.offer li{border-left:0;border-top:1px solid rgba(221,184,95,.18)}.offer li:first-child{border-top:0}}",
+".pick+.quick,.trust{margin:16px 0 0}.trust{display:flex;justify-content:center}",
+".shelf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 20px;margin:26px 0 10px;scroll-margin-top:96px}.shelf h2{font:700 clamp(21px,2.4cqi,27px)/1.15 var(--head);letter-spacing:-.025em}.shelf p{margin:0;font-size:14px;color:var(--muted)}.shelf a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink);text-underline-offset:4px}",
+".niches{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}",
+".nb2{display:flex;align-items:center;gap:9px;min-height:50px;padding:5px 11px 5px 6px;border:1px solid var(--line2);border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer;text-align:left;font-family:inherit}",
+".nb2:hover{border-color:var(--gold);background:#FCF9F0}.nb2[aria-pressed=true]{background:#14120E;border-color:#14120E;color:#FBF7EC}",
+".stack{display:flex;padding-left:20px}.stack img{width:38px;height:38px;object-fit:cover;object-position:center;border-radius:50%;border:2px solid #fff;margin-left:-20px;background:#fff;box-shadow:0 3px 8px -4px rgba(0,0,0,.45)}",
+".nb2 b{font:700 14.5px/1.2 var(--head);letter-spacing:-.01em}.nb2 span.ct{font-size:12.5px;color:var(--muted);min-width:1.6em;height:22px;padding:0 6px;display:inline-grid;place-items:center;border-radius:999px;background:var(--gold-soft)}.nb2[aria-pressed=true] span.ct{background:var(--band-gold);color:#14120E;font-weight:700}",
+"@container pg (max-width:640px){.niches{display:grid;grid-template-columns:minmax(0,1fr)}.nb2{width:100%}.nb2 span.ct{margin-left:auto}.stack{width:74px}}",
 ".card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line2);border-radius:14px;background:var(--paper);overflow:hidden;scroll-margin-top:90px}",
 ".view{position:relative;aspect-ratio:4/3;background:var(--st-paper);overflow:hidden}",
 ".view.dark{background:var(--st-dark)}.view.volt{background:var(--st-volt)}",
@@ -943,17 +958,28 @@ function nicheNow() {
   return NICHES.some(function (n) { return n.key === k; }) ? k : "all";
 }
 function countText(n) { return n + (n === 1 ? " theme" : " themes"); }
+var SHIELD = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.3 2.3 4.2-4.6"/></svg>';
 function picker() {
   var on = nicheNow();
-  var h = '<div class="in"><section class="pick" aria-labelledby="pk"><div class="phead"><h1 id="pk">' + esc(DATA.h1) + '</h1><p class="sub">' + esc(DATA.sub) + "</p></div>";
+  var h = '<div class="in"><section class="pick" aria-labelledby="pk"><div class="top"><div>';
+  h += '<a class="badge" href="https://www.shopify.com/partners/directory/partner/waowy" target="_blank" rel="noopener">' + SHIELD + 'Shopify Select Partner<span class="sr">: view Ecom Swift LLC in the Shopify Partner Directory (opens in a new tab)</span></a>';
+  h += '<h1 id="pk">' + esc(DATA.h1) + '</h1><p class="sub">' + esc(DATA.sub) + "</p>";
+  h += '<div class="cta"><button type="button" class="choose" data-goto="shelf">Choose your theme</button><span class="from"><s><span class="sr">original price </span>$99.99</s><b>$49.99</b> once</span></div></div>';
+  h += '<div class="show">' + DATA.themes.slice(0, 3).map(function (t, i) {
+    var a = t.gallery[0];
+    return '<a href="' + esc(t.buy) + '"><img src="' + IMG + a.src + '" width="' + a.w + '" height="' + a.h + '" alt="' + esc(t.name + " theme, " + t.niche.toLowerCase()) + '" decoding="async">' + (i === 0 ? '<span class="newt">Newest</span>' : "") + "</a>";
+  }).join("") + "</div></div>";
+  h += '<ul class="offer"><li><h2>Get the theme<span>$49.99</span></h2><p>The theme file, an install guide and the license, ready straight after checkout.</p></li>';
+  h += '<li><h2>We set it up like the demo<span><s><span class="sr">regular price </span>$299</s>+$29.99</span></h2><p>Home, collection and product pages, your logo, colors and menus. Takes 2\u20133 days.</p></li>';
+  h += '<li><h2>No store yet?<span>Free</span></h2><p>Add the setup and we build your store from scratch at no extra charge. Your Shopify plan is billed by Shopify.</p></li></ul></section></div>';
+  h += '<div class="in"><ul class="quick trust">' + DATA.quick.slice(1).map(tick).join("") + "</ul>";
+  h += '<div class="shelf" id="shelf"><h2 tabindex="-1">Find your niche</h2><p>More niches are on the way. <a href="' + esc(DATA.cta.href) + '">Tell us what you sell</a></p></div>';
   h += '<ul class="niches" aria-label="Filter themes by niche">' + NICHES.map(function (n) {
     var list = inNiche(n);
     return '<li><button type="button" class="nb2" data-niche="' + n.key + '" aria-pressed="' + (n.key === on) + '"><span class="stack" aria-hidden="true">' +
-      list.slice(0, 3).map(function (t) { return '<img src="' + IMG + t.gallery[0].th + '" width="240" height="180" alt="" decoding="async">'; }).join("") +
-      "</span><b>" + esc(n.label) + '</b><span class="ct">' + countText(list.length) + "</span></button></li>";
-  }).join("") + "</ul>";
-  h += '<div class="more"><p>We are building themes for more niches.</p><a href="' + esc(DATA.cta.href) + '">Tell us what you sell</a></div></section>';
-  h += '<p class="sr" role="status" data-found></p></div>';
+      list.slice(0, n.ids ? 1 : 3).map(function (t) { return '<img src="' + IMG + t.gallery[0].th + '" width="240" height="180" alt="" decoding="async">'; }).join("") +
+      "</span><b>" + esc(n.label) + '</b><span class="ct">' + list.length + '<span class="sr">' + (list.length === 1 ? " theme" : " themes") + "</span></span></button></li>";
+  }).join("") + '</ul><p class="sr" role="status" data-found></p></div>';
   return h;
 }
 function applyNiche(key) {
@@ -971,7 +997,7 @@ function build() {
     h += '<section class="hero in"><h1>' + esc(DATA.h1) + '</h1><p class="sub">' + esc(DATA.sub) + "</p>";
     h += '<ul class="quick">' + DATA.quick.map(tick).join("") + "</ul>";
     h += '<ul class="jump" aria-label="Jump to a theme">' + DATA.themes.map(function (t) { return '<li><button type="button" data-jump="' + t.id + '">' + esc(t.name) + "</button></li>"; }).join("") + "</ul></section>";
-  } else h += picker() + '<div class="in"><ul class="quick" style="margin:0 0 16px">' + DATA.quick.map(tick).join("") + "</ul></div>";
+  } else h += picker();
   h += '<section class="in" aria-label="Themes"><div class="grid">' + DATA.themes.map(card).join("") + "</div></section>";
   h += '<section class="sec in" aria-labelledby="hd"><h2 id="hd">' + esc(DATA.detailsH2) + '</h2><div class="dets">' + DATA.themes.map(detail).join("") + "</div></section>";
   h += '<section class="sec in" aria-labelledby="hs"><h2 id="hs">' + esc(DATA.stepsH2) + '</h2><ol class="steps">' + DATA.steps.map(function (s, n) { return '<li><span class="num" aria-hidden="true">' + (n + 1) + "</span><h3>" + esc(s[0]) + "</h3><p>" + esc(s[1]) + "</p></li>"; }).join("") + "</ol></section>";
@@ -1021,6 +1047,11 @@ function bind() {
   R.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target : null; if (!t) return;
     var b;
+    if (t.closest("button[data-goto]")) {
+      var sh = R.querySelector("#shelf"), still = window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+      if (sh) { sh.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }); sh.querySelector("h2").focus({ preventScroll: true }); }
+      return;
+    }
     if ((b = t.closest("button[data-niche]"))) {
       var key = b.getAttribute("data-niche"); applyNiche(key);
       var q = location.search.replace(/^\?/, "").split("&").filter(function (x) { return x && x.indexOf("niche=") !== 0; });
