@@ -818,7 +818,7 @@ DATA.faq.unshift.apply(DATA.faq, WP ? [
   ["How much does a Shopify theme cost?", "$49.99 per theme, paid once, reduced from $99.99. You can look at a free demo first. Setup like the demo is optional at $29.99, and you can add the free Sleek Bundles app for quantity breaks. Your Shopify plan is billed separately by Shopify."],
   ["Which theme should I pick when I am just starting or growing?", "Choose by what you sell. Pick a fashion theme for clothing, Vyvora for streetwear, Luxora for jewelry or PawElite for pets. If you are growing, look for quick add, a cart drawer and a place for quantity breaks on the product page. Not sure? Write to support@ecomswiftllc.com."]
 ]);
-var ANIM = {"velora": 2.176, "luxora": 2.334, "vyvora": 4.6, "ourlet": 4.6, "footlight": 3.885, "pawelite": 1.608, "goldhound": 1.501, "regent": 1.771, "aurelle": 4.6, "dewmora": 2.944, "vyvora-wp": 3.824};
+var ANIM = {"velora": 2.176, "luxora": 2.334, "vyvora": 4.6, "ourlet": 4.6, "footlight": 3.885, "pawelite": 1.608, "goldhound": 1.501, "regent": 1.771, "aurelle": [4.6, 5.5, 9], "dewmora": [2.944, 5.5, 9], "vyvora-wp": [3.824, 5.5, 9]};
 DATA.themes.forEach(function (t) {
   var a = ANIM[t.id], d = t.gallery[0]; if (!a) return;
   t.gallery.unshift({ live: true, src: d.src, th: d.th, w: d.w, h: d.h, r: a, label: "Live preview", alt: t.name + " home page scrolling on a laptop, a tablet and a phone." });
@@ -844,8 +844,8 @@ var SCENE_CSS = [
   ".pho .scr{border-radius:1.7cqw}",
   ".isl{position:absolute;left:50%;top:1.2cqw;width:3.2cqw;height:.9cqw;margin-left:-1.6cqw;border-radius:1cqw;background:#050506}",
   ".scene .pg{display:block;width:max(calc(var(--sw)*var(--z)),calc(var(--sh)/var(--r)));margin-left:calc((var(--sw) - max(calc(var(--sw)*var(--z)),calc(var(--sh)/var(--r))))/2);height:auto;max-width:none;object-fit:fill;--ty:calc(max(var(--r)*var(--sw)*var(--z) - var(--sh),0cqw)*-1);transform:translate3d(0,0,0);will-change:transform;animation:espg var(--d,36s) ease-in-out infinite;animation-play-state:paused}",
-  ".scene .tab .pg{animation-duration:calc(var(--d,36s)*.8);animation-delay:calc(var(--d,36s)*-.3)}",
-  ".scene .pho .pg{animation-duration:calc(var(--d,36s)*.65);animation-delay:calc(var(--d,36s)*-.5)}",
+  ".scene .tab .pg{animation-duration:var(--dt,36s);animation-delay:calc(var(--dt,36s)*-.3)}",
+  ".scene .pho .pg{animation-duration:var(--dp,36s);animation-delay:calc(var(--dp,36s)*-.5)}",
   ".scene.on .pg{animation-play-state:running}",
   ".view.hold .scene .pg{animation-play-state:paused}",
   "@keyframes espg{0%,7%{transform:translate3d(0,0,0)}47%,55%{transform:translate3d(0,var(--ty),0)}95%,100%{transform:translate3d(0,0,0)}}",
@@ -1012,13 +1012,16 @@ function actions(t, inDetails) {
 var MO = '<svg class="ps" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1"/><rect x="13.5" y="5" width="4.5" height="14" rx="1"/></svg><svg class="pl" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
 /* Live cover: the theme's whole home page scrolls on a laptop, a tablet and a phone. Pictures live in home/themes/anim/<id>-l|t|p.webp (1000, 600, 360 wide). */
 function scene(t, eager) {
-  var r = t.gallery[0].r, u = IMG + "anim/" + t.id + "-";
-  var d = Math.round(Math.min(48, Math.max(28, 16 + r * 7)));
-  function im(k, w, lazy) { return '<img class="pg" src="' + u + k + '.webp?v=1" width="' + w + '" height="' + Math.round(w * r) + '" alt="" decoding="async"' + (lazy ? ' loading="lazy"' : "") + ">"; }
-  return '<span class="scene" aria-hidden="true" style="--r:' + r + ";--d:" + d + 's">' +
-    '<span class="dv lap"><span class="lid"><span class="cam"></span><span class="scr">' + im("l", 1000, !eager) + '</span></span><span class="base"></span></span>' +
-    '<span class="dv tab"><span class="scr">' + im("t", 600, true) + '</span></span>' +
-    '<span class="dv pho"><span class="scr">' + im("p", 360, true) + '</span><span class="isl"></span></span></span>';
+  var A = t.gallery[0].r, real = A.length > 1, r = real ? A[0] : A, u = IMG + "anim/" + t.id + "-";
+  /* real = true: tablet and phone pictures are true tablet and phone renders of the theme; otherwise they are a centred crop of the desktop page */
+  var rt = real ? A[1] : r, rp = real ? A[2] : r;
+  function dur(ratio, sw, sh, z) { var tr = Math.max(ratio * sw * z - sh, 1); return Math.round(Math.min(56, Math.max(26, 14 + 5 * tr / sh))); }
+  var d = dur(r, 77.8, 48.6, 1), dt = real ? dur(rt, 21.8, 31.4, 1) : Math.round(d * 0.8), dp = real ? dur(rp, 10.4, 22.4, 1) : Math.round(d * 0.65);
+  function im(k, w, ratio, lazy) { return '<img class="pg" src="' + u + k + '.webp?v=' + (real ? 2 : 1) + '" width="' + w + '" height="' + Math.round(w * ratio) + '" alt="" decoding="async"' + (lazy ? ' loading="lazy"' : "") + ">"; }
+  return '<span class="scene" aria-hidden="true" style="--r:' + r + ";--d:" + d + "s;--dt:" + dt + "s;--dp:" + dp + 's">' +
+    '<span class="dv lap"><span class="lid"><span class="cam"></span><span class="scr">' + im("l", 1000, r, !eager) + '</span></span><span class="base"></span></span>' +
+    '<span class="dv tab"' + (real ? ' style="--r:' + rt + ';--z:1;--sh:31.4cqw"' : "") + '><span class="scr">' + im("t", 600, rt, true) + '</span></span>' +
+    '<span class="dv pho"' + (real ? ' style="--r:' + rp + ';--z:1"' : "") + '><span class="scr">' + im("p", 360, rp, true) + '</span><span class="isl"></span></span></span>';
 }
 /* Motion runs only while a cover is on screen. */
 function scenes(root) {
