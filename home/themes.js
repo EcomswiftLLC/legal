@@ -21,36 +21,140 @@ var DATA = {
   quick: ["$49.99 per theme, paid once", "Download straight after checkout", "One license covers one store", "Free upgrades & lifetime support"],
   themes: [
     {
-      id: "footlight", name: "Footlight", font: "footlight", price: "49.99",
-      niche: "For clothing stores",
-      title: "Footlight Shopify theme for clothing stores",
-      tagline: "An editorial theme that lets clothing photography lead the page.",
-      forWho: "Independent clothing brands and small fashion labels that sell through photography and want a calmer, more editorial store than a standard product grid.",
+      id: "regent", name: "Regent", font: "regent", price: "49.99",
+      niche: "For clothing brands",
+      title: "Regent dark Shopify theme for clothing brands",
+      tagline: "A dark, editorial theme for apparel brands with a short, focused range.",
+      forWho: "Apparel and lifestyle brands with a small range that want a calm, dark storefront with a wide hero, a boxed product grid and quantity offers on the product page.",
       features: [
-        "Full-screen menu with up to three levels and optional pictures that change as visitors move between links",
-        "Home page scenes: hero slideshow, campaign chapters, film, gallery, shoppable looks, press and testimonials",
-        "Product pages built from blocks: stacked or grid gallery with zoom, swatches, size guide, complete the look, pickup availability and trust badges",
-        "Quick view, recently viewed products, filtering, sorting and predictive search",
-        "Slide-out cart or full cart page with order note, discounts and subscription plans",
-        "Six color schemes, visible focus states and reduced-motion support"
+        "Home page sections: hero with the photo on the right, promise strip, boxed product grid with a tagline and Add to Cart, lifestyle banner, values strip and newsletter band",
+        "Star ratings under product titles on product cards, from your review app. A product without a rating shows none",
+        "Product page with color and size picker, size guide, sticky Add to Cart, express checkout buttons, collapsible rows and recommendations",
+        "Ready for quantity breaks with our free Sleek Bundles app",
+        "Collection pages with filters and sorting, a slide-out cart drawer with a free shipping bar, search suggestions and a wishlist that needs no extra app",
+        "Edit, reorder or remove sections in the theme editor. Colors, fonts, logo, menus and social links are settings"
       ],
-      facts: [["Version", "1.0.0"], ["Fonts", "EB Garamond and Work Sans"], ["Color schemes", "6"]],
-      buy: "/product-page/footlight-shopify-theme", docs: "/footlight-documentation",
-      demo: { url: "https://dont-edit2.myshopify.com/", password: "bushay" },
-      stage: "dark",
-      shots: [{ label: "Footlight", desktop: "footlight-home.jpg", dw: 1200, dh: 900, mobile: "footlight-mobile.jpg", mw: 520, mh: 925,
-        alt: "Footlight home page on desktop: a full-height hero with a dark editorial scene and a large serif headline, collection tiles below.",
-        malt: "Footlight home page on a phone: the hero with the menu, search and bag icons above it." }],
+      facts: [["Version", "1.0.0"], ["Color schemes", "Seven"], ["Install guide", "6-page PDF"]],
+      buy: "/product-page/regent-shopify-theme", docs: "",
+      stage: "paper",
+      shots: [{ label: "Regent", desktop: "regent-home.jpg", dw: 1200, dh: 900, mobile: "regent-mobile.jpg", mw: 520, mh: 925,
+        alt: "Regent home page on desktop: a dark hero with a large serif headline beside a man in a teal sweatshirt facing the camera, and a copper button.",
+        malt: "Regent home page on a phone: the header with menu, search and bag icons above the hero." }],
       gallery: [
-        { src: "footlight-devices.jpg", th: "t-footlight-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Footlight shown on a laptop, a tablet and a phone: the evening gown hero on the laptop and phone, and a product grid of dresses on the tablet." },
-        { src: "footlight-live-home-hero.jpg", th: "t-footlight-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Footlight home page on desktop: a full-screen hero of a bronze evening gown against stone steps, with a large serif headline and the Shop by collection heading below." },
-        { src: "footlight-live-collections.jpg", th: "t-footlight-live-collections.jpg", w: 1200, h: 900, label: "Shop by collection", alt: "Footlight collection tiles on desktop: four tall photographs for eveningwear, tailoring, coats and knitwear." },
-        { src: "footlight-live-shop-the-look.jpg", th: "t-footlight-live-shop-the-look.jpg", w: 1200, h: 900, label: "Shop the look", alt: "Footlight Shop the look section: a model in black knitwear and a wide hat with two product markers, and the two products listed beside the photograph." },
-        { src: "footlight-live-collection-page.jpg", th: "t-footlight-live-collection-page.jpg", w: 1200, h: 900, label: "Collection page", alt: "Footlight collection page on desktop: a refine and sort bar above a four-column grid of evening dresses with prices." },
-        { src: "footlight-live-product-page.jpg", th: "t-footlight-live-product-page.jpg", w: 1200, h: 900, label: "Product page", alt: "Footlight product page on desktop: a tall photograph of a camel wrap coat beside the title, price, size picker, size guide and Add to bag button." },
-        { src: "footlight-live-worn-together.jpg", th: "t-footlight-live-worn-together.jpg", w: 1200, h: 900, label: "Complete the look", alt: "Footlight Worn together section on a product page: a coat, a sweater and a handbag that can be ticked and added together." },
-        { src: "footlight-live-bundle.jpg", th: "t-footlight-live-bundle.jpg", w: 1200, h: 900, label: "Bundle (Sleek Bundles app)", alt: "A Better together bundle on a Footlight product page, added with the Sleek Bundles app: a leather tote at 10 percent off with the saving shown." },
-        { src: "footlight-mobile.jpg", th: "t-footlight-mobile.jpg", w: 520, h: 925, label: "On a phone", fit: "phone", alt: "Footlight home page on a phone: the hero with the menu, search and bag icons above it." }
+        { src: "regent-devices.jpg", th: "t-regent-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Regent shown on a laptop, a tablet and a phone: the dark teal hero on each screen." },
+        { src: "regent-full-home.jpg", th: "t-regent-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Regent whole home page on desktop, from the header to the footer, shown in columns read left to right." },
+        { src: "regent-live-home-hero.jpg", th: "t-regent-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Regent home page on desktop: a dark hero with a large serif headline beside a man in a teal sweatshirt facing the camera, a copper button and a strip of store promises." },
+        { src: "regent-live-grid.jpg", th: "t-regent-live-grid.jpg", w: 1200, h: 900, label: "Product grid", alt: "Regent product grid with five boxed cards, each with a star rating, a one-line tagline, a price and Add to Cart. The ratings are samples." },
+        { src: "regent-live-banner.jpg", th: "t-regent-live-banner.jpg", w: 1200, h: 900, label: "Banner, values and signup", alt: "Regent lifestyle banner over a misty lake, a row of four values and a newsletter signup band." },
+        { src: "regent-live-collection-page.jpg", th: "t-regent-live-collection-page.jpg", w: 1200, h: 900, label: "Collection page", alt: "Regent collection page on desktop: a Products heading and a grid of garment cards." },
+        { src: "regent-live-product-page.jpg", th: "t-regent-live-product-page.jpg", w: 1200, h: 900, label: "Product page", alt: "Regent product page on desktop: a sweatshirt photograph beside the price, color and size pickers, quantity and Add to Cart." },
+        { src: "regent-live-bundle.jpg", th: "t-regent-live-bundle.jpg", w: 1200, h: 900, label: "Quantity breaks (Sleek Bundles app)", alt: "Quantity break tiers on a Regent product page, added with the free Sleek Bundles app." },
+        { src: "regent-live-cart.jpg", th: "t-regent-live-cart.jpg", w: 1200, h: 900, label: "Cart page", alt: "Regent cart page on desktop: two items with quantity controls and an order summary." },
+        { src: "regent-product-mobile.jpg", th: "t-regent-product-mobile.jpg", w: 520, h: 925, label: "Product on a phone", fit: "phone", alt: "Regent product page on a phone: the header, a sweatshirt photograph, the title and price." },
+        { src: "regent-mobile.jpg", th: "t-regent-mobile.jpg", w: 520, h: 925, label: "Home on a phone", fit: "phone", alt: "Regent home page on a phone: the header with menu, search and bag icons above the hero." }
+      ]
+    },
+    {
+      id: "velora", name: "Velora", font: "velora", price: "49.99",
+      niche: "For fashion stores",
+      title: "Velora Shopify theme for fashion and apparel stores",
+      tagline: "A bold black and ivory theme with serif headlines, category tiles and quantity breaks.",
+      forWho: "Fashion, apparel and accessory brands that want a campaign-style home page, quick shopping from the product grid and quantity offers on the product page.",
+      features: [
+        "Home page sections: full-width hero, category tiles, promise strip, slanted sale banner, best sellers with Add to Cart, lookbook banner, customer reviews and newsletter sign-up",
+        "Product page with image gallery, option picker, size guide, sticky Add to Cart, express checkout buttons, collapsible rows and related products",
+        "Ready for quantity breaks with our free Sleek Bundles app, with a size picker for each item and the discount shown in the cart",
+        "Collection pages with filters and sorting, quick add from product cards, a slide-out cart drawer and search suggestions",
+        "Cart, search, blog and article, contact, wishlist, 404, password and gift card pages, with sign-in through Shopify customer accounts",
+        "Edit, reorder or remove sections in the theme editor. Colors, fonts, logo, menus and social links are settings"
+      ],
+      facts: [["Version", "1.0.0"], ["Fonts", "Playfair Display and Inter"], ["Install guide", "6-page PDF"]],
+      buy: "/product-page/velora-shopify-theme", docs: "",
+      demo: { url: "https://dont-edit6.myshopify.com/", password: "rteimp" },
+      stage: "paper",
+      shots: [{ label: "Velora", desktop: "velora-home.jpg", dw: 1200, dh: 900, mobile: "velora-mobile.jpg", mw: 520, mh: 925,
+        alt: "Velora home page on desktop: a dark hero with a large serif headline beside two models, a cream button and the main menu.",
+        malt: "Velora home page on a phone: the header with menu, search, account and bag icons above the fashion hero." }],
+      gallery: [
+        { src: "velora-devices.jpg", th: "t-velora-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Velora shown on a laptop, a tablet and a phone: the dark fashion hero on each screen, with category tiles on the tablet." },
+        { src: "velora-full-home.jpg", th: "t-velora-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Velora whole home page on desktop, from the header to the footer, shown in columns read left to right." },
+        { src: "velora-live-home-hero.jpg", th: "t-velora-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Velora home page on desktop: a dark hero with the serif headline Elevate Your Everyday Style beside two models and a cream Shop the Collection button." },
+        { src: "velora-live-collections.jpg", th: "t-velora-live-collections.jpg", w: 1200, h: 900, label: "Category tiles", alt: "Velora home page row of six category tiles for women, men, shoes, bags, accessories and hats, above a four-item promise strip." },
+        { src: "velora-live-bestsellers.jpg", th: "t-velora-live-bestsellers.jpg", w: 1200, h: 900, label: "Sale and best sellers", alt: "Velora sale banner reading Up to 50% Off above a best sellers row of five products with Add to Cart buttons." },
+        { src: "velora-live-lookbook.jpg", th: "t-velora-live-lookbook.jpg", w: 1200, h: 900, label: "Lookbook and reviews", alt: "Velora lookbook banner reading Get Inspired above three customer review cards." },
+        { src: "velora-live-collection-page.jpg", th: "t-velora-live-collection-page.jpg", w: 1200, h: 900, label: "Collection page", alt: "Velora collection page on desktop: availability and price filters at the left and a product grid with sale and new badges." },
+        { src: "velora-live-product-page.jpg", th: "t-velora-live-product-page.jpg", w: 1200, h: 900, label: "Product page", alt: "Velora product page on desktop: a model photograph with thumbnails beside quantity break tiers and an Add to Cart button." },
+        { src: "velora-live-bundle.jpg", th: "t-velora-live-bundle.jpg", w: 1200, h: 900, label: "Quantity breaks (Sleek Bundles app)", alt: "Quantity break tiers on a Velora product page, added with the Sleek Bundles app, beside the cart drawer showing the discount on three tops." },
+        { src: "velora-live-cart.jpg", th: "t-velora-live-cart.jpg", w: 1200, h: 900, label: "Cart page", alt: "Velora cart page on desktop: three discounted tops with quantity controls and an order summary." },
+        { src: "velora-product-mobile.jpg", th: "t-velora-product-mobile.jpg", w: 520, h: 925, label: "Product on a phone", fit: "phone", alt: "Velora product page on a phone: a size guide link and quantity break tiers with a size picker for each item." },
+        { src: "velora-mobile.jpg", th: "t-velora-mobile.jpg", w: 520, h: 925, label: "Home on a phone", fit: "phone", alt: "Velora home page on a phone: the header with menu, search, account and bag icons above the fashion hero." }
+      ]
+    },
+    {
+      id: "luxora", name: "Luxora", font: "luxora", price: "49.99",
+      niche: "For jewelry and watches",
+      title: "Luxora Shopify theme for jewelry and luxury accessory stores",
+      tagline: "A refined ivory and black theme with gold details for fine jewelry and watches.",
+      forWho: "Jewelry, watch and luxury accessory brands that sell on large product photography and want a calm, premium store that is easy to edit without code.",
+      features: [
+        "Home page sections: hero slideshow, collection tiles, category row, promise strip, promo banner, bestsellers, brand story, reviews and newsletter sign-up",
+        "Product page with a variant picker that greys out sold-out options, image gallery with thumbnails, AJAX add to cart, express checkout buttons, shipping and care tabs and related products",
+        "Collection pages with sorting and price filters",
+        "Cart, search, blog and article, contact, wishlist, 404, password, gift card and customer account pages",
+        "Every section can be edited, reordered or removed in the Shopify theme editor",
+        "Colors, fonts, logo, menus and social links live in Theme settings"
+      ],
+      facts: [["Version", "1.0.0"], ["Fonts", "Playfair Display and Inter"], ["Install guide", "5-page PDF"]],
+      buy: "/product-page/luxora-shopify-theme", docs: "",
+      demo: { url: "https://dont-edit1.myshopify.com/", password: "ianaip" },
+      stage: "paper",
+      shots: [{ label: "Luxora", desktop: "luxora-home.jpg", dw: 1200, dh: 900, mobile: "luxora-mobile.jpg", mw: 520, mh: 925,
+        alt: "Luxora home page on desktop: an ivory page with a large serif headline over a jewelry model photograph, gold button and collection tiles below.",
+        malt: "Luxora home page on a phone: the header with menu, search and bag icons above the jewelry hero." }],
+      gallery: [
+        { src: "luxora-devices.jpg", th: "t-luxora-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Luxora shown on a laptop, a tablet and a phone: the dark jewelry hero on the laptop and phone, and a product grid on the tablet." },
+        { src: "luxora-full-home.jpg", th: "t-luxora-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Luxora whole home page on desktop, from the header to the footer, shown in columns read left to right." },
+        { src: "luxora-live-home-hero.jpg", th: "t-luxora-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Luxora home page on desktop: an ivory header, a dark hero with a large serif headline over a jewelry model photograph and a gold Shop the Collection button." },
+        { src: "luxora-live-collections.jpg", th: "t-luxora-live-collections.jpg", w: 1200, h: 900, label: "Collection tiles", alt: "Luxora home page section with a row of six category icons, a four-item promise strip and collection tiles for rings, necklaces, earrings and bracelets." },
+        { src: "luxora-live-bestsellers.jpg", th: "t-luxora-live-bestsellers.jpg", w: 1200, h: 900, label: "Bestsellers", alt: "Luxora home page section with a dark promo banner with gift boxes and a Bestsellers grid of jewelry cards with sale badges." },
+        { src: "luxora-live-collection-page.jpg", th: "t-luxora-live-collection-page.jpg", w: 1200, h: 900, label: "Collection page", alt: "Luxora collection page on desktop: a Products heading, availability and price filters at the left and a three-column grid of jewelry cards with Choose Options buttons." },
+        { src: "luxora-live-product-page.jpg", th: "t-luxora-live-product-page.jpg", w: 1200, h: 900, label: "Product page", alt: "Luxora product page on desktop: a solitaire ring photograph beside the title, price, ring size picker, Add to Cart and Buy it now buttons." },
+        { src: "luxora-live-product-gallery.jpg", th: "t-luxora-live-product-gallery.jpg", w: 1200, h: 900, label: "Product gallery", alt: "Luxora product page with a thumbnail gallery under the main photograph and the description, shipping and care sections at the right." },
+        { src: "luxora-live-bundle.jpg", th: "t-luxora-live-bundle.jpg", w: 1200, h: 900, label: "Bundle (Sleek Bundles app)", alt: "A Complete Your Look bundle on a Luxora product page, added with the Sleek Bundles app, with a necklace and a pair of earrings at 10 percent off and a bundle total with the saving shown." },
+        { src: "luxora-product-mobile.jpg", th: "t-luxora-product-mobile.jpg", w: 520, h: 925, label: "Product on a phone", fit: "phone", alt: "Luxora product page on a phone: the header, a solitaire ring photograph with thumbnails, then the title and price." },
+        { src: "luxora-mobile.jpg", th: "t-luxora-mobile.jpg", w: 520, h: 925, label: "Home on a phone", fit: "phone", alt: "Luxora home page on a phone: the header with menu, search and bag icons above the jewelry hero." }
+      ]
+    },
+    {
+      id: "vyvora", name: "Vyvora", font: "vyvora", price: "49.99",
+      niche: "For streetwear and activewear",
+      title: "Vyvora Shopify theme for streetwear and activewear stores",
+      tagline: "Bold color fields and signage-style type for streetwear and activewear.",
+      forWho: "Street and active apparel brands that release new pieces in drops and want a store that looks like their campaigns.",
+      features: [
+        "Rail, Index and Dock navigation: a vertical rail on desktop, a full-screen index with collection images, and a dock with search and the bag on mobile",
+        "Five color schemes that each section can pick, so the home page reads as stacked blocks of color",
+        "Home sections for drops: drop board, season stack, ranked best sellers, shoppable lookbook and video campaign",
+        "Size tiles with sold-out marking, a low-stock line from real inventory, pickup availability and a mobile buy bar",
+        "Build the fit: shoppers pick one item per category and add the whole outfit in one step",
+        "Cart drawer, quick view, quick add, predictive search, filtering and sorting"
+      ],
+      facts: [["Version", "1.0.0"], ["Fonts", "Bricolage Grotesque and Schibsted Grotesk"], ["Color schemes", "5"]],
+      buy: "/product-page/vyvora-shopify-theme", docs: "/vyvora-documentation",
+      demo: { url: "https://dont-edit4.myshopify.com/", password: "chofro" },
+      stage: "volt",
+      shots: [{ label: "Vyvora", desktop: "vyvora-home.jpg", dw: 1200, dh: 706, mobile: "vyvora-mobile.jpg", mw: 520, mh: 1139,
+        alt: "Vyvora home page on desktop: a volt-green page with a vertical navigation rail, a huge black headline and a night-run photograph.",
+        malt: "Vyvora product page on a phone: a volt-green ticker, a black header, a product photograph and the dock with menu, search, new, account and bag." }],
+      gallery: [
+        { src: "vyvora-devices.jpg", th: "t-vyvora-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Vyvora shown on a laptop, a tablet and a phone: the volt-green home page on the laptop, the product grid on the tablet and a product page on the phone." },
+        { src: "vyvora-live-home-hero.jpg", th: "t-vyvora-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Vyvora home page on desktop: a volt-green page with a vertical navigation rail, a huge black headline and a night-time outerwear photograph." },
+        { src: "vyvora-live-shop-by-kit.jpg", th: "t-vyvora-live-shop-by-kit.jpg", w: 1200, h: 900, label: "Shop by kit", alt: "Vyvora Shop by kit section on desktop: a dark list of five collections in large type beside a night photograph." },
+        { src: "vyvora-live-new-arrivals.jpg", th: "t-vyvora-live-new-arrivals.jpg", w: 1200, h: 900, label: "New arrivals", alt: "Vyvora new arrivals section on desktop: a large hoodie photograph beside a jogger and a pocket tee with prices." },
+        { src: "vyvora-live-collection-page.jpg", th: "t-vyvora-live-collection-page.jpg", w: 1200, h: 900, label: "Collection page", alt: "Vyvora collection page on desktop: filter, sort and layout controls above a four-column grid of running clothes." },
+        { src: "vyvora-live-product-page.jpg", th: "t-vyvora-live-product-page.jpg", w: 1200, h: 900, label: "Product page", alt: "Vyvora product page on desktop: a reflective jacket photograph beside the price, color, large size tiles and Add to bag button." },
+        { src: "vyvora-live-bundle.jpg", th: "t-vyvora-live-bundle.jpg", w: 1200, h: 900, label: "Bundle (Sleek Bundles app)", alt: "A Complete Your Outfit bundle on a Vyvora product page, added with the Sleek Bundles app: a work jacket and a half-zip at 10 percent off with the saving shown." },
+        { src: "vyvora-mobile.jpg", th: "t-vyvora-mobile.jpg", w: 520, h: 1139, label: "On a phone", fit: "phone", alt: "Vyvora product page on a phone: a volt-green ticker, a black header, a product photograph and the dock with menu, search, new, account and bag." }
       ]
     },
     {
@@ -98,137 +202,36 @@ var DATA = {
       ]
     },
     {
-      id: "vyvora", name: "Vyvora", font: "vyvora", price: "49.99",
-      niche: "For streetwear and activewear",
-      title: "Vyvora Shopify theme for streetwear and activewear stores",
-      tagline: "Bold color fields and signage-style type for streetwear and activewear.",
-      forWho: "Street and active apparel brands that release new pieces in drops and want a store that looks like their campaigns.",
+      id: "footlight", name: "Footlight", font: "footlight", price: "49.99",
+      niche: "For clothing stores",
+      title: "Footlight Shopify theme for clothing stores",
+      tagline: "An editorial theme that lets clothing photography lead the page.",
+      forWho: "Independent clothing brands and small fashion labels that sell through photography and want a calmer, more editorial store than a standard product grid.",
       features: [
-        "Rail, Index and Dock navigation: a vertical rail on desktop, a full-screen index with collection images, and a dock with search and the bag on mobile",
-        "Five color schemes that each section can pick, so the home page reads as stacked blocks of color",
-        "Home sections for drops: drop board, season stack, ranked best sellers, shoppable lookbook and video campaign",
-        "Size tiles with sold-out marking, a low-stock line from real inventory, pickup availability and a mobile buy bar",
-        "Build the fit: shoppers pick one item per category and add the whole outfit in one step",
-        "Cart drawer, quick view, quick add, predictive search, filtering and sorting"
+        "Full-screen menu with up to three levels and optional pictures that change as visitors move between links",
+        "Home page scenes: hero slideshow, campaign chapters, film, gallery, shoppable looks, press and testimonials",
+        "Product pages built from blocks: stacked or grid gallery with zoom, swatches, size guide, complete the look, pickup availability and trust badges",
+        "Quick view, recently viewed products, filtering, sorting and predictive search",
+        "Slide-out cart or full cart page with order note, discounts and subscription plans",
+        "Six color schemes, visible focus states and reduced-motion support"
       ],
-      facts: [["Version", "1.0.0"], ["Fonts", "Bricolage Grotesque and Schibsted Grotesk"], ["Color schemes", "5"]],
-      buy: "/product-page/vyvora-shopify-theme", docs: "/vyvora-documentation",
-      demo: { url: "https://dont-edit4.myshopify.com/", password: "chofro" },
-      stage: "volt",
-      shots: [{ label: "Vyvora", desktop: "vyvora-home.jpg", dw: 1200, dh: 706, mobile: "vyvora-mobile.jpg", mw: 520, mh: 1139,
-        alt: "Vyvora home page on desktop: a volt-green page with a vertical navigation rail, a huge black headline and a night-run photograph.",
-        malt: "Vyvora product page on a phone: a volt-green ticker, a black header, a product photograph and the dock with menu, search, new, account and bag." }],
+      facts: [["Version", "1.0.0"], ["Fonts", "EB Garamond and Work Sans"], ["Color schemes", "6"]],
+      buy: "/product-page/footlight-shopify-theme", docs: "/footlight-documentation",
+      demo: { url: "https://dont-edit2.myshopify.com/", password: "bushay" },
+      stage: "dark",
+      shots: [{ label: "Footlight", desktop: "footlight-home.jpg", dw: 1200, dh: 900, mobile: "footlight-mobile.jpg", mw: 520, mh: 925,
+        alt: "Footlight home page on desktop: a full-height hero with a dark editorial scene and a large serif headline, collection tiles below.",
+        malt: "Footlight home page on a phone: the hero with the menu, search and bag icons above it." }],
       gallery: [
-        { src: "vyvora-devices.jpg", th: "t-vyvora-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Vyvora shown on a laptop, a tablet and a phone: the volt-green home page on the laptop, the product grid on the tablet and a product page on the phone." },
-        { src: "vyvora-live-home-hero.jpg", th: "t-vyvora-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Vyvora home page on desktop: a volt-green page with a vertical navigation rail, a huge black headline and a night-time outerwear photograph." },
-        { src: "vyvora-live-shop-by-kit.jpg", th: "t-vyvora-live-shop-by-kit.jpg", w: 1200, h: 900, label: "Shop by kit", alt: "Vyvora Shop by kit section on desktop: a dark list of five collections in large type beside a night photograph." },
-        { src: "vyvora-live-new-arrivals.jpg", th: "t-vyvora-live-new-arrivals.jpg", w: 1200, h: 900, label: "New arrivals", alt: "Vyvora new arrivals section on desktop: a large hoodie photograph beside a jogger and a pocket tee with prices." },
-        { src: "vyvora-live-collection-page.jpg", th: "t-vyvora-live-collection-page.jpg", w: 1200, h: 900, label: "Collection page", alt: "Vyvora collection page on desktop: filter, sort and layout controls above a four-column grid of running clothes." },
-        { src: "vyvora-live-product-page.jpg", th: "t-vyvora-live-product-page.jpg", w: 1200, h: 900, label: "Product page", alt: "Vyvora product page on desktop: a reflective jacket photograph beside the price, color, large size tiles and Add to bag button." },
-        { src: "vyvora-live-bundle.jpg", th: "t-vyvora-live-bundle.jpg", w: 1200, h: 900, label: "Bundle (Sleek Bundles app)", alt: "A Complete Your Outfit bundle on a Vyvora product page, added with the Sleek Bundles app: a work jacket and a half-zip at 10 percent off with the saving shown." },
-        { src: "vyvora-mobile.jpg", th: "t-vyvora-mobile.jpg", w: 520, h: 1139, label: "On a phone", fit: "phone", alt: "Vyvora product page on a phone: a volt-green ticker, a black header, a product photograph and the dock with menu, search, new, account and bag." }
-      ]
-    },
-    {
-      id: "luxora", name: "Luxora", font: "luxora", price: "49.99",
-      niche: "For jewelry and watches",
-      title: "Luxora Shopify theme for jewelry and luxury accessory stores",
-      tagline: "A refined ivory and black theme with gold details for fine jewelry and watches.",
-      forWho: "Jewelry, watch and luxury accessory brands that sell on large product photography and want a calm, premium store that is easy to edit without code.",
-      features: [
-        "Home page sections: hero slideshow, collection tiles, category row, promise strip, promo banner, bestsellers, brand story, reviews and newsletter sign-up",
-        "Product page with a variant picker that greys out sold-out options, image gallery with thumbnails, AJAX add to cart, express checkout buttons, shipping and care tabs and related products",
-        "Collection pages with sorting and price filters",
-        "Cart, search, blog and article, contact, wishlist, 404, password, gift card and customer account pages",
-        "Every section can be edited, reordered or removed in the Shopify theme editor",
-        "Colors, fonts, logo, menus and social links live in Theme settings"
-      ],
-      facts: [["Version", "1.0.0"], ["Fonts", "Playfair Display and Inter"], ["Install guide", "5-page PDF"]],
-      buy: "/product-page/luxora-shopify-theme", docs: "",
-      demo: { url: "https://dont-edit1.myshopify.com/", password: "ianaip" },
-      stage: "paper",
-      shots: [{ label: "Luxora", desktop: "luxora-home.jpg", dw: 1200, dh: 900, mobile: "luxora-mobile.jpg", mw: 520, mh: 925,
-        alt: "Luxora home page on desktop: an ivory page with a large serif headline over a jewelry model photograph, gold button and collection tiles below.",
-        malt: "Luxora home page on a phone: the header with menu, search and bag icons above the jewelry hero." }],
-      gallery: [
-        { src: "luxora-devices.jpg", th: "t-luxora-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Luxora shown on a laptop, a tablet and a phone: the dark jewelry hero on the laptop and phone, and a product grid on the tablet." },
-        { src: "luxora-live-home-hero.jpg", th: "t-luxora-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Luxora home page on desktop: an ivory header, a dark hero with a large serif headline over a jewelry model photograph and a gold Shop the Collection button." },
-        { src: "luxora-live-collections.jpg", th: "t-luxora-live-collections.jpg", w: 1200, h: 900, label: "Collection tiles", alt: "Luxora home page section with a row of six category icons, a four-item promise strip and collection tiles for rings, necklaces, earrings and bracelets." },
-        { src: "luxora-live-bestsellers.jpg", th: "t-luxora-live-bestsellers.jpg", w: 1200, h: 900, label: "Bestsellers", alt: "Luxora home page section with a dark promo banner with gift boxes and a Bestsellers grid of jewelry cards with sale badges." },
-        { src: "luxora-live-collection-page.jpg", th: "t-luxora-live-collection-page.jpg", w: 1200, h: 900, label: "Collection page", alt: "Luxora collection page on desktop: a Products heading, availability and price filters at the left and a three-column grid of jewelry cards with Choose Options buttons." },
-        { src: "luxora-live-product-page.jpg", th: "t-luxora-live-product-page.jpg", w: 1200, h: 900, label: "Product page", alt: "Luxora product page on desktop: a solitaire ring photograph beside the title, price, ring size picker, Add to Cart and Buy it now buttons." },
-        { src: "luxora-live-product-gallery.jpg", th: "t-luxora-live-product-gallery.jpg", w: 1200, h: 900, label: "Product gallery", alt: "Luxora product page with a thumbnail gallery under the main photograph and the description, shipping and care sections at the right." },
-        { src: "luxora-live-bundle.jpg", th: "t-luxora-live-bundle.jpg", w: 1200, h: 900, label: "Bundle (Sleek Bundles app)", alt: "A Complete Your Look bundle on a Luxora product page, added with the Sleek Bundles app, with a necklace and a pair of earrings at 10 percent off and a bundle total with the saving shown." },
-        { src: "luxora-product-mobile.jpg", th: "t-luxora-product-mobile.jpg", w: 520, h: 925, label: "Product on a phone", fit: "phone", alt: "Luxora product page on a phone: the header, a solitaire ring photograph with thumbnails, then the title and price." },
-        { src: "luxora-mobile.jpg", th: "t-luxora-mobile.jpg", w: 520, h: 925, label: "Home on a phone", fit: "phone", alt: "Luxora home page on a phone: the header with menu, search and bag icons above the jewelry hero." }
-      ]
-    },
-    {
-      id: "velora", name: "Velora", font: "velora", price: "49.99",
-      niche: "For fashion stores",
-      title: "Velora Shopify theme for fashion and apparel stores",
-      tagline: "A bold black and ivory theme with serif headlines, category tiles and quantity breaks.",
-      forWho: "Fashion, apparel and accessory brands that want a campaign-style home page, quick shopping from the product grid and quantity offers on the product page.",
-      features: [
-        "Home page sections: full-width hero, category tiles, promise strip, slanted sale banner, best sellers with Add to Cart, lookbook banner, customer reviews and newsletter sign-up",
-        "Product page with image gallery, option picker, size guide, sticky Add to Cart, express checkout buttons, collapsible rows and related products",
-        "Ready for quantity breaks with our free Sleek Bundles app, with a size picker for each item and the discount shown in the cart",
-        "Collection pages with filters and sorting, quick add from product cards, a slide-out cart drawer and search suggestions",
-        "Cart, search, blog and article, contact, wishlist, 404, password and gift card pages, with sign-in through Shopify customer accounts",
-        "Edit, reorder or remove sections in the theme editor. Colors, fonts, logo, menus and social links are settings"
-      ],
-      facts: [["Version", "1.0.0"], ["Fonts", "Playfair Display and Inter"], ["Install guide", "6-page PDF"]],
-      buy: "/product-page/velora-shopify-theme", docs: "",
-      demo: { url: "https://dont-edit6.myshopify.com/", password: "rteimp" },
-      stage: "paper",
-      shots: [{ label: "Velora", desktop: "velora-home.jpg", dw: 1200, dh: 900, mobile: "velora-mobile.jpg", mw: 520, mh: 925,
-        alt: "Velora home page on desktop: a dark hero with a large serif headline beside two models, a cream button and the main menu.",
-        malt: "Velora home page on a phone: the header with menu, search, account and bag icons above the fashion hero." }],
-      gallery: [
-        { src: "velora-devices.jpg", th: "t-velora-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Velora shown on a laptop, a tablet and a phone: the dark fashion hero on each screen, with category tiles on the tablet." },
-        { src: "velora-live-home-hero.jpg", th: "t-velora-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Velora home page on desktop: a dark hero with the serif headline Elevate Your Everyday Style beside two models and a cream Shop the Collection button." },
-        { src: "velora-live-collections.jpg", th: "t-velora-live-collections.jpg", w: 1200, h: 900, label: "Category tiles", alt: "Velora home page row of six category tiles for women, men, shoes, bags, accessories and hats, above a four-item promise strip." },
-        { src: "velora-live-bestsellers.jpg", th: "t-velora-live-bestsellers.jpg", w: 1200, h: 900, label: "Sale and best sellers", alt: "Velora sale banner reading Up to 50% Off above a best sellers row of five products with Add to Cart buttons." },
-        { src: "velora-live-lookbook.jpg", th: "t-velora-live-lookbook.jpg", w: 1200, h: 900, label: "Lookbook and reviews", alt: "Velora lookbook banner reading Get Inspired above three customer review cards." },
-        { src: "velora-live-collection-page.jpg", th: "t-velora-live-collection-page.jpg", w: 1200, h: 900, label: "Collection page", alt: "Velora collection page on desktop: availability and price filters at the left and a product grid with sale and new badges." },
-        { src: "velora-live-product-page.jpg", th: "t-velora-live-product-page.jpg", w: 1200, h: 900, label: "Product page", alt: "Velora product page on desktop: a model photograph with thumbnails beside quantity break tiers and an Add to Cart button." },
-        { src: "velora-live-bundle.jpg", th: "t-velora-live-bundle.jpg", w: 1200, h: 900, label: "Quantity breaks (Sleek Bundles app)", alt: "Quantity break tiers on a Velora product page, added with the Sleek Bundles app, beside the cart drawer showing the discount on three tops." },
-        { src: "velora-live-cart.jpg", th: "t-velora-live-cart.jpg", w: 1200, h: 900, label: "Cart page", alt: "Velora cart page on desktop: three discounted tops with quantity controls and an order summary." },
-        { src: "velora-product-mobile.jpg", th: "t-velora-product-mobile.jpg", w: 520, h: 925, label: "Product on a phone", fit: "phone", alt: "Velora product page on a phone: a size guide link and quantity break tiers with a size picker for each item." },
-        { src: "velora-mobile.jpg", th: "t-velora-mobile.jpg", w: 520, h: 925, label: "Home on a phone", fit: "phone", alt: "Velora home page on a phone: the header with menu, search, account and bag icons above the fashion hero." }
-      ]
-    },
-    {
-      id: "regent", name: "Regent", font: "regent", price: "49.99",
-      niche: "For clothing brands",
-      title: "Regent dark Shopify theme for clothing brands",
-      tagline: "A dark, editorial theme for apparel brands with a short, focused range.",
-      forWho: "Apparel and lifestyle brands with a small range that want a calm, dark storefront with a wide hero, a boxed product grid and quantity offers on the product page.",
-      features: [
-        "Home page sections: hero with the photo on the right, promise strip, boxed product grid with a tagline and Add to Cart, lifestyle banner, values strip and newsletter band",
-        "Star ratings under product titles on product cards, from your review app. A product without a rating shows none",
-        "Product page with color and size picker, size guide, sticky Add to Cart, express checkout buttons, collapsible rows and recommendations",
-        "Ready for quantity breaks with our free Sleek Bundles app",
-        "Collection pages with filters and sorting, a slide-out cart drawer with a free shipping bar, search suggestions and a wishlist that needs no extra app",
-        "Edit, reorder or remove sections in the theme editor. Colors, fonts, logo, menus and social links are settings"
-      ],
-      facts: [["Version", "1.0.0"], ["Color schemes", "Seven"], ["Install guide", "6-page PDF"]],
-      buy: "/product-page/regent-shopify-theme", docs: "",
-      stage: "paper",
-      shots: [{ label: "Regent", desktop: "regent-home.jpg", dw: 1200, dh: 900, mobile: "regent-mobile.jpg", mw: 520, mh: 925,
-        alt: "Regent home page on desktop: a dark hero with a large serif headline beside a man in a teal sweatshirt facing the camera, and a copper button.",
-        malt: "Regent home page on a phone: the header with menu, search and bag icons above the hero." }],
-      gallery: [
-        { src: "regent-devices.jpg", th: "t-regent-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Regent shown on a laptop, a tablet and a phone: the dark teal hero on each screen." },
-        { src: "regent-live-home-hero.jpg", th: "t-regent-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Regent home page on desktop: a dark hero with a large serif headline beside a man in a teal sweatshirt facing the camera, a copper button and a strip of store promises." },
-        { src: "regent-live-grid.jpg", th: "t-regent-live-grid.jpg", w: 1200, h: 900, label: "Product grid", alt: "Regent product grid with five boxed cards, each with a star rating, a one-line tagline, a price and Add to Cart. The ratings are samples." },
-        { src: "regent-live-banner.jpg", th: "t-regent-live-banner.jpg", w: 1200, h: 900, label: "Banner, values and signup", alt: "Regent lifestyle banner over a misty lake, a row of four values and a newsletter signup band." },
-        { src: "regent-live-collection-page.jpg", th: "t-regent-live-collection-page.jpg", w: 1200, h: 900, label: "Collection page", alt: "Regent collection page on desktop: a Products heading and a grid of garment cards." },
-        { src: "regent-live-product-page.jpg", th: "t-regent-live-product-page.jpg", w: 1200, h: 900, label: "Product page", alt: "Regent product page on desktop: a sweatshirt photograph beside the price, color and size pickers, quantity and Add to Cart." },
-        { src: "regent-live-bundle.jpg", th: "t-regent-live-bundle.jpg", w: 1200, h: 900, label: "Quantity breaks (Sleek Bundles app)", alt: "Quantity break tiers on a Regent product page, added with the free Sleek Bundles app." },
-        { src: "regent-live-cart.jpg", th: "t-regent-live-cart.jpg", w: 1200, h: 900, label: "Cart page", alt: "Regent cart page on desktop: two items with quantity controls and an order summary." },
-        { src: "regent-product-mobile.jpg", th: "t-regent-product-mobile.jpg", w: 520, h: 925, label: "Product on a phone", fit: "phone", alt: "Regent product page on a phone: the header, a sweatshirt photograph, the title and price." },
-        { src: "regent-mobile.jpg", th: "t-regent-mobile.jpg", w: 520, h: 925, label: "Home on a phone", fit: "phone", alt: "Regent home page on a phone: the header with menu, search and bag icons above the hero." }
+        { src: "footlight-devices.jpg", th: "t-footlight-devices.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Footlight shown on a laptop, a tablet and a phone: the evening gown hero on the laptop and phone, and a product grid of dresses on the tablet." },
+        { src: "footlight-live-home-hero.jpg", th: "t-footlight-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Footlight home page on desktop: a full-screen hero of a bronze evening gown against stone steps, with a large serif headline and the Shop by collection heading below." },
+        { src: "footlight-live-collections.jpg", th: "t-footlight-live-collections.jpg", w: 1200, h: 900, label: "Shop by collection", alt: "Footlight collection tiles on desktop: four tall photographs for eveningwear, tailoring, coats and knitwear." },
+        { src: "footlight-live-shop-the-look.jpg", th: "t-footlight-live-shop-the-look.jpg", w: 1200, h: 900, label: "Shop the look", alt: "Footlight Shop the look section: a model in black knitwear and a wide hat with two product markers, and the two products listed beside the photograph." },
+        { src: "footlight-live-collection-page.jpg", th: "t-footlight-live-collection-page.jpg", w: 1200, h: 900, label: "Collection page", alt: "Footlight collection page on desktop: a refine and sort bar above a four-column grid of evening dresses with prices." },
+        { src: "footlight-live-product-page.jpg", th: "t-footlight-live-product-page.jpg", w: 1200, h: 900, label: "Product page", alt: "Footlight product page on desktop: a tall photograph of a camel wrap coat beside the title, price, size picker, size guide and Add to bag button." },
+        { src: "footlight-live-worn-together.jpg", th: "t-footlight-live-worn-together.jpg", w: 1200, h: 900, label: "Complete the look", alt: "Footlight Worn together section on a product page: a coat, a sweater and a handbag that can be ticked and added together." },
+        { src: "footlight-live-bundle.jpg", th: "t-footlight-live-bundle.jpg", w: 1200, h: 900, label: "Bundle (Sleek Bundles app)", alt: "A Better together bundle on a Footlight product page, added with the Sleek Bundles app: a leather tote at 10 percent off with the saving shown." },
+        { src: "footlight-mobile.jpg", th: "t-footlight-mobile.jpg", w: 520, h: 925, label: "On a phone", fit: "phone", alt: "Footlight home page on a phone: the hero with the menu, search and bag icons above it." }
       ]
     }
   ],
@@ -310,6 +313,14 @@ if (WP) { DATA = {
      "h": 1200,
      "label": "On every screen",
      "alt": "Dewmora Beauty shown on a laptop, a tablet and a phone: a light skincare home page on each screen."
+    },
+    {
+     "src": "dewmora-full-home.jpg",
+     "th": "t-dewmora-full-home.jpg",
+     "w": 1600,
+     "h": 1200,
+     "label": "Full home page",
+     "alt": "Dewmora Beauty whole home page on desktop, from the header to the footer, shown in columns read left to right."
     },
     {
      "src": "dewmora-live-home-hero.jpg",
@@ -432,6 +443,14 @@ if (WP) { DATA = {
      "alt": "Aurelle shown on a laptop, a tablet and a phone: a dark editorial hero and the shop grid."
     },
     {
+     "src": "aurelle-full-home.jpg",
+     "th": "t-aurelle-full-home.jpg",
+     "w": 1600,
+     "h": 1200,
+     "label": "Full home page",
+     "alt": "Aurelle whole home page on desktop, from the header to the footer, shown in columns read left to right."
+    },
+    {
      "src": "aurelle-live-home-hero.jpg",
      "th": "t-aurelle-live-home-hero.jpg",
      "w": 1200,
@@ -550,6 +569,14 @@ if (WP) { DATA = {
      "h": 1200,
      "label": "On every screen",
      "alt": "Vyvora shown on a laptop, a tablet and a phone: a lime hero reading Wear it loud."
+    },
+    {
+     "src": "vyvora-wp-full-home.jpg",
+     "th": "t-vyvora-wp-full-home.jpg",
+     "w": 1600,
+     "h": 1200,
+     "label": "Full home page",
+     "alt": "Vyvora whole home page on desktop, from the header to the footer, shown in columns read left to right."
     },
     {
      "src": "vyvora-wp-live-home-hero.jpg",
@@ -1110,7 +1137,9 @@ function faqHtml(t) {
   return '<div class="p"><section class="faq" aria-labelledby="fq"><h2 id="fq">Frequently asked questions</h2>' + q.map(function (x) { return "<details><summary>" + esc(x[0]) + "</summary><p>" + x[1] + "</p></details>"; }).join("") + "</section></div>";
 }
 function relHtml(t) {
-  var cards = DATA.themes.filter(function (o) { return o.id !== t.id; }).reverse().slice(0, 3).map(function (o) {
+  var others = DATA.themes.filter(function (o) { return o.id !== t.id; });
+  if (WP) others.reverse();
+  var cards = others.slice(0, 3).map(function (o) {
     var a = o.gallery[0];
     return '<li><article class="c"><a class="v ' + o.stage + '" href="' + esc(o.buy) + '" tabindex="-1" aria-hidden="true"><img src="' + IMG + a.src + '" width="' + a.w + '" height="' + a.h + '" alt="" loading="lazy" decoding="async"></a>' +
       '<div class="cb"><div class="nm"><h3 class="f-' + o.font + '">' + esc(o.name) + '</h3><span class="pr">' + was() + '$' + esc(o.price) + '</span></div><p class="ni">' + esc(o.niche) + "</p>" +
