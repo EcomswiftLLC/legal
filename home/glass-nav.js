@@ -54,7 +54,7 @@ try{var __ec=/^\/category\/(digital-templates|birthday-invitation-templates|wedd
  if((__ec||__ep)&&!window.__esDtL){window.__esDtL=1;var __ej=document.createElement('script');__ej.src='https://ecomswiftllc.github.io/legal/home/digital-templates.js?v=1';__ej.async=true;document.head.appendChild(__ej)}
 }catch(e){}
 /* Theme product pages: hide the app promo at once, then add demo access, questions and other themes. */
-try{if(/^\/product-page\/((footlight|ourlet|vyvora|luxora|velora|regent)-shopify-theme|(dewmora-beauty|aurelle|vyvora)-wordpress-theme)\/?$/i.test(location.pathname)){
+try{if(/^\/product-page\/((footlight|ourlet|vyvora|luxora|velora|regent|goldhound)-shopify-theme|(dewmora-beauty|aurelle|vyvora)-wordpress-theme)\/?$/i.test(location.pathname)){
   document.documentElement.classList.add('es-theme-product');
   if(!document.getElementById('es-tp-hide')){var __th=document.createElement('style');__th.id='es-tp-hide';__th.textContent='html.es-theme-product #comp-mjg51sco,html.es-theme-product #comp-mjhh67z1,html.es-theme-product #comp-mvtrtab4,html.es-theme-product reviewly-reviews,html.es-theme-product [data-es-promo]{display:none!important}';(document.head||document.documentElement).appendChild(__th)}
   if(!window.__esThemL){window.__esThemL=1;var __tp=document.createElement('script');__tp.src='https://ecomswiftllc.github.io/legal/home/themes.js?v=35';__tp.async=true;document.head.appendChild(__tp)}
