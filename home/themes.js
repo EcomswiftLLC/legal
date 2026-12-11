@@ -788,6 +788,18 @@ if (WP) { DATA = {
  },
  "foot": "Prices are in US dollars and are one-time. Screenshots show demo stores with sample content. WordPress and WooCommerce are trademarks of their owners; these themes are made by Ecom Swift LLC and are not endorsed by them."
 };
+/* Themes that are written up above but not on sale yet. Empty this list to release them. */
+var HOLD = [];
+if (HOLD.length) {
+  DATA.themes = DATA.themes.filter(function (t) { return HOLD.indexOf(t.id) < 0; });
+  DATA.h1 = "WordPress themes for fashion stores";
+  DATA.sub = "Two WooCommerce block themes from Ecom Swift LLC, $49.99 each, paid once. You get the download straight after checkout and upload it to your own WordPress site.";
+  DATA.quick[0] = "$49.99 each, paid once";
+  DATA.faq[0][1] = "Your own WordPress site that allows theme uploads, with the free WooCommerce plugin, WordPress 6.6 or newer and PHP 7.4 or newer.";
+  DATA.faq[1][1] = "No. Aurelle and Vyvora come without photos or products; the screenshots show sample content.";
+  DATA.faq[2][1] = "There is no one-click demo import. Both themes have ready patterns you fill with your own content, or we set them up like the demo for $29.99.";
+}
+PRE = WPRE; }
 /* Affordable premium themes: wording for new and growing stores (owner order 2026-12-11). */
 DATA.title = (WP ? "Affordable premium WordPress themes" : "Affordable premium Shopify themes") + " for new and growing stores | Ecom Swift LLC";
 DATA.h1 = WP ? "Affordable premium WordPress themes for new and growing stores" : "Affordable premium Shopify themes for new and growing stores";
@@ -806,18 +818,6 @@ DATA.faq.unshift.apply(DATA.faq, WP ? [
   ["How much does a Shopify theme cost?", "$49.99 per theme, paid once, reduced from $99.99. You can look at a free demo first. Setup like the demo is optional at $29.99, and you can add the free Sleek Bundles app for quantity breaks. Your Shopify plan is billed separately by Shopify."],
   ["Which theme should I pick when I am just starting or growing?", "Choose by what you sell. Pick a fashion theme for clothing, Vyvora for streetwear, Luxora for jewelry or PawElite for pets. If you are growing, look for quick add, a cart drawer and a place for quantity breaks on the product page. Not sure? Write to support@ecomswiftllc.com."]
 ]);
-/* Themes that are written up above but not on sale yet. Empty this list to release them. */
-var HOLD = [];
-if (HOLD.length) {
-  DATA.themes = DATA.themes.filter(function (t) { return HOLD.indexOf(t.id) < 0; });
-  DATA.h1 = "WordPress themes for fashion stores";
-  DATA.sub = "Two WooCommerce block themes from Ecom Swift LLC, $49.99 each, paid once. You get the download straight after checkout and upload it to your own WordPress site.";
-  DATA.quick[0] = "$49.99 each, paid once";
-  DATA.faq[0][1] = "Your own WordPress site that allows theme uploads, with the free WooCommerce plugin, WordPress 6.6 or newer and PHP 7.4 or newer.";
-  DATA.faq[1][1] = "No. Aurelle and Vyvora come without photos or products; the screenshots show sample content.";
-  DATA.faq[2][1] = "There is no one-click demo import. Both themes have ready patterns you fill with your own content, or we set them up like the demo for $29.99.";
-}
-PRE = WPRE; }
 var ANIM = {"velora": 2.176, "luxora": 2.334, "vyvora": 4.6, "ourlet": 4.6, "footlight": 3.885, "pawelite": 1.608, "goldhound": 1.501, "regent": 1.771, "aurelle": 4.6, "dewmora": 2.944, "vyvora-wp": 3.824};
 DATA.themes.forEach(function (t) {
   var a = ANIM[t.id], d = t.gallery[0]; if (!a) return;
