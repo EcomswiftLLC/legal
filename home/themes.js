@@ -809,7 +809,7 @@ DATA.faq.unshift.apply(DATA.faq, WP ? [
   ["How much does a Shopify theme cost?", "$49.99 per theme, paid once, reduced from $99.99. You can look at a free demo first. Setup like the demo is optional at $29.99, and you can add the free Sleek Bundles app for quantity breaks. Your Shopify plan is billed separately by Shopify."],
   ["Which theme should I pick when I am just starting or growing?", "Choose by what you sell. Pick a fashion theme for clothing, Vyvora for streetwear, Luxora for jewelry or PawElite for pets. If you are growing, look for quick add, a cart drawer and a place for quantity breaks on the product page. Not sure? Write to support@ecomswiftllc.com."]
 ]);
-var ANIM = {"velora": [2.176, 3.377, 9], "luxora": 2.334, "vyvora": [4.6, 5.5, 9], "ourlet": [4.6, 5.5, 9], "footlight": [3.885, 5.5, 9], "pawelite": [1.608, 4.599, 8.962], "goldhound": [1.501, 4.21, 9], "regent": [1.771, 2.987, 8.331], "aurelle": [4.6, 5.5, 9], "dewmora": [2.944, 5.5, 9], "vyvora-wp": [3.824, 5.5, 9]};
+var ANIM = {"velora": [2.176, 3.377, 9], "luxora": [2.364, 5.5, 9], "vyvora": [4.6, 5.5, 9], "ourlet": [4.6, 5.5, 9], "footlight": [3.885, 5.5, 9], "pawelite": [1.608, 4.599, 8.962], "goldhound": [1.501, 4.21, 9], "regent": [1.771, 2.987, 8.331], "aurelle": [4.6, 5.5, 9], "dewmora": [2.944, 5.5, 9], "vyvora-wp": [3.824, 5.5, 9]};
 DATA.themes.forEach(function (t) {
   var a = ANIM[t.id], d = t.gallery[0]; if (!a) return;
   t.gallery.unshift({ live: true, src: d.src, th: d.th, w: d.w, h: d.h, r: a, label: "Live preview", alt: t.name + " home page scrolling on a laptop, a tablet and a phone." });
