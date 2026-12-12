@@ -206,23 +206,20 @@ var DATA = {
         "Build the fit: shoppers pick one item per category and add the whole outfit in one step",
         "Cart drawer, quick view, quick add, predictive search, filtering and sorting"
       ],
-      facts: [["Version", "1.0.0"], ["Fonts", "Bricolage Grotesque and Schibsted Grotesk"], ["Color schemes", "5"]],
+      facts: [["Version", "1.1.0"], ["Fonts", "Bricolage Grotesque and Schibsted Grotesk"], ["Color schemes", "5"]],
       buy: "/product-page/vyvora-shopify-theme", docs: "/vyvora-documentation",
       demo: { url: "https://dont-edit4.myshopify.com/", password: "chofro" },
       stage: "volt",
-      shots: [{ label: "Vyvora", desktop: "vyvora-home.jpg", dw: 1200, dh: 706, mobile: "vyvora-mobile.jpg", mw: 520, mh: 1139,
+      shots: [{ label: "Vyvora", desktop: "vyvora-live-home-hero-v11.jpg", dw: 1200, dh: 900, mobile: "vyvora-mobile-v11.jpg", mw: 520, mh: 1139,
         alt: "Vyvora home page on desktop: a volt-green page with a vertical navigation rail, a huge black headline and a night-run photograph.",
         malt: "Vyvora product page on a phone: a volt-green ticker, a black header, a product photograph and the dock with menu, search, new, account and bag." }],
       gallery: [
-        { src: "vyvora-devices.jpg?v=2", th: "t-vyvora-devices.jpg?v=2", w: 1600, h: 1200, label: "On every screen", alt: "Vyvora shown on a laptop, a tablet and a phone: the volt-green home page on the laptop, the product grid on the tablet and a product page on the phone." },
-        { src: "vyvora-full-home.jpg", th: "t-vyvora-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Vyvora whole home page on desktop, from the header to the footer, shown in columns read left to right." },
-        { src: "vyvora-live-home-hero.jpg", th: "t-vyvora-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Vyvora home page on desktop: a volt-green page with a vertical navigation rail, a huge black headline and a night-time outerwear photograph." },
-        { src: "vyvora-live-shop-by-kit.jpg", th: "t-vyvora-live-shop-by-kit.jpg", w: 1200, h: 900, label: "Shop by kit", alt: "Vyvora Shop by kit section on desktop: a dark list of five collections in large type beside a night photograph." },
-        { src: "vyvora-live-new-arrivals.jpg", th: "t-vyvora-live-new-arrivals.jpg", w: 1200, h: 900, label: "New arrivals", alt: "Vyvora new arrivals section on desktop: a large hoodie photograph beside a jogger and a pocket tee with prices." },
-        { src: "vyvora-live-collection-page.jpg", th: "t-vyvora-live-collection-page.jpg", w: 1200, h: 900, label: "Collection page", alt: "Vyvora collection page on desktop: filter, sort and layout controls above a four-column grid of running clothes." },
-        { src: "vyvora-live-product-page.jpg", th: "t-vyvora-live-product-page.jpg", w: 1200, h: 900, label: "Product page", alt: "Vyvora product page on desktop: a reflective jacket photograph beside the price, color, large size tiles and Add to bag button." },
-        { src: "vyvora-live-bundle.jpg", th: "t-vyvora-live-bundle.jpg", w: 1200, h: 900, label: "Bundle (Sleek Bundles app)", alt: "A Complete Your Outfit bundle on a Vyvora product page, added with the Sleek Bundles app: a work jacket and a half-zip at 10 percent off with the saving shown." },
-        { src: "vyvora-mobile.jpg", th: "t-vyvora-mobile.jpg", w: 520, h: 1139, label: "On a phone", fit: "phone", alt: "Vyvora product page on a phone: a volt-green ticker, a black header, a product photograph and the dock with menu, search, new, account and bag." }
+        { src: "vyvora-devices-v11.jpg", th: "t-vyvora-devices-v11.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Vyvora shown on a laptop, a tablet and a phone: a graphite page with a huge headline and a night-run photograph." },
+        { src: "vyvora-full-home-v11.jpg", th: "t-vyvora-full-home-v11.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Vyvora whole home page on desktop, from the header to the footer, shown in columns read left to right." },
+        { src: "vyvora-live-home-hero-v11.jpg", th: "t-vyvora-live-home-hero-v11.jpg", w: 1200, h: 900, label: "Home page", alt: "Vyvora home page on desktop: a graphite page with a vertical navigation rail, a huge headline and a night-time outerwear photograph." },
+        { src: "vyvora-live-collection-page-v11.jpg", th: "t-vyvora-live-collection-page-v11.jpg", w: 1200, h: 900, label: "Collection page", alt: "Vyvora collection page on desktop: filter, sort and layout controls above a grid of running clothes." },
+        { src: "vyvora-live-product-page-v11.jpg", th: "t-vyvora-live-product-page-v11.jpg", w: 1200, h: 900, label: "Product page", alt: "Vyvora product page on desktop: a tee photograph beside the price, color, large size tiles and Add to bag button." },
+        { src: "vyvora-mobile-v11.jpg", th: "t-vyvora-mobile-v11.jpg", w: 520, h: 1139, label: "On a phone", fit: "phone", alt: "Vyvora home page on a phone: a volt-green ticker, a dark header, a headline over a night photograph and the dock with menu, search, new, account and bag." }
       ]
     },
     {
@@ -239,12 +236,12 @@ var DATA = {
         "Product page blocks: swatches, size guide, bundles, complementary products, trust badges and a sticky add to bag bar",
         "Cart drawer with free shipping progress, plus a gift card page with copy code and QR code"
       ],
-      facts: [["Version", "1.0.0"], ["Presets", "Ourlet, Toile, Bias"], ["Color schemes", "6 per preset"]],
+      facts: [["Version", "1.1.0"], ["Presets", "Ourlet, Toile, Bias"], ["Color schemes", "6 per preset"]],
       buy: "/product-page/ourlet-shopify-theme", docs: "/ourlet-documentation",
       demo: { url: "https://dont-edit3.myshopify.com/", password: "ushahb" },
       stage: "paper",
       shots: [
-        { label: "Ourlet", desktop: "ourlet-home.jpg", dw: 900, dh: 1123, mobile: "ourlet-mobile.jpg", mw: 520, mh: 925,
+        { label: "Ourlet", desktop: "ourlet-home-v11.jpg", dw: 900, dh: 1123, mobile: "ourlet-mobile-v11.jpg", mw: 520, mh: 1139,
           alt: "Ourlet preset home page on desktop: an ivory page with a serif headline, an overlapping pair of fashion photographs and a collections row.",
           malt: "Ourlet preset home page on a phone: ivory header with the wordmark, search, account and bag icons, and a fashion photograph." },
         { label: "Toile", desktop: "toile-home.jpg", dw: 900, dh: 1123, mobile: "toile-mobile.jpg", mw: 520, mh: 925,
@@ -255,19 +252,14 @@ var DATA = {
           malt: "Bias preset home page on a phone: an oxblood announcement bar, a charcoal header and a full-height campaign photograph." }
       ],
       gallery: [
-        { src: "ourlet-devices.jpg?v=2", th: "t-ourlet-devices.jpg?v=2", w: 1600, h: 1200, label: "On every screen", alt: "Ourlet shown on a laptop, a tablet and a phone: the ivory home page with a large serif headline on the laptop and a product grid on the tablet." },
-        { src: "ourlet-full-home.jpg", th: "t-ourlet-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Ourlet whole home page on desktop, from the header to the footer, shown in columns read left to right." },
-        { src: "ourlet-live-home-hero.jpg", th: "t-ourlet-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Ourlet home page on desktop: an ivory page with a large serif headline and two overlapping fashion photographs." },
-        { src: "ourlet-live-collections.jpg", th: "t-ourlet-live-collections.jpg", w: 1200, h: 900, label: "Shop the collections", alt: "Ourlet collections section on desktop: three tall photographs of an evening gown, a day dress and a wedding gown." },
-        { src: "ourlet-live-new-arrivals.jpg", th: "t-ourlet-live-new-arrivals.jpg", w: 1200, h: 900, label: "New arrivals", alt: "Ourlet new arrivals grid on desktop: a necklace, a silk scarf, a woven bag and a satin skirt with prices." },
-        { src: "ourlet-live-editorial.jpg", th: "t-ourlet-live-editorial.jpg", w: 1200, h: 900, label: "Editorial section", alt: "Ourlet editorial section on desktop: two photographs beside the headline Two textures, one outfit and a shop button." },
-        { src: "ourlet-live-collection-page.jpg", th: "t-ourlet-live-collection-page.jpg", w: 1200, h: 900, label: "Collection page", alt: "Ourlet collection page on desktop: availability and price filters at the left and a four-column product grid." },
-        { src: "ourlet-live-product-page.jpg", th: "t-ourlet-live-product-page.jpg", w: 1200, h: 900, label: "Product page", alt: "Ourlet product page on desktop: a lace gown photograph with thumbnails beside the price, color dots, size picker and Add to bag button." },
-        { src: "ourlet-live-bundle.jpg", th: "t-ourlet-live-bundle.jpg", w: 1200, h: 900, label: "Bundle (Sleek Bundles app)", alt: "A Complete The Look bundle on an Ourlet product page, added with the Sleek Bundles app: a blouse, a shift dress and a satin skirt at 10 percent off with the saving shown." },
-        { src: "ourlet-cover.jpg", th: "t-ourlet-cover.jpg", w: 1600, h: 1200, label: "Three presets", alt: "The three Ourlet presets side by side on desktop: a leafy slideshow, an ivory editorial page and a bold red campaign." },
+        { src: "ourlet-devices-v11.jpg", th: "t-ourlet-devices-v11.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Ourlet shown on a laptop, a tablet and a phone: an ivory page with a serif headline and a stitched selvage edge across the top." },
+        { src: "ourlet-full-home-v11.jpg", th: "t-ourlet-full-home-v11.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Ourlet whole home page on desktop, from the header to the footer, shown in columns read left to right." },
+        { src: "ourlet-live-home-hero-v11.jpg", th: "t-ourlet-live-home-hero-v11.jpg", w: 1200, h: 900, label: "Home page", alt: "Ourlet home page on desktop: an ivory page with a large serif headline, two overlapping fashion photographs and a slim row of four store promises." },
+        { src: "ourlet-live-collection-page-v11.jpg", th: "t-ourlet-live-collection-page-v11.jpg", w: 1200, h: 900, label: "Collection page", alt: "Ourlet collection page on desktop: filters at the left and a product grid with stitched rules under each product name." },
+        { src: "ourlet-live-product-page-v11.jpg", th: "t-ourlet-live-product-page-v11.jpg", w: 1200, h: 900, label: "Product page", alt: "Ourlet product page on desktop: a slip dress photograph with thumbnails beside the price, color dots, size picker and Add to bag button." },
         { src: "toile-home.jpg", th: "t-toile-home.jpg", w: 900, h: 1123, label: "Toile preset", alt: "Toile preset home page on desktop: a full-width slideshow with a romantic serif headline over a garden photograph, then a collections row." },
         { src: "bias-home.jpg", th: "t-bias-home.jpg", w: 900, h: 1123, label: "Bias preset", alt: "Bias preset home page on desktop: a dark header and a full-screen campaign hero in warm red, then a five-column new arrivals grid." },
-        { src: "ourlet-mobile.jpg", th: "t-ourlet-mobile.jpg", w: 520, h: 925, label: "On a phone", fit: "phone", alt: "Ourlet preset home page on a phone: ivory header with the wordmark, search, account and bag icons, and a fashion photograph." }
+        { src: "ourlet-mobile-v11.jpg", th: "t-ourlet-mobile-v11.jpg", w: 520, h: 1139, label: "On a phone", fit: "phone", alt: "Ourlet home page on a phone: ivory header with the wordmark, search, account and bag icons, and a fashion photograph." }
       ]
     },
     {
@@ -284,24 +276,20 @@ var DATA = {
         "Slide-out cart or full cart page with order note, discounts and subscription plans",
         "Six color schemes, visible focus states and reduced-motion support"
       ],
-      facts: [["Version", "1.0.0"], ["Fonts", "EB Garamond and Work Sans"], ["Color schemes", "6"]],
+      facts: [["Version", "1.1.0"], ["Fonts", "EB Garamond and Work Sans"], ["Color schemes", "6"]],
       buy: "/product-page/footlight-shopify-theme", docs: "/footlight-documentation",
       demo: { url: "https://dont-edit2.myshopify.com/", password: "bushay" },
       stage: "dark",
-      shots: [{ label: "Footlight", desktop: "footlight-home.jpg", dw: 1200, dh: 900, mobile: "footlight-mobile.jpg", mw: 520, mh: 925,
+      shots: [{ label: "Footlight", desktop: "footlight-live-home-hero-v11.jpg", dw: 1200, dh: 900, mobile: "footlight-mobile-v11.jpg", mw: 520, mh: 1139,
         alt: "Footlight home page on desktop: a full-height hero with a dark editorial scene and a large serif headline, collection tiles below.",
         malt: "Footlight home page on a phone: the hero with the menu, search and bag icons above it." }],
       gallery: [
-        { src: "footlight-devices.jpg?v=2", th: "t-footlight-devices.jpg?v=2", w: 1600, h: 1200, label: "On every screen", alt: "Footlight shown on a laptop, a tablet and a phone: the evening gown hero on the laptop and phone, and a product grid of dresses on the tablet." },
-        { src: "footlight-full-home.jpg", th: "t-footlight-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Footlight whole home page on desktop, from the header to the footer, shown in columns read left to right." },
-        { src: "footlight-live-home-hero.jpg", th: "t-footlight-live-home-hero.jpg", w: 1200, h: 900, label: "Home page", alt: "Footlight home page on desktop: a full-screen hero of a bronze evening gown against stone steps, with a large serif headline and the Shop by collection heading below." },
-        { src: "footlight-live-collections.jpg", th: "t-footlight-live-collections.jpg", w: 1200, h: 900, label: "Shop by collection", alt: "Footlight collection tiles on desktop: four tall photographs for eveningwear, tailoring, coats and knitwear." },
-        { src: "footlight-live-shop-the-look.jpg", th: "t-footlight-live-shop-the-look.jpg", w: 1200, h: 900, label: "Shop the look", alt: "Footlight Shop the look section: a model in black knitwear and a wide hat with two product markers, and the two products listed beside the photograph." },
-        { src: "footlight-live-collection-page.jpg", th: "t-footlight-live-collection-page.jpg", w: 1200, h: 900, label: "Collection page", alt: "Footlight collection page on desktop: a refine and sort bar above a four-column grid of evening dresses with prices." },
-        { src: "footlight-live-product-page.jpg", th: "t-footlight-live-product-page.jpg", w: 1200, h: 900, label: "Product page", alt: "Footlight product page on desktop: a tall photograph of a camel wrap coat beside the title, price, size picker, size guide and Add to bag button." },
-        { src: "footlight-live-worn-together.jpg", th: "t-footlight-live-worn-together.jpg", w: 1200, h: 900, label: "Complete the look", alt: "Footlight Worn together section on a product page: a coat, a sweater and a handbag that can be ticked and added together." },
-        { src: "footlight-live-bundle.jpg", th: "t-footlight-live-bundle.jpg", w: 1200, h: 900, label: "Bundle (Sleek Bundles app)", alt: "A Better together bundle on a Footlight product page, added with the Sleek Bundles app: a leather tote at 10 percent off with the saving shown." },
-        { src: "footlight-mobile.jpg", th: "t-footlight-mobile.jpg", w: 520, h: 925, label: "On a phone", fit: "phone", alt: "Footlight home page on a phone: the hero with the menu, search and bag icons above it." }
+        { src: "footlight-devices-v11.jpg", th: "t-footlight-devices-v11.jpg", w: 1600, h: 1200, label: "On every screen", alt: "Footlight shown on a laptop, a tablet and a phone: the evening gown hero with a gilt-ruled serif headline on every screen." },
+        { src: "footlight-full-home-v11.jpg", th: "t-footlight-full-home-v11.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Footlight whole home page on desktop, from the header to the footer, shown in columns read left to right." },
+        { src: "footlight-live-home-hero-v11.jpg", th: "t-footlight-live-home-hero-v11.jpg", w: 1200, h: 900, label: "Home page", alt: "Footlight home page on desktop: a dark hero with a woman in a red evening gown and a serif headline, then a gilt-ruled Shop by collection row." },
+        { src: "footlight-live-collection-page-v11.jpg", th: "t-footlight-live-collection-page-v11.jpg", w: 1200, h: 900, label: "Collection page", alt: "Footlight collection page on desktop: a slim filter and sort bar above a refined product grid." },
+        { src: "footlight-live-product-page-v11.jpg", th: "t-footlight-live-product-page-v11.jpg", w: 1200, h: 900, label: "Product page", alt: "Footlight product page on desktop: a tall photograph of a silk slip dress beside the price, size tiles and Add to bag button." },
+        { src: "footlight-mobile-v11.jpg", th: "t-footlight-mobile-v11.jpg", w: 520, h: 1139, label: "On a phone", fit: "phone", alt: "Footlight home page on a phone: the hero with the menu, search and bag icons above it." }
       ]
     }
   ],
