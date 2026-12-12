@@ -219,6 +219,7 @@ var DATA = {
         { src: "vyvora-live-home-hero-v11.jpg", th: "t-vyvora-live-home-hero-v11.jpg", w: 1200, h: 900, label: "Home page", alt: "Vyvora home page on desktop: a graphite page with a vertical navigation rail, a huge headline and a night-time outerwear photograph." },
         { src: "vyvora-live-collection-page-v11.jpg", th: "t-vyvora-live-collection-page-v11.jpg", w: 1200, h: 900, label: "Collection page", alt: "Vyvora collection page on desktop: filter, sort and layout controls above a grid of running clothes." },
         { src: "vyvora-live-product-page-v11.jpg", th: "t-vyvora-live-product-page-v11.jpg", w: 1200, h: 900, label: "Product page", alt: "Vyvora product page on desktop: a tee photograph beside the price, color, large size tiles and Add to bag button." },
+        { src: "vyvora-live-bundle-v11.jpg", th: "t-vyvora-live-bundle-v11.jpg", w: 1200, h: 900, label: "Bundles on the product page", alt: "Vyvora product page with a Sleek Bundles Quantity breaks block: Daily Heavy Tee alone or the street set of three with a 12% saving." },
         { src: "vyvora-mobile-v11.jpg", th: "t-vyvora-mobile-v11.jpg", w: 520, h: 1139, label: "On a phone", fit: "phone", alt: "Vyvora home page on a phone: a volt-green ticker, a dark header, a headline over a night photograph and the dock with menu, search, new, account and bag." }
       ]
     },
@@ -244,10 +245,10 @@ var DATA = {
         { label: "Ourlet", desktop: "ourlet-home-v11.jpg", dw: 900, dh: 1123, mobile: "ourlet-mobile-v11.jpg", mw: 520, mh: 1139,
           alt: "Ourlet preset home page on desktop: an ivory page with a serif headline, an overlapping pair of fashion photographs and a collections row.",
           malt: "Ourlet preset home page on a phone: ivory header with the wordmark, search, account and bag icons, and a fashion photograph." },
-        { label: "Toile", desktop: "toile-home.jpg", dw: 900, dh: 1123, mobile: "toile-mobile.jpg", mw: 520, mh: 925,
+        { label: "Toile", desktop: "toile-home-v11.jpg", dw: 900, dh: 1123, mobile: "toile-mobile-v11.jpg", mw: 520, mh: 925,
           alt: "Toile preset home page on desktop: a full-width slideshow with a romantic serif headline over a garden photograph, then a collections row.",
           malt: "Toile preset home page on a phone: a sage announcement bar, the header and a full-height slideshow with a serif headline." },
-        { label: "Bias", desktop: "bias-home.jpg", dw: 900, dh: 1123, mobile: "bias-mobile.jpg", mw: 520, mh: 925,
+        { label: "Bias", desktop: "bias-home-v11.jpg", dw: 900, dh: 1123, mobile: "bias-mobile-v11.jpg", mw: 520, mh: 925,
           alt: "Bias preset home page on desktop: a dark header and a full-screen campaign hero in warm red, then a five-column new arrivals grid.",
           malt: "Bias preset home page on a phone: an oxblood announcement bar, a charcoal header and a full-height campaign photograph." }
       ],
@@ -257,8 +258,9 @@ var DATA = {
         { src: "ourlet-live-home-hero-v11.jpg", th: "t-ourlet-live-home-hero-v11.jpg", w: 1200, h: 900, label: "Home page", alt: "Ourlet home page on desktop: an ivory page with a large serif headline, two overlapping fashion photographs and a slim row of four store promises." },
         { src: "ourlet-live-collection-page-v11.jpg", th: "t-ourlet-live-collection-page-v11.jpg", w: 1200, h: 900, label: "Collection page", alt: "Ourlet collection page on desktop: filters at the left and a product grid with stitched rules under each product name." },
         { src: "ourlet-live-product-page-v11.jpg", th: "t-ourlet-live-product-page-v11.jpg", w: 1200, h: 900, label: "Product page", alt: "Ourlet product page on desktop: a slip dress photograph with thumbnails beside the price, color dots, size picker and Add to bag button." },
-        { src: "toile-home.jpg", th: "t-toile-home.jpg", w: 900, h: 1123, label: "Toile preset", alt: "Toile preset home page on desktop: a full-width slideshow with a romantic serif headline over a garden photograph, then a collections row." },
-        { src: "bias-home.jpg", th: "t-bias-home.jpg", w: 900, h: 1123, label: "Bias preset", alt: "Bias preset home page on desktop: a dark header and a full-screen campaign hero in warm red, then a five-column new arrivals grid." },
+        { src: "ourlet-live-bundle-v11.jpg", th: "t-ourlet-live-bundle-v11.jpg", w: 1200, h: 900, label: "Bundles on the product page", alt: "Ourlet product page with a Sleek Bundles Add extras to your order block: a silk scarf and pearl earrings as stitched ivory rows with check boxes." },
+        { src: "toile-home-v11.jpg", th: "t-toile-home-v11.jpg", w: 900, h: 1123, label: "Toile preset", alt: "Toile preset home page on desktop: a full-width slideshow with a romantic serif headline over a garden photograph, then a collections row." },
+        { src: "bias-home-v11.jpg", th: "t-bias-home-v11.jpg", w: 900, h: 1123, label: "Bias preset", alt: "Bias preset home page on desktop: a dark header and a full-screen campaign hero in warm red, then a five-column new arrivals grid." },
         { src: "ourlet-mobile-v11.jpg", th: "t-ourlet-mobile-v11.jpg", w: 520, h: 1139, label: "On a phone", fit: "phone", alt: "Ourlet home page on a phone: ivory header with the wordmark, search, account and bag icons, and a fashion photograph." }
       ]
     },
@@ -289,6 +291,7 @@ var DATA = {
         { src: "footlight-live-home-hero-v11.jpg", th: "t-footlight-live-home-hero-v11.jpg", w: 1200, h: 900, label: "Home page", alt: "Footlight home page on desktop: a dark hero with a woman in a red evening gown and a serif headline, then a gilt-ruled Shop by collection row." },
         { src: "footlight-live-collection-page-v11.jpg", th: "t-footlight-live-collection-page-v11.jpg", w: 1200, h: 900, label: "Collection page", alt: "Footlight collection page on desktop: a slim filter and sort bar above a refined product grid." },
         { src: "footlight-live-product-page-v11.jpg", th: "t-footlight-live-product-page-v11.jpg", w: 1200, h: 900, label: "Product page", alt: "Footlight product page on desktop: a tall photograph of a silk slip dress beside the price, size tiles and Add to bag button." },
+        { src: "footlight-live-bundle-v11.jpg", th: "t-footlight-live-bundle-v11.jpg", w: 1200, h: 900, label: "Bundles on the product page", alt: "Footlight product page with a Sleek Bundles Frequently bought together block: two matching accessories with a 15% saving, set in the same gilt hairline style." },
         { src: "footlight-mobile-v11.jpg", th: "t-footlight-mobile-v11.jpg", w: 520, h: 1139, label: "On a phone", fit: "phone", alt: "Footlight home page on a phone: the hero with the menu, search and bag icons above it." }
       ]
     }
