@@ -989,7 +989,8 @@ SCENE_CSS,
 ".mo::after{content:\"\";position:absolute;inset:-6px}.zoom.live~.mo{display:grid}.mo .pl,.view.hold .mo .ps{display:none}.view.hold .mo .pl{display:block}",
 ".thumbs button{position:relative}.lv{position:absolute;left:3px;bottom:3px;padding:2px 4px;border-radius:99px;background:rgba(20,18,14,.88);color:#fff;font:700 9px/1 var(--head);letter-spacing:.06em}",
 "@media (prefers-reduced-motion:no-preference){.btn{transition:background .2s,border-color .2s}.thumbs button{transition:opacity .15s}}",
-"@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}"
+"@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}",
+"@media (max-width:560px){.es{padding:6px 0 40px}.frame{border:0;border-radius:0;box-shadow:none}.in{padding-inline:12px}.crumbs{padding-top:6px}.in.bleed{padding-inline:0}.pick{margin-top:6px;border-radius:0;border-inline:0}}"
 ].join("");
 var host = null, R = null, cur = {}, lbId = null;
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -1071,7 +1072,7 @@ function filterText(n) { return "Filter: " + n.label + " (" + inNiche(n).length 
 var SHIELD = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.3 2.3 4.2-4.6"/></svg>';
 function picker() {
   var on = nicheNow();
-  var h = '<div class="in"><section class="pick" aria-labelledby="pk"><div class="top"><div>';
+  var h = '<div class="in bleed"><section class="pick" aria-labelledby="pk"><div class="top"><div>';
   h += '<a class="badge" href="https://www.shopify.com/partners/directory/partner/waowy" target="_blank" rel="noopener">' + SHIELD + 'Shopify Select Partner<span class="sr">: view Ecom Swift LLC in the Shopify Partner Directory (opens in a new tab)</span></a>';
   h += '<h1 id="pk">' + esc(DATA.h1) + '</h1><p class="sub">' + esc(DATA.sub) + "</p>";
   h += '<div class="cta"><button type="button" class="choose" data-goto="shelf">Choose your theme</button><span class="from"><s><span class="sr">original price </span>$99.99</s><b>$49.99</b> once</span></div></div>';
