@@ -867,15 +867,15 @@ var CSS = [
 "@container pg (max-width:640px){.grid>.card{flex-basis:100%}}",
 ".grid>.card[hidden]{display:none}",
 ".pick{margin:12px 0 0;border-radius:22px;overflow:hidden;background:radial-gradient(90% 110% at 78% 8%,#3B2F1B 0%,#1A160F 48%,#100E0A 100%);color:var(--band-fg);border:1px solid #2C2619}",
-".top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(18px,3cqi,40px);align-items:center;padding:clamp(24px,3.6cqi,46px) clamp(16px,3.4cqi,42px) clamp(22px,3cqi,36px)}",
+".top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,2.4cqi,32px);align-items:center;padding:clamp(16px,2cqi,24px) clamp(16px,3cqi,36px)}",
 ".badge{display:inline-flex;align-items:center;gap:9px;min-height:36px;padding:0 15px 0 12px;border:1px solid rgba(221,184,95,.45);border-radius:999px;background:rgba(221,184,95,.09);color:#F1DCA4;font:600 13.5px/1.2 var(--head);text-decoration:none}.badge:hover{background:rgba(221,184,95,.18)}.badge svg{flex:none;color:var(--band-gold)}",
-".pick h1{color:#FBF7EC;font:700 clamp(31px,4.3cqi,52px)/1.04 var(--head);letter-spacing:-.04em;margin:18px 0 0;max-width:15ch}",
-".pick .sub{margin:16px 0 0;color:#D8D0BD;font-size:clamp(15px,1.45cqi,17px);line-height:1.6;max-width:46ch}",
-".cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin:24px 0 0}",
-".choose{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:linear-gradient(180deg,#F0D284,#D9B156);color:#14120E;font:700 15.5px/1.2 var(--head);cursor:pointer;box-shadow:0 14px 34px -16px rgba(221,184,95,.85)}.choose:hover{background:#F3D993}",
+".pick h1{color:#FBF7EC;font:700 clamp(25px,2.8cqi,35px)/1.08 var(--head);letter-spacing:-.035em;margin:10px 0 0;max-width:24ch}",
+".pick .sub{margin:8px 0 0;color:#D8D0BD;font-size:clamp(14px,1.2cqi,15px);line-height:1.5;max-width:66ch}",
+".cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0 0}",
+".choose{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 24px;border:0;border-radius:999px;background:linear-gradient(180deg,#F0D284,#D9B156);color:#14120E;font:700 15.5px/1.2 var(--head);cursor:pointer;box-shadow:0 14px 34px -16px rgba(221,184,95,.85)}.choose:hover{background:#F3D993}",
 ".pick :focus-visible{outline:2px solid var(--band-gold);outline-offset:3px}",
 ".from{font-size:14px;color:#C7BEA8}.from b{color:#FBF7EC;font:700 17px var(--head)}.from s{margin-right:6px}",
-".show{position:relative;aspect-ratio:16/11;min-width:0}",
+".show{position:relative;aspect-ratio:16/10;min-width:0;width:100%;max-width:400px;justify-self:end}",
 ".show a{position:absolute;display:block;border-radius:14px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 50px -26px rgba(0,0,0,.85)}",
 ".show img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top}",
 ".show a:nth-child(1){width:66%;left:17%;top:15%;z-index:3}.show a:nth-child(2){width:48%;left:0;top:2%;z-index:1;transform:rotate(-6deg)}.show a:nth-child(3){width:48%;right:0;bottom:1%;z-index:2;transform:rotate(5deg)}",
@@ -883,19 +883,23 @@ var CSS = [
 ".newt{position:absolute;left:10px;bottom:10px;padding:5px 11px;border-radius:999px;background:#14120E;color:#F1DCA4;font:700 12px/1.2 var(--head)}",
 "@media (prefers-reduced-motion:no-preference){.show a{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .2s}.show a:nth-child(1):hover{transform:translateY(-6px)}.show a:nth-child(2):hover{transform:rotate(-2deg) translateY(-6px)}.show a:nth-child(3):hover{transform:rotate(2deg) translateY(-6px)}}",
 ".offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1px solid rgba(221,184,95,.22);background:rgba(255,255,255,.028)}",
-".offer li{padding:18px clamp(16px,2.4cqi,30px) 20px;border-left:1px solid rgba(221,184,95,.18)}.offer li:first-child{border-left:0}",
-".offer h2{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin:0;color:#FBF7EC;font:700 16px/1.3 var(--head);letter-spacing:-.01em}",
-".offer h2 span{color:var(--band-gold);font-size:17px;white-space:nowrap}.offer h2 s{color:#A89F8A;font-weight:500;font-size:13.5px;margin-right:7px}",
-".offer p{margin:7px 0 0;color:#C7BEA8;font-size:13.5px;line-height:1.55}",
-"@container pg (max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.show{max-width:520px;width:100%;margin:0 auto}.offer{grid-template-columns:minmax(0,1fr)}.offer li{border-left:0;border-top:1px solid rgba(221,184,95,.18)}.offer li:first-child{border-top:0}}",
-".pick+.quick,.trust{margin:16px 0 0}.trust{display:flex;justify-content:center}",
+".offer li{padding:12px clamp(14px,2.2cqi,28px) 13px;border-left:1px solid rgba(221,184,95,.18)}.offer li:first-child{border-left:0}",
+".offer h2{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin:0;color:#FBF7EC;font:700 15px/1.3 var(--head);letter-spacing:-.01em}",
+".offer h2 span{color:var(--band-gold);font-size:16px;white-space:nowrap}.offer h2 s{color:#A89F8A;font-weight:500;font-size:13.5px;margin-right:7px}",
+".offer p{margin:4px 0 0;color:#C7BEA8;font-size:13px;line-height:1.45}",
+"@container pg (max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.show{display:none}.offer{grid-template-columns:minmax(0,1fr)}.offer li{border-left:0;border-top:1px solid rgba(221,184,95,.18);padding-block:9px 10px}.offer li:first-child{border-top:0}.offer p{font-size:12.5px}}",
+".pick+.quick,.trust{margin:12px 0 0}.trust{display:flex;justify-content:center}",
+  ".tog{display:none;width:100%;min-height:44px;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;border:1px solid var(--line2);border-radius:12px;background:var(--paper);color:var(--ink);font:600 14px/1.3 var(--head);text-align:left;cursor:pointer}",
+  ".tog::after{content:\"\";flex:none;width:8px;height:8px;margin-right:2px;border-right:2px solid var(--gold-ink);border-bottom:2px solid var(--gold-ink);transform:translateY(-2px) rotate(45deg)}.tog[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}",
+  "@container pg (max-width:640px){.tog.inc{border-width:1px 0 0;border-color:rgba(221,184,95,.22);border-radius:0;background:rgba(255,255,255,.028);color:#F1DCA4;padding:0 16px;font-size:13.5px}.tog.inc::after{border-color:var(--band-gold)}.tog.inc:not([aria-expanded=true])+.offer p{display:none}.offer li{padding-block:8px}.pick .top{padding-block:14px 16px}.pick h1{font-size:25px;margin-top:8px;max-width:none}.pick .sub{font-size:13.5px;line-height:1.45}.pick .cta{margin-top:12px;gap:8px 12px}.pick .choose{padding:0 18px;font-size:14.5px}.pick .badge{min-height:30px;font-size:12.5px}}",
+  "@container pg (max-width:640px){.tog{display:flex}.tog+.quick{display:none;margin:0;padding:8px 14px 2px;justify-content:flex-start;flex-direction:column;gap:8px}.tog[aria-expanded=true]+.quick{display:flex}.tog.perks{margin-top:10px}.shelf{margin:16px 0 8px}.shelf .lede{display:none}}",
 ".shelf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 20px;margin:26px 0 10px;scroll-margin-top:96px}.shelf h2{font:700 clamp(21px,2.4cqi,27px)/1.15 var(--head);letter-spacing:-.025em}.shelf p{margin:0;font-size:14px;color:var(--muted)}.shelf a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink);text-underline-offset:4px}",
 ".niches{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}",
 ".nb2{display:flex;align-items:center;gap:7px;min-height:50px;padding:5px 8px 5px 5px;border:1px solid var(--line2);border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer;text-align:left;font-family:inherit}",
 ".nb2:hover{border-color:var(--gold);background:#FCF9F0}.nb2[aria-pressed=true]{background:#14120E;border-color:#14120E;color:#FBF7EC}",
 ".stack{display:flex;padding-left:20px}.stack img{width:38px;height:38px;object-fit:cover;object-position:center;border-radius:50%;border:2px solid #fff;margin-left:-20px;background:#fff;box-shadow:0 3px 8px -4px rgba(0,0,0,.45)}",
 ".nb2 b{font:700 14.5px/1.2 var(--head);letter-spacing:-.01em}.nb2 span.ct{font-size:12.5px;color:var(--muted);min-width:1.6em;height:22px;padding:0 6px;display:inline-grid;place-items:center;border-radius:999px;background:var(--gold-soft)}.nb2[aria-pressed=true] span.ct{background:var(--band-gold);color:#14120E;font-weight:700}",
-"@container pg (max-width:640px){.niches{display:grid;grid-template-columns:minmax(0,1fr)}.nb2{width:100%}.nb2 span.ct{margin-left:auto}.stack{width:74px}}",
+"@container pg (max-width:640px){.tog.ft{margin:0 0 10px}.niches{display:none;grid-template-columns:minmax(0,1fr);gap:4px;margin:-4px 0 12px}.tog[aria-expanded=true]+.niches{display:grid}.nb2{width:100%;min-height:44px;border-radius:12px;padding-block:3px}.nb2 span.ct{margin-left:auto}.stack{width:58px}.stack img{width:30px;height:30px}}",
 ".card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line2);border-radius:14px;background:var(--paper);overflow:hidden;scroll-margin-top:90px}",
 ".view{position:relative;aspect-ratio:4/3;background:var(--st-paper);overflow:hidden}",
 ".view.dark{background:var(--st-dark)}.view.volt{background:var(--st-volt)}",
@@ -1063,6 +1067,7 @@ function nicheNow() {
   return NICHES.some(function (n) { return n.key === k; }) ? k : "all";
 }
 function countText(n) { return n + (n === 1 ? " theme" : " themes"); }
+function filterText(n) { return "Filter: " + n.label + " (" + inNiche(n).length + ")"; }
 var SHIELD = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.3 2.3 4.2-4.6"/></svg>';
 function picker() {
   var on = nicheNow();
@@ -1074,11 +1079,13 @@ function picker() {
     var a = t.gallery[0];
     return '<a href="' + esc(t.buy) + '"><img src="' + IMG + a.src + '" width="' + a.w + '" height="' + a.h + '" alt="' + esc(t.name + " theme, " + t.niche.toLowerCase()) + '" decoding="async">' + (i === 0 ? '<span class="newt">Newest</span>' : "") + "</a>";
   }).join("") + "</div></div>";
-  h += '<ul class="offer"><li><h2>Get the theme<span>$49.99</span></h2><p>The theme file, an install guide and the license, ready straight after checkout.</p></li>';
+  h += '<button type="button" class="tog inc" data-toggle aria-expanded="false">What each option includes</button><ul class="offer"><li><h2>Get the theme<span>$49.99</span></h2><p>The theme file, an install guide and the license, ready straight after checkout.</p></li>';
   h += '<li><h2>We set it up like the demo<span><s><span class="sr">regular price </span>$299</s>+$29.99</span></h2><p>Home, collection and product pages, your logo, colors and menus. Takes 2\u20133 days.</p></li>';
   h += '<li><h2>No store yet?<span>Free</span></h2><p>Add the setup and we build your store from scratch at no extra charge. Your Shopify plan is billed by Shopify.</p></li></ul></section></div>';
-  h += '<div class="in"><ul class="quick trust">' + DATA.quick.slice(1).map(tick).join("") + "</ul>";
-  h += '<div class="shelf" id="shelf"><h2 tabindex="-1">Affordable premium themes</h2><p>Made for new store owners and growing stores. Find your niche below. More niches are on the way. <a href="/contact">Tell us what you sell</a></p></div>';
+  h += '<div class="in"><button type="button" class="tog perks" data-toggle aria-expanded="false">License and support</button><ul class="quick trust">' + DATA.quick.slice(1).map(tick).join("") + "</ul>";
+  h += '<div class="shelf" id="shelf"><h2 tabindex="-1">Affordable premium themes</h2><p><span class="lede">Made for new store owners and growing stores. Find your niche below. More niches are on the way. </span><a href="/contact">Tell us what you sell</a></p></div>';
+  var now = NICHES.filter(function (x) { return x.key === on; })[0];
+  h += '<button type="button" class="tog ft" data-toggle aria-expanded="false"><span data-ft>' + esc(filterText(now)) + '</span></button>';
   h += '<ul class="niches" aria-label="Filter themes by niche">' + NICHES.map(function (n) {
     var list = inNiche(n);
     return '<li><button type="button" class="nb2" data-niche="' + n.key + '" aria-pressed="' + (n.key === on) + '"><span class="stack" aria-hidden="true">' +
@@ -1094,13 +1101,14 @@ function applyNiche(key) {
   });
   [].forEach.call(R.querySelectorAll("button[data-niche]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-niche") === n.key)); });
   var f = R.querySelector("[data-found]"); if (f) f.textContent = "Showing " + countText(shown);
+  var ft = R.querySelector("[data-ft]"); if (ft) ft.textContent = filterText(n);
 }
 function build() {
   var h = '<div class="es"><div class="wrap"><div class="frame"><main>';
   h += '<nav class="crumbs in" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">' + PAGE.name + '</span></li></ol></nav>';
   if (WP) {
     h += '<section class="hero in"><h1>' + esc(DATA.h1) + '</h1><p class="sub">' + esc(DATA.sub) + "</p>";
-    h += '<ul class="quick">' + DATA.quick.map(tick).join("") + "</ul>";
+    h += '<button type="button" class="tog perks" data-toggle aria-expanded="false">License and support</button><ul class="quick">' + DATA.quick.map(tick).join("") + "</ul>";
     h += '<ul class="jump" aria-label="Jump to a theme">' + DATA.themes.map(function (t) { return '<li><button type="button" data-jump="' + t.id + '">' + esc(t.name) + "</button></li>"; }).join("") + "</ul></section>";
   } else h += picker();
   h += '<section class="in" aria-label="Themes"><div class="grid">' + DATA.themes.map(card).join("") + "</div></section>";
@@ -1158,8 +1166,11 @@ function bind() {
       if (sh) { sh.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }); sh.querySelector("h2").focus({ preventScroll: true }); }
       return;
     }
+    if ((b = t.closest("button[data-toggle]"))) { b.setAttribute("aria-expanded", String(b.getAttribute("aria-expanded") !== "true")); return; }
     if ((b = t.closest("button[data-niche]"))) {
       var key = b.getAttribute("data-niche"); applyNiche(key);
+      var ftb = R.querySelector(".tog.ft");
+      if (ftb && ftb.getAttribute("aria-expanded") === "true") { ftb.setAttribute("aria-expanded", "false"); ftb.focus({ preventScroll: true }); }
       var q = location.search.replace(/^\?/, "").split("&").filter(function (x) { return x && x.indexOf("niche=") !== 0; });
       if (key !== "all") q.push("niche=" + key);
       history.replaceState(history.state, "", location.pathname + (q.length ? "?" + q.join("&") : "") + location.hash);
