@@ -3,7 +3,7 @@
 /* Ecom Swift LLC - /shopify-themes shop page. The native Wix page holds the same copy as real text for search engines; this script draws the page. */
 if (window.__esThemes) return;
 var P = location.pathname.replace(/\/+$/, "").toLowerCase();
-var PRE = /^\/product-page\/(footlight|ourlet|vyvora|luxora|velora|regent|goldhound|pawelite)-shopify-theme$/;
+var PRE = /^\/product-page\/(footlight|ourlet|vyvora|luxora|velora|regent|goldhound|pawelite|vitazen)-shopify-theme$/;
 var WPRE = /^\/product-page\/(dewmora-beauty|aurelle|vyvora)-wordpress-theme$/;
 var WP = P === "/wordpress-themes" || WPRE.test(P);
 if (P !== "/shopify-themes" && !PRE.test(P) && !WP) return;
@@ -20,6 +20,37 @@ var DATA = {
   sub: "Original Online Store 2.0 themes, each designed around a niche. Pay once and download straight away, or let our team set your store up for you.",
   quick: ["$49.99 per theme, paid once", "Download straight after checkout", "One license covers one store", "Free upgrades & lifetime support"],
   themes: [
+    {
+      id: "vitazen", name: "VitaZen", font: "vitazen", price: "49.99",
+      niche: "For supplement and wellness brands",
+      title: "VitaZen Shopify theme for supplement and wellness stores",
+      tagline: "A soft sage and cream theme for supplement brands, with a goal quiz and bundle offers on the product page.",
+      forWho: "Supplement, vitamin and wellness brands that want a calm, natural storefront that helps shoppers pick by goal and buy more than one bottle.",
+      features: [
+        "Home page sections: product hero, promise strip, wellness goals with a short quiz, category tiles, brand story, review slider and email signup",
+        "Product page with size picker, 1, 2 and 3 bottle packs, frequently bought together, sticky Add to Cart, ingredient and usage rows and questions",
+        "Pack savings show once you create the matching automatic discount in Shopify, or use our free Sleek Bundles app",
+        "Slide-out cart drawer with a free shipping message, search suggestions, collection filters and sorting",
+        "Cart, search, blog and article, about, wellness guide, contact, wishlist, 404, password and gift card pages",
+        "Edit, reorder or remove sections in the theme editor. Images, text and colors are settings"
+      ],
+      facts: [["Version", "1.0.0"], ["Starter catalog", "11 products"], ["Install guide", "PDF"]],
+      buy: "/product-page/vitazen-shopify-theme", docs: "",
+      demo: { url: "https://dont-edit11.myshopify.com/", password: "leonaw" },
+      stage: "paper",
+      shots: [{ label: "VitaZen", desktop: "vitazen-devices.jpg", dw: 1600, dh: 1200, mobile: "vitazen-mobile.jpg", mw: 1600, mh: 1200,
+        alt: "VitaZen theme on a laptop, a tablet and a phone.",
+        malt: "VitaZen layouts on a tablet and phones." }],
+      gallery: [
+        { src: "vitazen-devices.jpg", th: "t-vitazen-devices.jpg", w: 1600, h: 1200, label: "All devices", alt: "VitaZen theme on a laptop, a tablet and a phone." },
+        { src: "vitazen-full-home.jpg", th: "t-vitazen-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "VitaZen whole home page on desktop, from the header to the footer." },
+        { src: "vitazen-goals.jpg", th: "t-vitazen-goals.jpg", w: 1600, h: 1200, label: "Goals and brand story", alt: "VitaZen wellness goal cards and brand story section." },
+        { src: "vitazen-product.jpg", th: "t-vitazen-product.jpg", w: 1600, h: 1200, label: "Product page", alt: "VitaZen supplement product page with pack options." },
+        { src: "vitazen-collection.jpg", th: "t-vitazen-collection.jpg", w: 1600, h: 1200, label: "Collection page", alt: "VitaZen collection page with supplement products." },
+        { src: "vitazen-pages.jpg", th: "t-vitazen-pages.jpg", w: 1600, h: 1200, label: "More pages", alt: "VitaZen cart, journal and other store pages." },
+        { src: "vitazen-mobile.jpg", th: "t-vitazen-mobile.jpg", w: 1600, h: 1200, label: "Tablet and phone", alt: "VitaZen layouts on a tablet and phones." }
+      ]
+    },
     {
       id: "pawelite", name: "PawElite", font: "pawelite", price: "49.99",
       niche: "For pet stores",
@@ -807,9 +838,9 @@ DATA.faq.unshift.apply(DATA.faq, WP ? [
   ["Are cheap Shopify themes good enough for beginners?", "Often, yes, if the theme is well built. For a first store you want clear sections you can edit without code, product pages that work on phones, and support when you get stuck. Our themes have all three, for $49.99 paid once."],
   ["Do I need a premium theme to start selling?", "No. A free theme can sell, too. A premium theme saves you design time: you get ready home, product and collection layouts made for your niche, instead of building them yourself. At $49.99 once, with no monthly fee, it is a small cost for a first store."],
   ["How much does a Shopify theme cost?", "$49.99 per theme, paid once, reduced from $99.99. You can look at a free demo first. Setup like the demo is optional at $29.99, and you can add the free Sleek Bundles app for quantity breaks. Your Shopify plan is billed separately by Shopify."],
-  ["Which theme should I pick when I am just starting or growing?", "Choose by what you sell. Pick a fashion theme for clothing, Vyvora for streetwear, Luxora for jewelry or PawElite for pets. If you are growing, look for quick add, a cart drawer and a place for quantity breaks on the product page. Not sure? Write to support@ecomswiftllc.com."]
+  ["Which theme should I pick when I am just starting or growing?", "Choose by what you sell. Pick a fashion theme for clothing, Vyvora for streetwear, Luxora for jewelry, VitaZen for supplements or PawElite for pets. If you are growing, look for quick add, a cart drawer and a place for quantity breaks on the product page. Not sure? Write to support@ecomswiftllc.com."]
 ]);
-var ANIM = {"velora": [2.176, 3.377, 9], "luxora": [2.364, 5.5, 9], "vyvora": [4.6, 5.5, 9], "ourlet": [4.6, 5.5, 9], "footlight": [3.885, 5.5, 9], "pawelite": [1.608, 4.599, 8.962], "goldhound": [1.501, 4.21, 9], "regent": [1.771, 2.987, 8.331], "aurelle": [4.6, 5.5, 9], "dewmora": [2.944, 5.5, 9], "vyvora-wp": [3.824, 5.5, 9]};
+var ANIM = {"vitazen": [1.5, 5.09, 9.0], "velora": [2.176, 3.377, 9], "luxora": [2.364, 5.5, 9], "vyvora": [4.6, 5.5, 9], "ourlet": [4.6, 5.5, 9], "footlight": [3.885, 5.5, 9], "pawelite": [1.608, 4.599, 8.962], "goldhound": [1.501, 4.21, 9], "regent": [1.771, 2.987, 8.331], "aurelle": [4.6, 5.5, 9], "dewmora": [2.944, 5.5, 9], "vyvora-wp": [3.824, 5.5, 9]};
 DATA.themes.forEach(function (t) {
   var a = ANIM[t.id], d = t.gallery[0]; if (!a) return;
   t.gallery.unshift({ live: true, src: d.src, th: d.th, w: d.w, h: d.h, r: a, label: "Live preview", alt: t.name + " home page scrolling on a laptop, a tablet and a phone." });
@@ -921,6 +952,7 @@ var CSS = [
 ".tname.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:-.01em}",
 ".tname.f-dewmora{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:34px;line-height:1.15}.hd .tname.f-dewmora{font-size:28px}.dets summary .tname.f-dewmora{font-size:20px;white-space:nowrap}.tname.f-aurelle{font-family:\"Instrument Serif\",Georgia,serif;font-weight:400}.tname.f-vyvorawp{font-family:Anybody,\"Arial Black\",sans-serif;font-weight:800;font-stretch:125%;font-size:34px;line-height:1.15}",
 ".tname.f-goldhound{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}",
+".tname.f-vitazen{font-family:Newsreader,Georgia,serif;font-weight:500}",
 ".tname.f-pawelite{font-family:\"Gilda Display\",Georgia,serif;font-weight:400;letter-spacing:.005em}",
 ".tname.f-regent{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600;letter-spacing:.02em}",
 ".tname.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}",
@@ -1060,7 +1092,8 @@ var NICHES = [
   { key: "fashion", label: "Clothing and fashion", ids: ["regent", "velora", "vyvora", "ourlet", "footlight"] },
   { key: "active", label: "Streetwear and activewear", ids: ["vyvora"] },
   { key: "jewelry", label: "Jewelry and watches", ids: ["luxora"] },
-  { key: "pets", label: "Pet stores", ids: ["pawelite", "goldhound"] }
+  { key: "pets", label: "Pet stores", ids: ["pawelite", "goldhound"] },
+  { key: "health", label: "Health and supplements", ids: ["vitazen"] }
 ];
 function inNiche(n) { return DATA.themes.filter(function (t) { return !n.ids || n.ids.indexOf(t.id) > -1; }); }
 function nicheNow() {
@@ -1245,7 +1278,7 @@ function ensureAssets() {
 /* Theme product pages: demo access under the description, questions under the payment buttons, other themes below, and no app promo section there. */
 /* Setup offer: the themes that have it. The site's checkout service (post_themeSetup in the Wix backend) puts the theme,
    with its download, and the $29.99 setup fee on one order, with the buyer's email and WhatsApp number. */
-var SETUP = { pawelite: 1, goldhound: 1, regent: 1, footlight: 1, ourlet: 1, vyvora: 1, luxora: 1, velora: 1, dewmora: 1, aurelle: 1, "vyvora-wp": 1 };
+var SETUP = { vitazen: 1, pawelite: 1, goldhound: 1, regent: 1, footlight: 1, ourlet: 1, vyvora: 1, luxora: 1, velora: 1, dewmora: 1, aurelle: 1, "vyvora-wp": 1 };
 function startCheckout(t, fresh, email, whatsapp) {
   var ctl = window.AbortController ? new AbortController() : null, timer = ctl && setTimeout(function () { ctl.abort(); }, 25000);
   function stop() { if (timer) clearTimeout(timer); }
@@ -1313,7 +1346,7 @@ var PCSS = [
   ".nm{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}",
   ".nm h3{font-size:25px;line-height:1.15}",
   ".f-dewmora{font-family:Newsreader,Georgia,serif;font-weight:500}.nm h3.f-dewmora{font-size:22px}.f-aurelle{font-family:\"Instrument Serif\",Georgia,serif;font-weight:400}.f-vyvorawp{font-family:Anybody,sans-serif;font-weight:800;font-stretch:125%}.nm h3.f-vyvorawp{font-size:21px}",
-  ".f-pawelite{font-family:\"Gilda Display\",Georgia,serif;font-weight:400}.f-goldhound{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-regent{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500}.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.f-vyvora{font-family:\"Bricolage Grotesque\",sans-serif;font-weight:800;letter-spacing:-.045em}",
+  ".f-vitazen{font-family:Newsreader,Georgia,serif;font-weight:500}.f-pawelite{font-family:\"Gilda Display\",Georgia,serif;font-weight:400}.f-goldhound{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-regent{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500}.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.f-vyvora{font-family:\"Bricolage Grotesque\",sans-serif;font-weight:800;letter-spacing:-.045em}",
   ".pr{font:700 15px var(--head)}",
   ".ni{margin:0 0 10px;color:var(--muted);font-size:14px}",
   ".acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}",
