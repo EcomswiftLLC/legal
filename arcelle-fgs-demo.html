@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcelle - Foreground Service (Health) Demonstration</title>
+<meta name="description" content="Demonstration of the workout foreground service in the Arcelle home workout app.">
+<style>
+  :root{--bg:#0b2023;--card:#112c30;--ink:#eef4f2;--muted:#a8c0bc;--brand:#f0c75e;--line:#23484c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+  h1{font-size:22px;margin:0 0 6px}
+  p.sub{color:var(--muted);margin:0 0 24px}
+  video{width:100%;max-width:420px;display:block;margin:0 auto;border-radius:14px;border:1px solid var(--line);background:#000}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:24px}
+  h2{font-size:15px;color:var(--brand);margin:0 0 8px;text-transform:uppercase;letter-spacing:.08em}
+  ol{margin:0;padding-left:20px}
+  li{margin:6px 0}
+  footer{color:var(--muted);font-size:13px;margin-top:28px}
+  a{color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Arcelle: Workout Foreground Service</h1>
+  <p class="sub">Ecom Swift LLC &middot; demonstration for the Google Play foreground-service declaration</p>
+
+  <video controls playsinline preload="metadata" src="arcelle-fgs-demo.mp4" aria-label="Screen recording of an Arcelle session continuing in the notification shade after the user leaves the app"></video>
+
+  <div class="card">
+    <h2>What the video shows</h2>
+    <ol>
+      <li>On the Today screen the user taps the button that starts the day's session. The session begins only because the user tapped it.</li>
+      <li>The session player shows the animated figure, the move name and a countdown timer. The app now runs the workout foreground service (type <code>health</code>).</li>
+      <li>The user presses Home and opens the notification shade. The session keeps running, and the <strong>Arcelle</strong> notification shows the current move, a progress bar and <strong>Pause</strong> and <strong>Next</strong> actions.</li>
+      <li>The user pauses and resumes the session from the notification.</li>
+      <li>The user returns to the app, where the same session is still in progress.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Why a foreground service is required</h2>
+    <p>A guided workout is a timed sequence of moves and rests with spoken cues. It has to keep running when the screen turns off or the user switches apps, otherwise the timer stops and the voice goes silent in the middle of a move. The work runs in <code>WorkoutService</code>, a foreground service of type <code>health</code> (<code>FOREGROUND_SERVICE_HEALTH</code>). It is started only when the user starts a session, shows an ongoing notification with playback actions, and stops when the session ends or the user ends it. The service reads no sensors and sends no data anywhere.</p>
+  </div>
+
+  <div class="card">
+    <h2>How to reproduce in the app</h2>
+    <ol>
+      <li>Open Arcelle, enter an age of 18 or over, finish the short setup, then start the session on the Today screen.</li>
+      <li>Press Home, then pull down the notification shade to see the session notification.</li>
+      <li>Return to the app, tap the close button and confirm that you want to end the workout. This stops the service.</li>
+    </ol>
+  </div>
+
+  <footer>Arcelle &middot; &copy; 2026 Ecom Swift LLC &middot; <a href="mailto:support@ecomswiftllc.com">support@ecomswiftllc.com</a></footer>
+</div>
+</body>
+</html>
