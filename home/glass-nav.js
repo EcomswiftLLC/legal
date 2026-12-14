@@ -49,7 +49,7 @@ try{if(/^\/extensions(\/[a-z0-9-]+)?\/?$/i.test(location.pathname)){
   var __xs=document.getElementById('es-pre')||document.createElement('style');__xs.id='es-pre';
   __xs.textContent='#SITE_PAGES>*:not(#es-ext-host),#PAGES_CONTAINER>main>*:not(#es-ext-host){visibility:hidden!important}html,body{background:#FBFAF7!important}';
   if(!__xs.isConnected){document.head.appendChild(__xs);setTimeout(function(){var e=document.getElementById('es-pre');if(e)e.remove()},5000)}
-  if(!window.__esExtL){window.__esExtL=1;var __xj=document.createElement('script');__xj.src='https://ecomswiftllc.github.io/legal/home/ext.js?v=1';__xj.async=true;document.head.appendChild(__xj)}
+  if(!window.__esExtL){window.__esExtL=1;var __xj=document.createElement('script');__xj.src='https://ecomswiftllc.github.io/legal/home/ext.js?v=2';__xj.async=true;document.head.appendChild(__xj)}
 }}catch(e){}
 /* Digital templates: shop and occasion pages, plus the template product pages. */
 try{var __ec=/^\/category\/(digital-templates|birthday-invitation-templates|wedding-engagement-templates|baby-shower-gender-reveal-templates|bridal-shower-bachelorette-templates|christening-baptism-templates|holiday-seasonal-templates|religious-cultural-templates|party-celebration-templates|menu-card-templates|party-games-welcome-signs)\/?$/i.test(location.pathname),__ep=/^\/product-page\/(?!.*framer-website)[a-z0-9-]+-template\/?$/i.test(location.pathname);
