@@ -44,6 +44,13 @@ try{if(/^\/(shopify|wordpress)-themes\/?$/i.test(location.pathname)){
   if(!__ts.isConnected){document.head.appendChild(__ts);setTimeout(function(){var e=document.getElementById('es-pre');if(e)e.remove()},5000)}
   if(!window.__esThemL){window.__esThemL=1;var __tj=document.createElement('script');__tj.src='https://ecomswiftllc.github.io/legal/home/themes.js?v=58';__tj.async=true;document.head.appendChild(__tj)}
 }}catch(e){}
+/* /extensions and /extensions/<slug>: hide the native text until the extensions renderer has drawn. */
+try{if(/^\/extensions(\/[a-z0-9-]+)?\/?$/i.test(location.pathname)){
+  var __xs=document.getElementById('es-pre')||document.createElement('style');__xs.id='es-pre';
+  __xs.textContent='#SITE_PAGES>*:not(#es-ext-host),#PAGES_CONTAINER>main>*:not(#es-ext-host){visibility:hidden!important}html,body{background:#FBFAF7!important}';
+  if(!__xs.isConnected){document.head.appendChild(__xs);setTimeout(function(){var e=document.getElementById('es-pre');if(e)e.remove()},5000)}
+  if(!window.__esExtL){window.__esExtL=1;var __xj=document.createElement('script');__xj.src='https://ecomswiftllc.github.io/legal/home/ext.js?v=1';__xj.async=true;document.head.appendChild(__xj)}
+}}catch(e){}
 /* Digital templates: shop and occasion pages, plus the template product pages. */
 try{var __ec=/^\/category\/(digital-templates|birthday-invitation-templates|wedding-engagement-templates|baby-shower-gender-reveal-templates|bridal-shower-bachelorette-templates|christening-baptism-templates|holiday-seasonal-templates|religious-cultural-templates|party-celebration-templates|menu-card-templates|party-games-welcome-signs)\/?$/i.test(location.pathname),__ep=/^\/product-page\/(?!.*framer-website)[a-z0-9-]+-template\/?$/i.test(location.pathname);
  if(__ec){
@@ -89,7 +96,7 @@ if(!window.__esNav){window.__esNav=1;
  try{new MutationObserver(function(){clearTimeout(window.__esNavT);window.__esNavT=setTimeout(sync,120)}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
  addEventListener('popstate',sync)}
 function mount(){
- if(!window.__esSkinL){window.__esSkinL=1;var sk=document.createElement('script');sk.src='https://ecomswiftllc.github.io/legal/home/glass-skin.js?v=17';sk.defer=true;document.head.appendChild(sk)}
+ if(!window.__esSkinL){window.__esSkinL=1;var sk=document.createElement('script');sk.src='https://ecomswiftllc.github.io/legal/home/glass-skin.js?v=18';sk.defer=true;document.head.appendChild(sk)}
  if(!document.getElementById('es-font')){var l=document.createElement('link');l.id='es-font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap';document.head.appendChild(l)}
  var st=document.createElement('style');st.id='es-nav-style';st.textContent='#SITE_HEADER{visibility:hidden!important}#PAGES_CONTAINER{padding-top:56px}@media(max-width:700px){#PAGES_CONTAINER{padding-top:76px}}#es-nav-host{position:fixed;top:0;left:0;right:0;z-index:2147483000;pointer-events:none}';document.head.appendChild(st);
  var host=document.createElement('div');host.id='es-nav-host';document.body.insertBefore(host,document.body.firstChild);
