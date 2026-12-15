@@ -94,8 +94,62 @@
     'bmi-calculator': 'Body mass index in metric or imperial', 'date-calculator': 'Days between dates, add or subtract time',
     'loan-calculator': 'Monthly payment and full schedule', 'discount-calculator': 'Sale price and savings',
     'tip-calculator': 'Tip and split the bill', 'compound-interest-calculator': 'See how savings grow over time',
-    'mortgage-calculator': 'Monthly home loan payment'
+    'mortgage-calculator': 'Monthly home loan payment',
+    'video-compressor': 'Shrink MP4, MOV and WebM videos', 'video-to-mp3': 'Pull the audio out as MP3',
+    'mp4-to-gif': 'Turn a video clip into a GIF', 'video-trimmer': 'Cut the start and end of a video',
+    'video-resolution-converter': 'Change video to 1080p, 720p or 480p', 'video-thumbnail-extractor': 'Save frames as JPG or PNG',
+    'subtitle-extractor': 'Save subtitles as SRT or VTT', 'audio-trimmer': 'Cut MP3, WAV and other audio',
+    'audio-converter': 'Switch between MP3, WAV, M4A and more', 'audio-speed-changer': 'Speed up or slow down audio',
+    'audio-volume-booster': 'Make quiet audio louder'
   };
+
+  // video and audio pages: related tools, used when the page text lists fewer than these
+  var NAME = {
+    'video-compressor': 'Video Compressor', 'video-to-mp3': 'Video to MP3', 'mp4-to-gif': 'MP4 to GIF', 'video-trimmer': 'Video Trimmer',
+    'video-resolution-converter': 'Video Resolution Converter', 'video-thumbnail-extractor': 'Video Thumbnail Extractor',
+    'subtitle-extractor': 'Subtitle Extractor', 'audio-trimmer': 'Audio Trimmer', 'audio-converter': 'Audio Converter',
+    'audio-speed-changer': 'Audio Speed Changer', 'audio-volume-booster': 'Audio Volume Booster',
+    'resize-image': 'Image Resizer', 'compress-image': 'Image Compressor', 'word-counter': 'Word Counter'
+  };
+  var MREL = {
+    'video-compressor': 'video-resolution-converter,video-trimmer,mp4-to-gif,video-to-mp3',
+    'video-to-mp3': 'audio-converter,audio-trimmer,audio-volume-booster,video-compressor',
+    'mp4-to-gif': 'video-trimmer,video-thumbnail-extractor,video-compressor,video-resolution-converter',
+    'video-trimmer': 'video-compressor,mp4-to-gif,video-to-mp3,audio-trimmer',
+    'video-resolution-converter': 'video-compressor,video-trimmer,video-thumbnail-extractor,resize-image',
+    'video-thumbnail-extractor': 'mp4-to-gif,video-trimmer,compress-image,resize-image',
+    'subtitle-extractor': 'video-to-mp3,video-trimmer,word-counter,video-thumbnail-extractor',
+    'audio-trimmer': 'audio-converter,audio-speed-changer,audio-volume-booster,video-to-mp3',
+    'audio-converter': 'video-to-mp3,audio-volume-booster,audio-trimmer,audio-speed-changer',
+    'audio-speed-changer': 'audio-trimmer,audio-converter,audio-volume-booster,video-to-mp3',
+    'audio-volume-booster': 'audio-converter,video-to-mp3,audio-trimmer,audio-speed-changer'
+  };
+  var SLUG = M && M[2] ? M[2].slice(1) : '';
+
+  // search engines: tool, breadcrumb and FAQ data for this page, added once and only where the page has none of that type
+  function hasLd(type) {
+    var ss = document.querySelectorAll('script[type="application/ld+json"]');
+    for (var i = 0; i < ss.length; i++) if ((ss[i].textContent || '').indexOf('"' + type + '"') > -1) return true;
+    return false;
+  }
+  function addLd(o) { var sc = document.createElement('script'); sc.type = 'application/ld+json'; sc.setAttribute('data-es', '1'); sc.textContent = JSON.stringify(o); document.head.appendChild(sc); }
+  function addSchema(faq) {
+    if (window.__esLd) return; window.__esLd = 1;
+    try {
+      var O = location.origin, url = O + P.replace(/\/$/, ''), h = document.querySelector('h1'), name = ((h && h.textContent) || document.title || '').trim();
+      var md = document.querySelector('meta[name="description"]'), desc = md ? md.getAttribute('content') : '';
+      if (!hasLd('WebApplication') && !hasLd('SoftwareApplication')) addLd({ '@context': 'https://schema.org', '@type': 'WebApplication', name: name, url: url, description: desc,
+        applicationCategory: MREL[SLUG] ? 'MultimediaApplication' : 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires a modern web browser',
+        isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Ecom Swift LLC', url: O } });
+      if (!hasLd('BreadcrumbList')) addLd({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: O + '/' },
+        { '@type': 'ListItem', position: 2, name: ONL ? 'Free online tools' : 'Free PDF tools', item: O + BASE },
+        { '@type': 'ListItem', position: 3, name: name, item: url }] });
+      var qs = faq.filter(function (f) { return f.q && f.a; });
+      if (qs.length && !hasLd('FAQPage')) addLd({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qs.map(function (f) {
+        return { '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }; }) });
+    } catch (e) {}
+  }
 
   // Wix puts these boxes at their editor X/width; widen the tool hub and the FAQ together and centre them (desktop only, the phone layout is left alone).
   function place(el, w) {
@@ -158,6 +212,11 @@
       else if (mode === 'r' && k.tagName === 'P') [].forEach.call(k.querySelectorAll('a'), function (a) { rel.push({ h: a.getAttribute('href') || '', t: (a.textContent || '').trim() }); });
     });
     if (!steps.length || !faq.length) return false;
+    if (ONL && MREL[SLUG]) {
+      var want = MREL[SLUG].split(',');
+      if (rel.length < want.length) rel = want.map(function (x) { return { h: '/online-tools/' + x, t: NAME[x] }; });
+    }
+    addSchema(faq);
     var tp = el('div', 'es-tp');
     var s1 = el('section'), h1 = el('h2', null, 'How to use it'), ol = el('ol', 'es-st');
     steps.forEach(function (s, i) { var li = el('li'), n = el('span', 'n', String(i + 1)), p = el('p', null, s); n.setAttribute('aria-hidden', 'true'); li.appendChild(n); li.appendChild(p); ol.appendChild(li); });
