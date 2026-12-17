@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exedra theme documentation | Ecom Swift LLC</title>
+<meta name="description" content="Setup guide and common questions for the Exedra Shopify theme by Ecom Swift LLC.">
+<base target="_self">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Newsreader&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f7f3f0;color:#191716;font-family:Figtree,Arial,sans-serif;font-size:17px;line-height:1.65}
+a{color:#6b4a22;text-underline-offset:3px}
+a:hover{color:#4a3216}
+a:focus-visible,summary:focus-visible{outline:3px solid #191716;outline-offset:3px}
+h1,h2,h3{font-family:'Newsreader',Georgia,serif;font-weight:400;line-height:1.2;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:40px 24px 48px}
+.band{background:#191716;color:#f7f3f0;border-radius:14px;padding:34px 30px}
+.band h1{font-size:42px;color:#f7f3f0;margin:0 0 10px}
+.band p{margin:0;color:#d9ccc6;max-width:52ch}
+.band .by{color:#d9b183;font-size:15px;margin:0 0 8px}
+.toc{margin:26px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.toc a{display:inline-block;padding:9px 14px;border:1px solid #dcccc4;border-radius:999px;background:#fff;font-size:15px;text-decoration:none;color:#191716}
+.toc a:hover{border-color:#7d5a2c}
+section{padding:30px 0 4px;border-bottom:1px solid #e2d5cf}
+section:last-of-type{border-bottom:0}
+h2{font-size:30px;margin:0 0 14px}
+h3{font-size:22px;margin:22px 0 10px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:0 0 7px}
+li::marker{color:#7d5a2c}
+.tw{overflow-x:auto;margin:0 0 18px;border:1px solid #e2d5cf;border-radius:10px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid #eee4df}
+th{background:#f1e7e3}
+tr:last-child td{border-bottom:0}
+details{background:#fff;border:1px solid #e2d5cf;border-radius:10px;margin:0 0 10px}
+summary{cursor:pointer;padding:15px 46px 15px 18px;font-weight:600;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:11px;font-size:24px;line-height:1;color:#7d5a2c}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 18px;margin:0 0 14px}
+.cta{display:inline-block;margin:6px 0 14px;padding:14px 26px;border-radius:999px;background:#7d5a2c;color:#fff;font-weight:600;text-decoration:none}
+.cta:hover{background:#61451f;color:#fff}
+footer{padding:26px 0 0;font-size:15px;color:#4d423d}
+@media(max-width:760px){body{font-size:16px}.wrap{padding:150px 16px 36px}.band{padding:26px 20px}.band h1{font-size:32px}h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:760px){.wrap{padding-top:24px}}</style></head>
+<body><div class="wrap">
+<header class="band"><p class="by">A Shopify theme by Ecom Swift LLC</p>
+<h1>Exedra documentation</h1>
+<p>Set up your store: home page sections, product pages, collections, menus and common questions.</p></header>
+<nav aria-label="Contents"><ul class="toc"><li><a href="#install">Install</a></li><li><a href="#first-setup-in-order">First setup, in order</a></li><li><a href="#home-page-sections">Home page sections</a></li><li><a href="#cart">Cart</a></li><li><a href="#product-pages">Product pages</a></li><li><a href="#page-headings">Page headings</a></li><li><a href="#collections-and-search">Collections and search</a></li><li><a href="#menus">Menus</a></li><li><a href="#motion-and-accessibility">Motion and accessibility</a></li><li><a href="#gift-cards-password-page-contact">Gift cards, password page, contact</a></li><li><a href="#faq">Common questions</a></li><li><a href="#getting-help">Getting help</a></li></ul></nav>
+<main><section id="install"><h2>Install</h2><ol>
+<li>In your Shopify admin open <strong>Online Store &gt; Themes</strong>.</li>
+<li>Under <strong>Theme library</strong>, choose <strong>Add theme &gt; Upload zip file</strong> and pick the theme file.</li>
+<li>Select <strong>Customize</strong> to set it up. Publish when you are ready.</li>
+</ol></section><section id="first-setup-in-order"><h2>First setup, in order</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logo and favicon. Without a logo image, your store name shows with its first letter beside it (you can turn the letter off)</td>
+<td>Theme settings &gt; Logo and favicon</td>
+</tr>
+<tr>
+<td>Colors (five color schemes) and fonts</td>
+<td>Theme settings &gt; Colors, Typography</td>
+</tr>
+<tr>
+<td>Main menu and footer menu</td>
+<td>Content &gt; Menus, then pick them in Header and Footer</td>
+</tr>
+<tr>
+<td>Social links</td>
+<td>Theme settings &gt; Social media</td>
+</tr>
+<tr>
+<td>Cart drawer or cart page, order note</td>
+<td>Theme settings &gt; Cart</td>
+</tr>
+</tbody>
+</table></div></section><section id="home-page-sections"><h2>Home page sections</h2><p>Each section can be moved, removed or added from <strong>Add section</strong>.</p>
+<h3>Hotspot hero</h3>
+<ul>
+<li>Add a wide photo and, for phones, a tall one. Keep the main subject right of center; the text sits on the left.</li>
+<li>Add up to a few <strong>Product hotspot</strong> blocks. Each links a point on the photo to a floating product card.
+  With three or more, the second block starts in the middle, so block order reads left to right.</li>
+<li><strong>Image edges:</strong> choose <strong>Full width, behind the words</strong> for a wide scene that already has calm space on the
+  text side.</li>
+<li><strong>Card image</strong> works best as a product photo with a transparent background.</li>
+<li>Points sit to the right of the heading and above the product cards, so neither is ever covered.</li>
+<li>The customer line under the button is empty by default. Only add a claim you can back up.</li>
+</ul>
+<h3>Category shelf</h3>
+<p>Add <strong>Category</strong> blocks (collection, title, short line, image). Transparent product photos stand best on the plinths.</p>
+<h3>Shop by mood</h3>
+<p>Add <strong>Mood</strong> blocks: a name, a line, a collection, a picture and optionally a video. A video only plays when
+the visitor presses play.</p>
+<h3>Product studio</h3>
+<p>Choose one product. Options, quantity and buy buttons are blocks.</p>
+<p><strong>360° view.</strong> Upload 8 or more photos (36 is smooth) taken in equal steps around the product, then either:</p>
+<ul>
+<li>set the product metafield <code>exedra.spin_frames</code> (type: list of files), in turning order; or</li>
+<li>give each photo alt text that starts with <code>360:</code> (with the colon), and keep them in turning order.
+Without enough frames the section shows the normal product photo.</li>
+</ul>
+<h3>Build a look</h3>
+<p>Add <strong>Product</strong> blocks, or pick a collection. Visitors choose pieces and add them to the cart together.
+No discount is applied by the theme; create discounts in Shopify if you want one.
+Set <strong>Width</strong> to half to place it beside the shoppable gallery.</p>
+<h3>Shoppable gallery</h3>
+<p>Add <strong>Picture</strong> blocks. Each picture can tag up to three products by position.</p>
+<h3>Section guide</h3>
+<p>On large screens with a mouse or trackpad, a row of dots beside the home page names each section and jumps
+to it. Each stop takes its name from the label above the section heading, or from the heading. It appears
+once you scroll past the first screen. Turn it off with <strong>Header &gt; Show the section guide on the home page</strong>.</p>
+<h3>More sections for any page</h3>
+<ul>
+<li><strong>FAQ:</strong> question and answer blocks. An answer can be typed or taken from a page.</li>
+<li><strong>Image and story:</strong> an image in an arch, or a video from your files, YouTube or Vimeo, beside a short text.</li>
+<li><strong>Service promises:</strong> up to six short promises (delivery, returns, help), each with an icon and an optional link.</li>
+<li><strong>Blog posts:</strong> the latest two to four posts from a blog you choose.</li>
+</ul>
+<p>Write your own delivery and returns terms in these sections. The theme makes no promises for you.</p></section><section id="cart"><h2>Cart</h2><ul>
+<li><strong>Free shipping goal:</strong> in Theme settings &gt; Cart, enter an amount in your store currency and the cart shows how
+  much is left to reach it. Create the matching free shipping rate in your shipping settings first. It is off
+  while empty, and hidden from shoppers who pay in another currency. The arch above the total fills as the
+  cart approaches the amount. The count includes cart discounts.</li>
+<li>On tablets and computers each item in the cart page stands in its own arch, with the total beside them.</li>
+</ul></section><section id="product-pages"><h2>Product pages</h2><ul>
+<li><strong>Gallery layout</strong> (in the Product section): <strong>Turning stage</strong> stands each photo in an arch and rotates the
+  next one into place; visitors can use the arrows, the round thumbnails or drag the photo. You can also
+  choose side thumbnails, thumbnails below, or all media in two columns.</li>
+<li>On the turning stage, square and tall photos fill the arch, and wide photos are shown whole. To show
+  every photo whole, choose <strong>Theme settings &gt; Product cards &gt; Show the whole photo on the plinth</strong>.
+  Zoom always shows the whole photo.</li>
+<li>Add, remove and reorder blocks: price, options, quantity, stock status, pickup, description,
+  collapsible rows, share, Custom Liquid and app blocks.</li>
+<li><strong>Color and image swatches:</strong> set them on the category metafields of your product options.</li>
+<li><strong>Light from the swatch:</strong> with a color swatch set, the product's arch takes a soft tint of the chosen color,
+  on product pages and product cards. Turn it off with <strong>Theme settings &gt; Product cards &gt; Tint product arches with
+  the selected color</strong>.</li>
+<li><strong>Buy bar:</strong> after the buy buttons scroll out of view, a bar rises at the foot of the screen with the product
+  standing on it. Shoppers can change options and quantity in the tray above it and add to cart without
+  scrolling back. The ring around the photo fills as they read down the page, and pressing the photo returns
+  them to the pictures. Turn it off with <strong>Product section &gt; Show buy bar after the buy buttons scroll away</strong>.</li>
+<li><strong>Ratings</strong> appear when your review app fills the <code>reviews.rating</code> metafield.</li>
+<li><strong>Pairs well with</strong> and <strong>You might also like</strong> come from Shopify's Search &amp; Discovery app.</li>
+<li><strong>Subscriptions</strong> appear when a subscription app adds selling plans to the product.</li>
+<li><strong>Pickup</strong> appears when a location has local pickup turned on.</li>
+<li>Video and 3D models added to product media play on the page.</li>
+</ul></section><section id="page-headings"><h2>Page headings</h2><p>Pages, the contact page, the blog, search, the collection list, the cart and collections without a picture
+open under the same arch. It follows the color scheme of the section.</p></section><section id="collections-and-search"><h2>Collections and search</h2><ul>
+<li>Visitors can switch between shelf, spotlight and list views.</li>
+<li>Choose filters in the Search &amp; Discovery app.</li>
+<li>The number of products per page is set in the Collection section.</li>
+</ul></section><section id="menus"><h2>Menus</h2><p>A main menu item with sub-items opens a mega menu across the page. It opens when the pointer rests on the
+item, on click, and from the keyboard.</p>
+<ul>
+<li>Give a sub-item its own sub-items (a third level) and it becomes a column with a heading. Sub-items
+  without any are listed in the first column.</li>
+<li>Sub-items that link to collections or products fill the picture tiles. To choose the pictures yourself,
+  add Featured collection or Featured product blocks in the Header and type the menu item's name.</li>
+<li>With four or more columns, narrower screens show fewer pictures, then none. Phones use the menu drawer.</li>
+</ul></section><section id="motion-and-accessibility"><h2>Motion and accessibility</h2><p>Turn movement or glows off in <strong>Theme settings &gt; Animation</strong>. Visitors who ask their device to reduce
+motion get a still version automatically. Give product images descriptive alt text.</p></section><section id="gift-cards-password-page-contact"><h2>Gift cards, password page, contact</h2><p>The gift card page has a QR code, Apple Wallet, copy and print. The password page shows your logo,
+your password message and an email sign-up. Use the <code>page.contact</code> template for a contact form.</p></section><section id="faq"><h2>Common questions</h2><details><summary>Why is there no 360° view on my product?</summary><p>The product needs at least 8 photos set up as described under Product studio. Until then the normal
+product photo shows.</p></details><details><summary>Why don't I see filters on a collection?</summary><p>Filters come from Shopify's Search &amp; Discovery app. Add them there; Shopify hides filters on collections
+with more than 5,000 products.</p></details><details><summary>Why is there no "Pairs well with" or "You might also like"?</summary><p>"Pairs well with" needs complementary products chosen in Search &amp; Discovery. "You might also like" needs a
+few products with sales or shared collections before Shopify can recommend them.</p></details><details><summary>Where do I turn off the movement?</summary><p>Theme settings &gt; Animation.</p></details><details><summary>How do I add a review or subscription app?</summary><p>Install the app, then in the theme editor add its block to the product page, or follow the app's own
+steps for ratings and subscriptions.</p></details><details><summary>Why does the hero photo sit only on the right?</summary><p>That is the default, which keeps the text readable on any photo. For a wide scene with calm space on the
+text side, choose Image edges &gt; Full width, behind the words.</p></details><details><summary>Can I use my own fonts?</summary><p>Pick any font from Shopify's font library in Theme settings &gt; Typography.</p></details></section><section id="getting-help"><h2>Getting help</h2><p>Email support@ecomswiftllc.com with your store address and a screenshot of what you see. We reply within
+two business days. Bug fixes and questions about the theme are included; custom code changes are not.</p></section></main>
+<footer>Need more help? <a target="_top" href="https://www.ecomswiftllc.com/exedra-support">Contact Exedra support</a>.</footer>
+</div></body></html>
