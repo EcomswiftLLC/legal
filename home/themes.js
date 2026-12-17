@@ -24,29 +24,30 @@ var DATA = {
       id: "lumara", name: "Lumara", font: "lumara", price: "49.99",
       niche: "For beauty and skincare stores",
       title: "Lumara Shopify theme for beauty and skincare stores",
-      tagline: "An orchid and plum theme for beauty brands, with a champagne gold accent and a place for bundle offers on the product page.",
+      tagline: "An orchid and plum theme for beauty brands, with a mega menu, a champagne gold accent and a compact place for bundle offers on the product page.",
       forWho: "Skincare, makeup, hair care and fragrance brands that want a soft, premium storefront with a photo hero, category tiles, a promo banner and a product page that can show bundle deals.",
       features: [
-        "Home page sections: transparent header over a hero banner, trust strip, category tiles, featured products, promo banner, testimonials carousel and newsletter band",
-        "Product page with zoom gallery, option pills, delivery estimate, low-stock text, trust badges, tabs, sticky Add to Cart bar and related products",
-        "A place for the free Sleek Bundles app (our app) on the product page for quantity discounts and bundles. The theme works without it",
+        "Mega menu on every menu item that has sub-links: collection picture tiles or columns and a featured picture panel, built from your normal Shopify menu",
+        "Home page sections: transparent header over a hero banner, trust strip, category tiles, featured products with quick add, split promo banner, testimonials carousel and newsletter band, with a soft scroll animation that switches off for visitors who ask for reduced motion",
+        "Product page with a 4:5 gallery with hover zoom, option pills, delivery estimate, low-stock text, trust badges, tabs, sticky Add to Cart bar and related products, plus compact one-line bundle tiers when you use the free Sleek Bundles app (our app). The theme works without it",
         "Slide-out cart drawer with a free shipping progress bar and product suggestions, predictive search, collection filters and sorting",
         "Blog, article, contact, gift card, customer account, 404 and password pages",
         "Edit, reorder or remove sections in the theme editor. Every claim, promo text and code is a setting you control"
       ],
-      facts: [["Version", "1.0.0"], ["Install guide", "PDF"], ["Bundles", "Sleek Bundles ready (optional)"]],
+      facts: [["Version", "1.1.0"], ["Install guide", "PDF"], ["Bundles", "Sleek Bundles ready (optional)"]],
       buy: "/product-page/lumara-shopify-theme", docs: "",
       demo: { url: "https://dont-edit13-fguwfrbc.myshopify.com/", password: "unewta" },
       stage: "paper",
-      shots: [{ label: "Lumara", desktop: "lumara-devices.jpg", dw: 1600, dh: 1200, mobile: "lumara-mobile.jpg", mw: 1600, mh: 1200,
-        alt: "Lumara theme on a laptop and two phones.",
-        malt: "Lumara layouts on three phones." }],
+      shots: [{ label: "Lumara", desktop: "lumara-11-cover.jpg", dw: 1600, dh: 1200, mobile: "lumara-11-mobile.jpg", mw: 1600, mh: 1200,
+        alt: "Lumara theme on a laptop and a phone.",
+        malt: "Lumara layouts on four phones." }],
       gallery: [
-        { src: "lumara-devices.jpg", th: "t-lumara-devices.jpg", w: 1600, h: 1200, label: "All devices", alt: "Lumara theme on a laptop and two phones." },
-        { src: "lumara-full-home.jpg", th: "t-lumara-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Lumara whole home page on desktop, from the header to the footer." },
-        { src: "lumara-product.jpg", th: "t-lumara-product.jpg", w: 1600, h: 1200, label: "Product page and bundles", alt: "Lumara product page with bundle offers." },
-        { src: "lumara-cart.jpg", th: "t-lumara-cart.jpg", w: 1600, h: 1200, label: "Cart drawer", alt: "Lumara cart drawer with a free shipping progress bar and product suggestions." },
-        { src: "lumara-mobile.jpg", th: "t-lumara-mobile.jpg", w: 1600, h: 1200, label: "Phone layouts", alt: "Lumara layouts on three phones." }
+        { src: "lumara-11-cover.jpg", th: "t-lumara-11-cover.jpg", w: 1600, h: 1200, label: "Overview", alt: "Lumara theme on a laptop and a phone, with the home page hero and a row of products." },
+        { src: "lumara-11-home.jpg", th: "t-lumara-11-home.jpg", w: 1600, h: 1200, label: "Home page", alt: "Lumara home page on desktop and mobile with a hero banner and featured products." },
+        { src: "lumara-11-product.jpg", th: "t-lumara-11-product.jpg", w: 1600, h: 1200, label: "Product page and bundles", alt: "Lumara product page with a zoom gallery and compact bundle offers." },
+        { src: "lumara-11-menu.jpg", th: "t-lumara-11-menu.jpg", w: 1600, h: 1200, label: "Mega menu", alt: "Lumara mega menu with collection pictures and a featured panel." },
+        { src: "lumara-11-cart.jpg", th: "t-lumara-11-cart.jpg", w: 1600, h: 1200, label: "Cart drawer", alt: "Lumara cart drawer with a free shipping progress bar and product suggestions." },
+        { src: "lumara-11-mobile.jpg", th: "t-lumara-11-mobile.jpg", w: 1600, h: 1200, label: "Phone layouts", alt: "Lumara layouts on four phones." }
       ]
     },
     {
@@ -869,7 +870,7 @@ DATA.faq.unshift.apply(DATA.faq, WP ? [
   ["How much does a Shopify theme cost?", "$49.99 per theme, paid once, reduced from $99.99. You can look at a free demo first. Setup like the demo is optional at $29.99, and you can add the free Sleek Bundles app for quantity breaks. Your Shopify plan is billed separately by Shopify."],
   ["Which theme should I pick when I am just starting or growing?", "Choose by what you sell. Pick a fashion theme for clothing, Vyvora for streetwear, Luxora for jewelry, VitaZen for supplements, Lumara for beauty and skincare or PawElite for pets. If you are growing, look for quick add, a cart drawer and a place for quantity breaks on the product page. Not sure? Write to support@ecomswiftllc.com."]
 ]);
-var ANIM = {"lumara": 2.247, "vitazen": [1.5, 5.09, 9.0], "velora": [2.176, 3.377, 9], "luxora": [2.364, 5.5, 9], "vyvora": [4.6, 5.5, 9], "ourlet": [4.6, 5.5, 9], "footlight": [3.885, 5.5, 9], "pawelite": [1.608, 4.599, 8.962], "goldhound": [1.501, 4.21, 9], "regent": [1.771, 2.987, 8.331], "aurelle": [4.6, 5.5, 9], "dewmora": [2.944, 5.5, 9], "vyvora-wp": [3.824, 5.5, 9]};
+var ANIM = {"vitazen": [1.5, 5.09, 9.0], "velora": [2.176, 3.377, 9], "luxora": [2.364, 5.5, 9], "vyvora": [4.6, 5.5, 9], "ourlet": [4.6, 5.5, 9], "footlight": [3.885, 5.5, 9], "pawelite": [1.608, 4.599, 8.962], "goldhound": [1.501, 4.21, 9], "regent": [1.771, 2.987, 8.331], "aurelle": [4.6, 5.5, 9], "dewmora": [2.944, 5.5, 9], "vyvora-wp": [3.824, 5.5, 9]};
 DATA.themes.forEach(function (t) {
   var a = ANIM[t.id], d = t.gallery[0]; if (!a) return;
   t.gallery.unshift({ live: true, src: d.src, th: d.th, w: d.w, h: d.h, r: a, label: "Live preview", alt: t.name + " home page scrolling on a laptop, a tablet and a phone." });
