@@ -34,7 +34,7 @@ var DATA = {
         "Blog, article, contact, gift card, customer account, 404 and password pages",
         "Edit, reorder or remove sections in the theme editor. Every claim, promo text and code is a setting you control"
       ],
-      facts: [["Version", "1.1.0"], ["Install guide", "PDF"], ["Bundles", "Sleek Bundles ready (optional)"]],
+      facts: [["Version", "1.1.0"], ["Guide", "Merchant guide with install steps"], ["Bundles", "Sleek Bundles ready (optional)"]],
       buy: "/product-page/lumara-shopify-theme", docs: "",
       demo: { url: "https://dont-edit13-fguwfrbc.myshopify.com/", password: "unewta" },
       stage: "paper",
