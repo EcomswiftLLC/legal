@@ -70,6 +70,7 @@
   ].join("\n");
 
   var BLURB = {
+    'shopify-theme-detector': 'See which theme any Shopify store uses, its version and where to get it.', 'shopify-app-detector': 'Find the apps, widgets and tracking tools a Shopify store loads.', 'website-cms-detector': 'Find out if a site runs on Shopify, WooCommerce, Wix, Squarespace, BigCommerce or something else.', 'shopify-store-product-viewer': 'Browse any store\'s public products with prices, vendors and the date each was added.', 'shopify-store-info-checker': 'Read a store\'s public details: name, location, currency, product count and shipping reach.', 'shopify-speed-checker': 'Test how fast a page loads on phone or computer and see the fixes that matter most.', 'shopify-seo-checker': 'Check a page\'s title, description, headings, images and structured data, with a fix for each problem.', 'shopify-profit-calculator': 'Work out profit, margin, markup and break-even ROAS per order, or the price you need for a target margin.', 'shopify-csv-validator': 'Check a Shopify product import CSV for missing columns, bad prices, broken handles and image links before you upload it.', 'shopify-policy-generator': 'Answer a few questions and get starting drafts of a refund, shipping, privacy and terms of service policy for your store.', 'shopify-store-status-checker': 'Check if a Shopify store is open, behind a password page or not answering.', 'shopify-redirect-mapper': 'Match old URLs to new product and collection URLs and get a CSV you can import into Shopify URL redirects.',
     'merge-pdf': 'Combine several PDFs into one file', 'split-pdf': 'Cut a PDF by range, every N pages or per page',
     'extract-pdf-pages': 'Keep only the pages you need', 'delete-pdf-pages': 'Remove unwanted pages',
     'reorder-pdf-pages': 'Drag pages into a new order', 'rotate-pdf': 'Fix sideways pages',
@@ -105,6 +106,7 @@
 
   // video and audio pages: related tools, used when the page text lists fewer than these
   var NAME = {
+    'shopify-theme-detector': 'Shopify Theme Detector', 'shopify-app-detector': 'Shopify App Detector', 'website-cms-detector': 'Website Platform and CMS Detector', 'shopify-store-product-viewer': 'Shopify Store Product Viewer', 'shopify-store-info-checker': 'Shopify Store Info Checker', 'shopify-speed-checker': 'Shopify Speed Checker', 'shopify-seo-checker': 'Shopify SEO Checker', 'shopify-profit-calculator': 'Shopify Profit Margin Calculator', 'shopify-csv-validator': 'Shopify Product CSV Validator', 'shopify-policy-generator': 'Shopify Policy Generator', 'shopify-store-status-checker': 'Shopify Store Status Checker', 'shopify-redirect-mapper': 'Shopify 301 Redirect Mapper',
     'video-compressor': 'Video Compressor', 'video-to-mp3': 'Video to MP3', 'mp4-to-gif': 'MP4 to GIF', 'video-trimmer': 'Video Trimmer',
     'video-resolution-converter': 'Video Resolution Converter', 'video-thumbnail-extractor': 'Video Thumbnail Extractor',
     'subtitle-extractor': 'Subtitle Extractor', 'audio-trimmer': 'Audio Trimmer', 'audio-converter': 'Audio Converter',
@@ -139,7 +141,7 @@
       var O = location.origin, url = O + P.replace(/\/$/, ''), h = document.querySelector('h1'), name = ((h && h.textContent) || document.title || '').trim();
       var md = document.querySelector('meta[name="description"]'), desc = md ? md.getAttribute('content') : '';
       if (!hasLd('WebApplication') && !hasLd('SoftwareApplication')) addLd({ '@context': 'https://schema.org', '@type': 'WebApplication', name: name, url: url, description: desc,
-        applicationCategory: MREL[SLUG] ? 'MultimediaApplication' : 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires a modern web browser',
+        applicationCategory: /^(shopify-|website-cms)/.test(SLUG) ? 'BusinessApplication' : MREL[SLUG] ? 'MultimediaApplication' : 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires a modern web browser',
         isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Ecom Swift LLC', url: O } });
       if (!hasLd('BreadcrumbList')) addLd({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: O + '/' },
