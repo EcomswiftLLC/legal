@@ -266,7 +266,7 @@
     s1.appendChild(h1); s1.appendChild(ol); tp.appendChild(s1);
     var s2 = el('section'), h2 = el('h2', null, 'Frequently asked questions'), ql = el('div', 'es-ql');
     if (shopPage) {
-      var items = faq.filter(function (f) { return f.a; }), nl = Math.max(1, Math.floor((items.length - 2) / 2)), fd = el('div', 'es-fd'), c1 = el('div', 'es-fd-c'), c2 = el('div', 'es-fd-c'), hd = el('div', 'es-fd-h');
+      var items = faq.filter(function (f) { return f.a; }), nl = Math.max(1, Math.floor((items.length - 3) / 2)), fd = el('div', 'es-fd'), c1 = el('div', 'es-fd-c'), c2 = el('div', 'es-fd-c'), hd = el('div', 'es-fd-h');
       hd.appendChild(h2); hd.appendChild(el('p', null, 'Plain answers about this tool and how to use it.'));
       var ask = el('p', null, 'Still have a question? Email '), ml = el('a', null, 'support@ecomswiftllc.com'); ml.href = 'mailto:support@ecomswiftllc.com'; ask.appendChild(ml); hd.appendChild(ask);
       c1.appendChild(hd);
