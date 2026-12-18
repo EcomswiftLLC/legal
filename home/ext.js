@@ -91,6 +91,17 @@
       '<div class="empty" hidden><p>No extension matches that search. Try a shorter word, or show all browsers.</p><button type="button" class="reset">Show all extensions</button></div>' +
       '<section class="qa"><h2>Questions about our browser extensions</h2>' + faqHtml(HUBFAQ) + "</section>" + legal() + "</main>";
   }
+  /* Free online tools that sit next to an extension (owner order 12-17). Keyed by extension slug. */
+  var TOOLS = "https://www.ecomswiftllc.com/online-tools/";
+  var ONLINE = {
+    "website-technology-detector": { h: "Free online detectors from Ecom Swift LLC", items: [
+      ["website-cms-detector", "Website platform and CMS detector", "No install needed. Enter any address to see the platform behind it, from more than 50 platforms."],
+      ["shopify-theme-detector", "Shopify theme detector", "Find out which theme a Shopify store uses and which version."],
+      ["shopify-app-detector", "Shopify app detector", "See the apps, widgets and tracking tools a Shopify store loads."],
+      ["wordpress-theme-detector", "WordPress theme detector", "Find the theme, version and parent theme behind any WordPress site."],
+      ["wordpress-plugin-detector", "WordPress plugin detector", "List the plugins a WordPress site loads, with versions and update status."]
+    ] }
+  };
   function legal() { return '<p class="legal">Google Chrome is a trademark of Google LLC. Microsoft Edge is a trademark of Microsoft Corporation. These extensions are made by Ecom Swift LLC and are not endorsed by Google or Microsoft.</p>'; }
   function apply() {
     var q = state.q.trim().toLowerCase(), n = 0;
@@ -134,6 +145,8 @@
     if (m) {
       sec("how", "How to use", m.steps.h, '<ol class="steps">' + m.steps.items.map(function (s) { return "<li><h3>" + esc(s.t) + "</h3><p>" + esc(s.d) + "</p></li>"; }).join("") + "</ol>");
       sec("uses", "Who it is for", m.uses.h, '<div class="uses">' + m.uses.items.map(function (s) { return "<div><h3>" + esc(s.t) + "</h3><p>" + esc(s.d) + "</p></div>"; }).join("") + "</div>");
+      var on = ONLINE[x.slug];
+      if (on) sec("tools", "Online tools", on.h, '<div class="uses">' + on.items.map(function (t) { return '<div><h3><a href="' + TOOLS + t[0] + '">' + esc(t[1]) + "</a></h3><p>" + esc(t[2]) + "</p></div>"; }).join("") + "</div>");
       sec("privacy", "Privacy", m.privacy.h, '<div class="prose">' + paras(m.privacy.p) + "</div>");
     }
     sec("faq", "FAQ", x.name + " questions", faqHtml(allFaq(x).map(function (f) { return [f.q, f.a]; })));
@@ -196,7 +209,7 @@
     ".facts{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start;gap:8px 32px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}.facts dt{font-size:12px;color:var(--muted)}.facts dd{font-size:14px;font-weight:650;line-height:1.35}" +
     ".big{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 60px -40px rgba(20,18,14,.55)}.thumbs{display:flex;gap:8px;margin-top:10px}.thumbs button{width:92px;border-radius:9px;overflow:hidden;border:2px solid transparent;line-height:0;min-height:44px}.thumbs button[aria-pressed=true]{border-color:var(--ink)}.thumbs img{width:100%;height:auto}" +
     ".jump{display:flex;gap:4px;overflow-x:auto;margin-top:32px;border-block:1px solid var(--line);scrollbar-width:none}.jump button{flex:none;min-height:46px;padding:0 14px;font-weight:600;font-size:14px;color:var(--ink2)}.jump button:first-child{padding-left:2px}.jump button:hover{color:var(--gold-ink)}" +
-    ".layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}article section{margin-top:36px;scroll-margin-top:110px}article h2,.rel h2{font-size:clamp(21px,2vw,25px);margin-bottom:14px}.prose p{color:var(--ink2);max-width:72ch}.prose p+p{margin-top:12px}" +
+    ".layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}.uses h3 a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}.uses h3 a:hover{text-decoration-color:currentColor}article section{margin-top:36px;scroll-margin-top:110px}article h2,.rel h2{font-size:clamp(21px,2vw,25px);margin-bottom:14px}.prose p{color:var(--ink2);max-width:72ch}.prose p+p{margin-top:12px}" +
     "aside{position:sticky;top:104px;margin-top:36px}.install{background:var(--paper);border:1px solid var(--line2);border-radius:16px;padding:22px;box-shadow:0 24px 40px -34px rgba(20,18,14,.5)}.install h2{font-size:19px;margin:12px 0 4px}.install>p{font-size:14px;color:var(--muted);margin-bottom:16px}.install .stores{flex-direction:column}.install .store{justify-content:center;min-height:48px}.install .store:first-child,.top .store:first-child{background:var(--ink);border-color:var(--ink);color:#fff}.install .docs{display:flex;flex-direction:column;margin:14px 0 0;padding-top:6px;border-top:1px solid var(--line)}.docs a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--gold-ink)}" +
     ".feats{columns:2 280px;column-gap:12px}.feat{break-inside:avoid;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}.feat.pro{background:var(--gold-soft);border-color:#E5D7B2}.feat h3{font-size:16px}.feat ul{list-style:none;margin-top:8px}.feat li{position:relative;padding:5px 0 5px 18px;color:var(--ink2);font-size:14px;line-height:1.5}.feat li::before{content:\"\";position:absolute;left:1px;top:13px;width:6px;height:6px;border-radius:2px;background:var(--gold)}" +
     ".steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}.steps li{counter-increment:s;position:relative;padding-left:46px}.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:650 14px var(--head)}.steps h3,.uses h3{font-size:16px}.steps p,.uses p{font-size:14px;color:var(--ink2);margin-top:4px}" +
