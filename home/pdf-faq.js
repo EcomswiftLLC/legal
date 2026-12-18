@@ -68,6 +68,26 @@
     ".es-shop .es-ans{padding:0 18px 16px}",
     ".es-shop .es-ans p{font-size:15px!important;line-height:1.6!important}",
     ".es-shop .es-rg{gap:10px}",
+    /* website and store tool pages: the FAQ looks like the home page FAQ (dark glass rows, heading card, round plus) */
+    ".es-tp .es-fd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:clamp(12px,1.8vw,22px);border-radius:24px;background:radial-gradient(120% 140% at 0% 0%,#2D3A70 0%,#171E42 52%,#0C1128 100%)}",
+    ".es-tp .es-fd-c{display:flex;flex-direction:column;gap:10px;min-width:0}",
+    ".es-tp .es-fd-h{padding:clamp(20px,2.4vw,30px);border-radius:18px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07)}",
+    ".es-tp .es-fd-h h2{margin:0!important;color:#fff!important;font:600 clamp(1.6rem,2.8vw,2.2rem)/1.08 var(--es-sans)!important;letter-spacing:-.025em!important}",
+    ".es-tp .es-fd-h p{margin:12px 0 0!important;color:#C3CBEA!important;font-size:15.5px!important;line-height:1.55!important;max-width:34ch}",
+    ".es-tp .es-fd-h p+p{margin-top:22px!important;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);max-width:none;font-size:14.5px!important}",
+    ".es-tp .es-fd-h a{color:#fff!important;text-decoration:underline!important;text-underline-offset:3px}",
+    ".es-tp .es-fd .es-qa{border-radius:16px;background:rgba(9,13,33,.6);border:1px solid rgba(255,255,255,.12);box-shadow:none}",
+    ".es-tp .es-fd .es-qa:hover,.es-tp .es-fd .es-qa[open]{border-color:rgba(255,255,255,.34);background:rgba(9,13,33,.72)}",
+    ".es-tp .es-fd .es-qa summary{min-height:60px;padding:10px 20px;border-radius:16px}",
+    ".es-tp .es-fd .es-qa summary:focus-visible{outline:3px solid #fff;outline-offset:-3px}",
+    ".es-tp .es-fd .es-qa h3{color:#fff!important;font-size:1rem!important;font-weight:600!important}",
+    ".es-tp .es-fd .es-pm{border-color:rgba(255,255,255,.55);background:transparent}",
+    ".es-tp .es-fd .es-pm::before,.es-tp .es-fd .es-pm::after{background:#fff}",
+    ".es-tp .es-fd .es-qa[open] .es-pm{background:rgba(255,255,255,.16)}",
+    ".es-tp .es-fd .es-ans{padding:0 20px 18px}",
+    ".es-tp .es-fd .es-ans p{color:#C9D2F0!important;font-size:15px!important;line-height:1.65!important}",
+    ".es-tp .es-fd .es-ans a{color:#fff!important}",
+    "@media (max-width:820px){.es-tp .es-fd{grid-template-columns:1fr}}",
     ".es-shop .es-rg a{gap:4px;padding:14px;border-radius:14px}",
     ".es-shop .es-rg strong{font-size:15.5px!important}",
     ".es-shop .es-rg em{font-size:13.5px!important}",
@@ -245,8 +265,18 @@
     steps.forEach(function (s, i) { var li = el('li'), n = el('span', 'n', String(i + 1)), p = el('p', null, s); n.setAttribute('aria-hidden', 'true'); li.appendChild(n); li.appendChild(p); ol.appendChild(li); });
     s1.appendChild(h1); s1.appendChild(ol); tp.appendChild(s1);
     var s2 = el('section'), h2 = el('h2', null, 'Frequently asked questions'), ql = el('div', 'es-ql');
-    faq.forEach(function (f) { if (!f.a) return; ql.appendChild(qa(f.q, el('p', null, f.a))); });
-    s2.appendChild(h2); s2.appendChild(ql); tp.appendChild(s2);
+    if (shopPage) {
+      var items = faq.filter(function (f) { return f.a; }), nl = Math.max(1, Math.floor((items.length - 2) / 2)), fd = el('div', 'es-fd'), c1 = el('div', 'es-fd-c'), c2 = el('div', 'es-fd-c'), hd = el('div', 'es-fd-h');
+      hd.appendChild(h2); hd.appendChild(el('p', null, 'Plain answers about this tool and how to use it.'));
+      var ask = el('p', null, 'Still have a question? Email '), ml = el('a', null, 'support@ecomswiftllc.com'); ml.href = 'mailto:support@ecomswiftllc.com'; ask.appendChild(ml); hd.appendChild(ask);
+      c1.appendChild(hd);
+      items.forEach(function (f, i) { (i < nl ? c1 : c2).appendChild(qa(f.q, el('p', null, f.a))); });
+      fd.appendChild(c1); fd.appendChild(c2); s2.appendChild(fd);
+    } else {
+      faq.forEach(function (f) { if (!f.a) return; ql.appendChild(qa(f.q, el('p', null, f.a))); });
+      s2.appendChild(h2); s2.appendChild(ql);
+    }
+    tp.appendChild(s2);
     if (rel.length) {
       var s3 = el('section'), h3 = el('h2', null, MORE), ul = el('ul', 'es-rg');
       rel.forEach(function (r) {
