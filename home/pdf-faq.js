@@ -55,6 +55,23 @@
     ".es-rg em{display:block;font:400 14.5px/1.45 var(--es-sans)!important;font-style:normal;color:#4F5B7C!important}",
     ".es-all{margin-top:14px;display:inline-flex;align-items:center;gap:6px;color:#3748CF!important;font:600 15px var(--es-sans)!important;text-decoration:none!important}",
     ".es-all:hover{text-decoration:underline!important;text-underline-offset:4px}",
+    /* Shopify tool pages: the same blocks, tighter and quieter */
+    ".es-tp.es-shop{gap:28px;padding:6px 0 26px}",
+    ".es-shop h2{margin:0 0 12px!important;font-size:clamp(1.3rem,2.2vw,1.55rem)!important}",
+    ".es-shop .es-st{gap:10px}",
+    ".es-shop .es-st li{gap:12px;padding:14px 16px;border-radius:14px}",
+    ".es-shop .es-st p{font-size:15px!important;line-height:1.5!important}",
+    ".es-shop .es-ql{gap:8px}",
+    ".es-shop .es-qa{border-radius:14px}",
+    ".es-shop .es-qa summary{min-height:54px;padding:8px 18px;border-radius:14px}",
+    ".es-shop .es-qa h3{font-size:1rem!important}",
+    ".es-shop .es-ans{padding:0 18px 16px}",
+    ".es-shop .es-ans p{font-size:15px!important;line-height:1.6!important}",
+    ".es-shop .es-rg{gap:10px}",
+    ".es-shop .es-rg a{gap:4px;padding:14px;border-radius:14px}",
+    ".es-shop .es-rg strong{font-size:15.5px!important}",
+    ".es-shop .es-rg em{font-size:13.5px!important}",
+    ".es-shop .es-all{margin-top:10px}",
     "@media (max-width:860px){.es-faq{display:flex;flex-direction:column}.es-faq-col{display:contents}.es-faq-l p{max-width:46ch}.es-st{grid-template-columns:1fr}.es-rg{grid-template-columns:repeat(2,minmax(0,1fr))}.es-tp{gap:40px}}",
     "@media (max-width:440px){.es-rg{grid-template-columns:1fr}}",
     "@media (prefers-reduced-motion:reduce){.es-qa[open] .es-ans{animation:none}.es-pm,.es-pm::before,.es-pm::after,.es-rg a{transition:none}}"
@@ -218,8 +235,10 @@
       var want = MREL[SLUG].split(',');
       if (rel.length < want.length) rel = want.map(function (x) { return { h: '/online-tools/' + x, t: NAME[x] }; });
     }
+    var shopPage = /^(shopify-|website-cms)/.test(SLUG);
+    if (shopPage) rel = rel.slice(0, 3).concat([{ h: 'https://audit.ecomswiftllc.com/', t: 'Free Shopify Store Audit', ext: 1, b: 'Score SEO, speed, conversion and AI visibility, with a free PDF report' }]);
     addSchema(faq);
-    var tp = el('div', 'es-tp');
+    var tp = el('div', 'es-tp' + (/^(shopify-|website-cms)/.test(SLUG) ? ' es-shop' : ''));
     var s1 = el('section'), h1 = el('h2', null, 'How to use it'), ol = el('ol', 'es-st');
     steps.forEach(function (s, i) { var li = el('li'), n = el('span', 'n', String(i + 1)), p = el('p', null, s); n.setAttribute('aria-hidden', 'true'); li.appendChild(n); li.appendChild(p); ol.appendChild(li); });
     s1.appendChild(h1); s1.appendChild(ol); tp.appendChild(s1);
@@ -229,8 +248,8 @@
     if (rel.length) {
       var s3 = el('section'), h3 = el('h2', null, MORE), ul = el('ul', 'es-rg');
       rel.forEach(function (r) {
-        var slug = r.h.replace(/^.*\/(pdf|online)-tools\//, '').replace(/\/$/, ''), li = el('li'), a = el('a'); a.href = r.h;
-        a.appendChild(el('strong', null, r.t)); a.appendChild(el('em', null, BLURB[slug] || 'Free and private, in your browser')); li.appendChild(a); ul.appendChild(li);
+        var slug = r.h.replace(/^.*\/(pdf|online)-tools\//, '').replace(/\/$/, ''), li = el('li'), a = el('a'); a.href = r.h; if (r.ext) { a.target = '_blank'; a.rel = 'noopener'; }
+        a.appendChild(el('strong', null, r.t)); a.appendChild(el('em', null, r.b || BLURB[slug] || 'Free and private, in your browser')); li.appendChild(a); ul.appendChild(li);
       });
       s3.appendChild(h3); s3.appendChild(ul);
       var all2 = el('a', 'es-all', ALLS); all2.href = BASE; s3.appendChild(all2);
