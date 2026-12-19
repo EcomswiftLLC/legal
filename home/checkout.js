@@ -96,9 +96,9 @@ function kind(){
  var k='';try{k=sessionStorage.getItem('es-kind')||''}catch(e){}
  return WHAT[k]?k:'other';
 }
-/* InvoiceOak and QuoteOak Pro have their own, longer refund window than the rest of the site. */
+/* InvoiceOak, QuoteOak and ContractOak Pro have their own, longer refund window than the rest of the site. */
 /* Phones keep the item names folded away, so the add-on also marks the checkout address. */
-function oak(){var m=/[?&]esapp=(invoiceoak|quoteoak)(&|$)/.exec(location.search);if(m)return m[1];var r=document.querySelector(h('CheckoutAppDataHook.root'));var n=r&&/(InvoiceOak|QuoteOak)/i.exec(r.textContent);return n?n[1].toLowerCase():''}
+function oak(){var m=/[?&]esapp=(invoiceoak|quoteoak|contractoak)(&|$)/.exec(location.search);if(m)return m[1];var r=document.querySelector(h('CheckoutAppDataHook.root'));var n=r&&/(InvoiceOak|QuoteOak|ContractOak)/i.exec(r.textContent);return n?n[1].toLowerCase():''}
 function row(i,b,sp){return '<li>'+i+'<div><b>'+b+'</b><span>'+sp+'</span></div></li>'}
 /* Brands Wix reports as accepted here, with Wix's own icons. The third value marks wallets that
    only take one-time payments, so a subscription checkout leaves them out. */
@@ -124,7 +124,7 @@ function trust(){
  var u=document.getElementById('es-co-trust');
  if(!box){return}
  if(!u){u=document.createElement('ul');u.id='es-co-trust';u.setAttribute('aria-label','Before you pay')}
- if(u.getAttribute('data-k')!==key){u.setAttribute('data-k',key);u.innerHTML=pay(k)+row(I.lock,'Encrypted payment','Card details go straight to the payment provider.')+row(w[0],w[1],w[2])+(io?row(I.shield,'14-day full refund','Ask within 14 days of any charge. '+link('/'+io+'/terms#'+(io==='quoteoak'?'plans':'cancel'),'Refund terms')):row(I.shield,'10-day refund cover','If your order is not delivered or you cannot access it. '+link('/refund-policy','Refund policy')));[].forEach.call(u.querySelectorAll('img'),function(m){m.onerror=function(){var l=m.parentNode;if(l)l.remove()}})}
+ if(u.getAttribute('data-k')!==key){u.setAttribute('data-k',key);u.innerHTML=pay(k)+row(I.lock,'Encrypted payment','Card details go straight to the payment provider.')+row(w[0],w[1],w[2])+(io?row(I.shield,'14-day full refund','Ask within 14 days of any charge. '+link('/'+io+'/terms#'+(io==='invoiceoak'?'cancel':'plans'),'Refund terms')):row(I.shield,'10-day refund cover','If your order is not delivered or you cannot access it. '+link('/refund-policy','Refund policy')));[].forEach.call(u.querySelectorAll('img'),function(m){m.onerror=function(){var l=m.parentNode;if(l)l.remove()}})}
  if(u.parentNode!==box||box.lastElementChild!==u)box.appendChild(u);
 }
 /* One flow: once the three details are in and the buyer has left the fields, open payment for them. */
