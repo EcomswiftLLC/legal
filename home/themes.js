@@ -3,7 +3,7 @@
 /* Ecom Swift LLC - /shopify-themes shop page. The native Wix page holds the same copy as real text for search engines; this script draws the page. */
 if (window.__esThemes) return;
 var P = location.pathname.replace(/\/+$/, "").toLowerCase();
-var PRE = /^\/product-page\/(footlight|ourlet|vyvora|luxora|velora|regent|goldhound|pawelite|vitazen|lumara)-shopify-theme$/;
+var PRE = /^\/product-page\/(footlight|ourlet|vyvora|luxora|velora|regent|goldhound|pawelite|vitazen|lumara|rosewood)-shopify-theme$/;
 var WPRE = /^\/product-page\/(dewmora-beauty|aurelle|vyvora)-wordpress-theme$/;
 var WP = P === "/wordpress-themes" || WPRE.test(P);
 if (P !== "/shopify-themes" && !PRE.test(P) && !WP) return;
@@ -20,6 +20,35 @@ var DATA = {
   sub: "Original Online Store 2.0 themes, each designed around a niche. Pay once and download straight away, or let our team set your store up for you.",
   quick: ["$49.99 per theme, paid once", "Download straight after checkout", "One license covers one store", "Free upgrades & lifetime support"],
   themes: [
+    {
+      id: "rosewood", name: "Rosewood", font: "rosewood", price: "49.99",
+      niche: "For beauty and skincare stores",
+      title: "Rosewood Shopify theme for beauty and skincare stores",
+      tagline: "A soft rose and plum theme for beauty brands, with a portrait hero in a halo, round category tiles and bundle offers on the product page.",
+      forWho: "Skincare, makeup, hair care and fragrance brands that want a soft, premium storefront with a portrait hero, category tiles, a promo band and a product page that can show quantity breaks and complete-the-ritual add-ons.",
+      features: [
+        "Nine ready home and product sections: hero slider with a portrait and halo, category tiles, best sellers, perks row, promo band, care rituals, journal, reviews and newsletter",
+        "Product page with a zoom gallery, colour swatches shown once, trust notes, a reviews section and a place for bundle offers. Works with the free Sleek Bundles Upsell app for quantity breaks and complete-the-ritual add-ons. The theme also works without it",
+        "Slide-out cart drawer, predictive search, collection filters and sorting, and a wishlist page",
+        "Blog, article, about, FAQ, contact, gift card, 404 and password pages",
+        "Tested at 360, 390, 768 and 1024 pixels wide, theme check clean and accessibility checked",
+        "Edit, reorder or remove sections in the theme editor. No footer credit, and an install guide PDF is included"
+      ],
+      facts: [["Version", "1.0.0"], ["Install guide", "PDF"], ["Bundles", "Sleek Bundles Upsell ready (optional)"]],
+      buy: "/product-page/rosewood-shopify-theme", docs: "",
+      demo: { url: "https://dont-edit14.myshopify.com/", password: "petals" },
+      stage: "paper",
+      shots: [{ label: "Rosewood", desktop: "rosewood-devices.jpg", dw: 1600, dh: 1200, mobile: "rosewood-mobile.jpg", mw: 1600, mh: 1200,
+        alt: "Rosewood theme on a laptop, a tablet and a phone.",
+        malt: "Rosewood layouts on three phones." }],
+      gallery: [
+        { src: "rosewood-devices.jpg", th: "t-rosewood-devices.jpg", w: 1600, h: 1200, label: "All devices", alt: "Rosewood theme on a laptop, a tablet and a phone, with a portrait hero and round category tiles." },
+        { src: "rosewood-full-home.jpg", th: "t-rosewood-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Rosewood whole home page on desktop, from the header to the footer." },
+        { src: "rosewood-product.jpg", th: "t-rosewood-product.jpg", w: 1600, h: 1200, label: "Product page and bundles", alt: "Rosewood product page with quantity break bundle offers and colour swatches." },
+        { src: "rosewood-pages.jpg", th: "t-rosewood-pages.jpg", w: 1600, h: 1200, label: "Shop pages", alt: "Rosewood collection page and product page on desktop." },
+        { src: "rosewood-mobile.jpg", th: "t-rosewood-mobile.jpg", w: 1600, h: 1200, label: "Phone layouts", alt: "Rosewood home, collection and product pages on three phones." }
+      ]
+    },
     {
       id: "lumara", name: "Lumara", font: "lumara", price: "49.99",
       niche: "For beauty and skincare stores",
@@ -868,9 +897,9 @@ DATA.faq.unshift.apply(DATA.faq, WP ? [
   ["Are cheap Shopify themes good enough for beginners?", "Often, yes, if the theme is well built. For a first store you want clear sections you can edit without code, product pages that work on phones, and support when you get stuck. Our themes have all three, for $49.99 paid once."],
   ["Do I need a premium theme to start selling?", "No. A free theme can sell, too. A premium theme saves you design time: you get ready home, product and collection layouts made for your niche, instead of building them yourself. At $49.99 once, with no monthly fee, it is a small cost for a first store."],
   ["How much does a Shopify theme cost?", "$49.99 per theme, paid once, reduced from $99.99. You can look at a free demo first. Setup like the demo is optional at $29.99, and you can add the free Sleek Bundles app for quantity breaks. Your Shopify plan is billed separately by Shopify."],
-  ["Which theme should I pick when I am just starting or growing?", "Choose by what you sell. Pick a fashion theme for clothing, Vyvora for streetwear, Luxora for jewelry, VitaZen for supplements, Lumara for beauty and skincare or PawElite for pets. If you are growing, look for quick add, a cart drawer and a place for quantity breaks on the product page. Not sure? Write to support@ecomswiftllc.com."]
+  ["Which theme should I pick when I am just starting or growing?", "Choose by what you sell. Pick a fashion theme for clothing, Vyvora for streetwear, Luxora for jewelry, VitaZen for supplements, Lumara or Rosewood for beauty and skincare or PawElite for pets. If you are growing, look for quick add, a cart drawer and a place for quantity breaks on the product page. Not sure? Write to support@ecomswiftllc.com."]
 ]);
-var ANIM = {"lumara": 2.514, "vitazen": [1.5, 5.09, 9.0], "velora": [2.176, 3.377, 9], "luxora": [2.364, 5.5, 9], "vyvora": [4.6, 5.5, 9], "ourlet": [4.6, 5.5, 9], "footlight": [3.885, 5.5, 9], "pawelite": [1.608, 4.599, 8.962], "goldhound": [1.501, 4.21, 9], "regent": [1.771, 2.987, 8.331], "aurelle": [4.6, 5.5, 9], "dewmora": [2.944, 5.5, 9], "vyvora-wp": [3.824, 5.5, 9]};
+var ANIM = {"rosewood": [2.837, 5.5, 9], "lumara": 2.514, "vitazen": [1.5, 5.09, 9.0], "velora": [2.176, 3.377, 9], "luxora": [2.364, 5.5, 9], "vyvora": [4.6, 5.5, 9], "ourlet": [4.6, 5.5, 9], "footlight": [3.885, 5.5, 9], "pawelite": [1.608, 4.599, 8.962], "goldhound": [1.501, 4.21, 9], "regent": [1.771, 2.987, 8.331], "aurelle": [4.6, 5.5, 9], "dewmora": [2.944, 5.5, 9], "vyvora-wp": [3.824, 5.5, 9]};
 DATA.themes.forEach(function (t) {
   var a = ANIM[t.id], d = t.gallery[0]; if (!a) return;
   t.gallery.unshift({ live: true, src: d.src, th: d.th, w: d.w, h: d.h, r: a, label: "Live preview", alt: t.name + " home page scrolling on a laptop, a tablet and a phone." });
@@ -983,6 +1012,7 @@ var CSS = [
 ".tname.f-dewmora{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:34px;line-height:1.15}.hd .tname.f-dewmora{font-size:28px}.dets summary .tname.f-dewmora{font-size:20px;white-space:nowrap}.tname.f-aurelle{font-family:\"Instrument Serif\",Georgia,serif;font-weight:400}.tname.f-vyvorawp{font-family:Anybody,\"Arial Black\",sans-serif;font-weight:800;font-stretch:125%;font-size:34px;line-height:1.15}",
 ".tname.f-goldhound{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}",
 ".tname.f-vitazen{font-family:Newsreader,Georgia,serif;font-weight:500}",
+".tname.f-rosewood{font-family:\"Gilda Display\",Georgia,serif;font-weight:400;letter-spacing:.01em}",
 ".tname.f-lumara{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600;letter-spacing:.01em}",
 ".tname.f-pawelite{font-family:\"Gilda Display\",Georgia,serif;font-weight:400;letter-spacing:.005em}",
 ".tname.f-regent{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600;letter-spacing:.02em}",
@@ -1125,7 +1155,7 @@ var NICHES = [
   { key: "jewelry", label: "Jewelry and watches", ids: ["luxora"] },
   { key: "pets", label: "Pet stores", ids: ["pawelite", "goldhound"] },
   { key: "health", label: "Health and supplements", ids: ["vitazen"] },
-  { key: "beauty", label: "Beauty and skincare", ids: ["lumara"] }
+  { key: "beauty", label: "Beauty and skincare", ids: ["rosewood", "lumara"] }
 ];
 function inNiche(n) { return DATA.themes.filter(function (t) { return !n.ids || n.ids.indexOf(t.id) > -1; }); }
 function nicheNow() {
@@ -1310,7 +1340,7 @@ function ensureAssets() {
 /* Theme product pages: demo access under the description, questions under the payment buttons, other themes below, and no app promo section there. */
 /* Setup offer: the themes that have it. The site's checkout service (post_themeSetup in the Wix backend) puts the theme,
    with its download, and the $29.99 setup fee on one order, with the buyer's email and WhatsApp number. */
-var SETUP = { lumara: 1, vitazen: 1, pawelite: 1, goldhound: 1, regent: 1, footlight: 1, ourlet: 1, vyvora: 1, luxora: 1, velora: 1, dewmora: 1, aurelle: 1, "vyvora-wp": 1 };
+var SETUP = { rosewood: 1, lumara: 1, vitazen: 1, pawelite: 1, goldhound: 1, regent: 1, footlight: 1, ourlet: 1, vyvora: 1, luxora: 1, velora: 1, dewmora: 1, aurelle: 1, "vyvora-wp": 1 };
 function startCheckout(t, fresh, email, whatsapp) {
   var ctl = window.AbortController ? new AbortController() : null, timer = ctl && setTimeout(function () { ctl.abort(); }, 25000);
   function stop() { if (timer) clearTimeout(timer); }
@@ -1378,7 +1408,7 @@ var PCSS = [
   ".nm{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}",
   ".nm h3{font-size:25px;line-height:1.15}",
   ".f-dewmora{font-family:Newsreader,Georgia,serif;font-weight:500}.nm h3.f-dewmora{font-size:22px}.f-aurelle{font-family:\"Instrument Serif\",Georgia,serif;font-weight:400}.f-vyvorawp{font-family:Anybody,sans-serif;font-weight:800;font-stretch:125%}.nm h3.f-vyvorawp{font-size:21px}",
-  ".f-vitazen{font-family:Newsreader,Georgia,serif;font-weight:500}.f-lumara{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-pawelite{font-family:\"Gilda Display\",Georgia,serif;font-weight:400}.f-goldhound{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-regent{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500}.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.f-vyvora{font-family:\"Bricolage Grotesque\",sans-serif;font-weight:800;letter-spacing:-.045em}",
+  ".f-vitazen{font-family:Newsreader,Georgia,serif;font-weight:500}.f-rosewood{font-family:\"Gilda Display\",Georgia,serif;font-weight:400}.f-lumara{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-pawelite{font-family:\"Gilda Display\",Georgia,serif;font-weight:400}.f-goldhound{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-regent{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500}.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.f-vyvora{font-family:\"Bricolage Grotesque\",sans-serif;font-weight:800;letter-spacing:-.045em}",
   ".pr{font:700 15px var(--head)}",
   ".ni{margin:0 0 10px;color:var(--muted);font-size:14px}",
   ".acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}",
