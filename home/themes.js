@@ -28,7 +28,7 @@ var DATA = {
       forWho: "Skincare, makeup, hair care and fragrance brands that want a soft, premium storefront with a portrait hero, category tiles, a promo band and a product page that can show quantity breaks and complete-the-ritual add-ons.",
       features: [
         "Nine ready home and product sections: hero slider with a portrait and halo, category tiles, best sellers, perks row, promo band, care rituals, journal, reviews and newsletter",
-        "Product page with a zoom gallery, colour swatches shown once, trust notes, a reviews section and a place for bundle offers. Works with the free Sleek Bundles Upsell app for quantity breaks and complete-the-ritual add-ons. The theme also works without it",
+        "Product page with a zoom gallery, color swatches shown once, trust notes, a reviews section and a place for bundle offers. Works with the free Sleek Bundles Upsell app for quantity breaks and complete-the-ritual add-ons. The theme also works without it",
         "Slide-out cart drawer, predictive search, collection filters and sorting, and a wishlist page",
         "Blog, article, about, FAQ, contact, gift card, 404 and password pages",
         "Tested at 360, 390, 768 and 1024 pixels wide, theme check clean and accessibility checked",
@@ -44,7 +44,7 @@ var DATA = {
       gallery: [
         { src: "rosewood-devices.jpg", th: "t-rosewood-devices.jpg", w: 1600, h: 1200, label: "All devices", alt: "Rosewood theme on a laptop, a tablet and a phone, with a portrait hero and round category tiles." },
         { src: "rosewood-full-home.jpg", th: "t-rosewood-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Rosewood whole home page on desktop, from the header to the footer." },
-        { src: "rosewood-product.jpg", th: "t-rosewood-product.jpg", w: 1600, h: 1200, label: "Product page and bundles", alt: "Rosewood product page with quantity break bundle offers and colour swatches." },
+        { src: "rosewood-product.jpg", th: "t-rosewood-product.jpg", w: 1600, h: 1200, label: "Product page and bundles", alt: "Rosewood product page with quantity break bundle offers and color swatches." },
         { src: "rosewood-pages.jpg", th: "t-rosewood-pages.jpg", w: 1600, h: 1200, label: "Shop pages", alt: "Rosewood collection page and product page on desktop." },
         { src: "rosewood-mobile.jpg", th: "t-rosewood-mobile.jpg", w: 1600, h: 1200, label: "Phone layouts", alt: "Rosewood home, collection and product pages on three phones." }
       ]
