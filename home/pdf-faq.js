@@ -97,7 +97,7 @@
     "/* home page FAQ colours: navy band, translucent cards, white type (business tool pages and the All tools page) */",
     ".es-tp.es-night section.es-nsec,.es-hubroot.es-night{--n:#131A36;background:var(--n);box-shadow:0 0 0 100vmax var(--n);clip-path:inset(0 -100vmax);padding:44px 0!important}",
     ".es-night .es-fd-h,.es-night .es-faq-l{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04))!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:none!important}",
-    ".es-night .es-fd-h h2,.es-night .es-faq-l h2{color:#fff!important}",
+    ".es-night .es-fd-h h2,.es-night .es-faq-l h1,.es-night .es-faq-l h2,.es-night .es-faq-l h3,.es-night .es-faq-l h4,.es-night .es-faq-l h5,.es-night .es-faq-l h6,.es-hubroot.es-night .es-faq .es-faq-l :is(h1,h2,h3,h4,h5,h6) span{color:#fff!important}",
     ".es-night .es-fd-h p,.es-night .es-faq-l p{color:#C6CDEB!important;border-color:rgba(255,255,255,.14)!important}",
     ".es-night .es-fd-h a,.es-night .es-faq-l a,.es-night .es-ans a{color:#fff!important}",
     ".es-night .es-fd .es-qa,.es-night .es-faq .es-qa,.es-night .es-fd .es-qa:hover,.es-night .es-faq .es-qa:hover,.es-night .es-fd .es-qa[open],.es-night .es-faq .es-qa[open]{background:rgba(9,12,30,.55)!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:none!important}",
