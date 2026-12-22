@@ -94,6 +94,18 @@
     ".es-shop .es-rg strong{font-size:15.5px!important}",
     ".es-shop .es-rg em{font-size:13.5px!important}",
     ".es-shop .es-all{margin-top:10px}",
+    "/* home page FAQ colours: navy band, translucent cards, white type (business tool pages and the All tools page) */",
+    ".es-tp.es-night section.es-nsec,.es-hubroot.es-night{--n:#131A36;background:var(--n);box-shadow:0 0 0 100vmax var(--n);clip-path:inset(0 -100vmax);padding:44px 0!important}",
+    ".es-night .es-fd-h,.es-night .es-faq-l{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04))!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:none!important}",
+    ".es-night .es-fd-h h2,.es-night .es-faq-l h2{color:#fff!important}",
+    ".es-night .es-fd-h p,.es-night .es-faq-l p{color:#C6CDEB!important;border-color:rgba(255,255,255,.14)!important}",
+    ".es-night .es-fd-h a,.es-night .es-faq-l a,.es-night .es-ans a{color:#fff!important}",
+    ".es-night .es-fd .es-qa,.es-night .es-faq .es-qa,.es-night .es-fd .es-qa:hover,.es-night .es-faq .es-qa:hover,.es-night .es-fd .es-qa[open],.es-night .es-faq .es-qa[open]{background:rgba(9,12,30,.55)!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:none!important}",
+    ".es-night .es-qa:hover,.es-night .es-qa[open]{border-color:rgba(255,255,255,.34)!important}",
+    ".es-night .es-fd .es-qa h3,.es-night .es-faq .es-qa h3{color:#fff!important}",
+    ".es-night .es-fd .es-ans p,.es-night .es-faq .es-ans p{color:#C6CDEB!important}",
+    ".es-night .es-pm,.es-night .es-qa[open] .es-pm{background:transparent!important;border-color:rgba(255,255,255,.35)!important}",
+    ".es-night .es-pm::before,.es-night .es-pm::after{background:#fff!important}",
     "@media (max-width:860px){.es-faq{display:flex;flex-direction:column}.es-faq-col{display:contents}.es-faq-l p{max-width:46ch}.es-st{grid-template-columns:1fr}.es-rg{grid-template-columns:repeat(2,minmax(0,1fr))}.es-tp{gap:40px}}",
     "@media (max-width:440px){.es-rg{grid-template-columns:1fr}}",
     "@media (prefers-reduced-motion:reduce){.es-qa[open] .es-ans{animation:none}.es-pm,.es-pm::before,.es-pm::after,.es-rg a{transition:none}}"
@@ -108,8 +120,9 @@
     ".es-backc [data-testid=\"linkElement\"] span{font:500 15px/1 'Schibsted Grotesk','Helvetica Neue',Arial,system-ui,sans-serif!important;color:#1B2342!important;letter-spacing:0!important}"
   ].join("\n");
 
-  var SREL = {"free-logo-maker":["free-flyer-maker","free-poster-maker","meme-sticker-maker"],"free-flyer-maker":["free-poster-maker","free-logo-maker","meme-sticker-maker"],"free-poster-maker":["free-flyer-maker","free-logo-maker","meme-sticker-maker"],"meme-sticker-maker":["free-logo-maker","free-poster-maker","free-flyer-maker"],"website-cms-detector":["shopify-theme-detector","shopify-app-detector","website-status-checker"],"website-speed-checker":["website-seo-checker","website-cms-detector","website-status-checker"],"website-seo-checker":["website-speed-checker","website-cms-detector","website-status-checker"],"website-status-checker":["website-speed-checker","website-seo-checker","website-cms-detector"],"ecommerce-profit-margin-calculator":["store-policy-generator","shopify-csv-validator"],"store-policy-generator":["ecommerce-profit-margin-calculator","shopify-csv-validator","shopify-redirect-mapper"],"shopify-theme-detector":["shopify-app-detector","website-cms-detector","shopify-store-info-checker"],"shopify-app-detector":["shopify-theme-detector","website-speed-checker","website-cms-detector"],"shopify-store-product-viewer":["shopify-store-info-checker","shopify-theme-detector","shopify-app-detector"],"shopify-store-info-checker":["shopify-store-product-viewer","shopify-theme-detector","website-status-checker"],"shopify-csv-validator":["shopify-redirect-mapper","ecommerce-profit-margin-calculator","store-policy-generator"],"shopify-redirect-mapper":["shopify-csv-validator","store-policy-generator","ecommerce-profit-margin-calculator"],"wordpress-theme-detector":["wordpress-plugin-detector","wordpress-version-checker","website-cms-detector"],"wordpress-plugin-detector":["wordpress-theme-detector","wordpress-version-checker","website-speed-checker"],"wordpress-version-checker":["wordpress-theme-detector","wordpress-plugin-detector","website-cms-detector"],"wordpress-security-checker":["wordpress-htaccess-generator","wordpress-plugin-detector","wordpress-version-checker"],"wp-config-generator":["wordpress-salt-generator","wordpress-htaccess-generator","wordpress-security-checker"],"wordpress-htaccess-generator":["wordpress-security-checker","wordpress-robots-txt-generator","wp-config-generator"],"wordpress-robots-txt-generator":["website-seo-checker","wordpress-htaccess-generator","wordpress-version-checker"],"wordpress-search-and-replace":["wp-config-generator","wordpress-salt-generator","wordpress-security-checker"],"wordpress-salt-generator":["wordpress-version-checker","wordpress-theme-detector","store-policy-generator"]};
+  var SREL = {"invoice-generator":["packing-slip-generator","barcode-generator","email-signature-generator"],"packing-slip-generator":["invoice-generator","barcode-generator","marketplace-photo-resizer"],"barcode-generator":["packing-slip-generator","invoice-generator","product-background-remover"],"product-background-remover":["marketplace-photo-resizer","barcode-generator","invoice-generator"],"marketplace-photo-resizer":["product-background-remover","barcode-generator","packing-slip-generator"],"email-signature-generator":["invoice-generator","packing-slip-generator","barcode-generator"],"free-logo-maker":["free-flyer-maker","free-poster-maker","meme-sticker-maker"],"free-flyer-maker":["free-poster-maker","free-logo-maker","meme-sticker-maker"],"free-poster-maker":["free-flyer-maker","free-logo-maker","meme-sticker-maker"],"meme-sticker-maker":["free-logo-maker","free-poster-maker","free-flyer-maker"],"website-cms-detector":["shopify-theme-detector","shopify-app-detector","website-status-checker"],"website-speed-checker":["website-seo-checker","website-cms-detector","website-status-checker"],"website-seo-checker":["website-speed-checker","website-cms-detector","website-status-checker"],"website-status-checker":["website-speed-checker","website-seo-checker","website-cms-detector"],"ecommerce-profit-margin-calculator":["store-policy-generator","shopify-csv-validator"],"store-policy-generator":["ecommerce-profit-margin-calculator","shopify-csv-validator","shopify-redirect-mapper"],"shopify-theme-detector":["shopify-app-detector","website-cms-detector","shopify-store-info-checker"],"shopify-app-detector":["shopify-theme-detector","website-speed-checker","website-cms-detector"],"shopify-store-product-viewer":["shopify-store-info-checker","shopify-theme-detector","shopify-app-detector"],"shopify-store-info-checker":["shopify-store-product-viewer","shopify-theme-detector","website-status-checker"],"shopify-csv-validator":["shopify-redirect-mapper","ecommerce-profit-margin-calculator","store-policy-generator"],"shopify-redirect-mapper":["shopify-csv-validator","store-policy-generator","ecommerce-profit-margin-calculator"],"wordpress-theme-detector":["wordpress-plugin-detector","wordpress-version-checker","website-cms-detector"],"wordpress-plugin-detector":["wordpress-theme-detector","wordpress-version-checker","website-speed-checker"],"wordpress-version-checker":["wordpress-theme-detector","wordpress-plugin-detector","website-cms-detector"],"wordpress-security-checker":["wordpress-htaccess-generator","wordpress-plugin-detector","wordpress-version-checker"],"wp-config-generator":["wordpress-salt-generator","wordpress-htaccess-generator","wordpress-security-checker"],"wordpress-htaccess-generator":["wordpress-security-checker","wordpress-robots-txt-generator","wp-config-generator"],"wordpress-robots-txt-generator":["website-seo-checker","wordpress-htaccess-generator","wordpress-version-checker"],"wordpress-search-and-replace":["wp-config-generator","wordpress-salt-generator","wordpress-security-checker"],"wordpress-salt-generator":["wordpress-version-checker","wordpress-theme-detector","store-policy-generator"]};
   var BLURB = {
+    'invoice-generator': 'Make a clean PDF invoice with your logo, tax and shipping.', 'packing-slip-generator': 'Printable packing slips with SKUs and a packed checklist.', 'barcode-generator': 'Code 128, EAN, UPC and Code 39 labels in bulk.', 'product-background-remover': 'Transparent and white product photos, made on your device.', 'marketplace-photo-resizer': 'Amazon, Shopify, Etsy, eBay and more in one go.', 'email-signature-generator': 'Signatures for Gmail, Outlook and Apple Mail.',
     'free-logo-maker': 'Design a logo with minimalist samples and premium fonts.', 'free-flyer-maker': 'Make a print-ready flyer with QR codes from premium templates.', 'free-poster-maker': 'Create posters up to 24 by 36 inches from designer templates.', 'meme-sticker-maker': 'Make memes and die-cut stickers, including WhatsApp size.',
     'wordpress-security-checker': 'Check a WordPress site’s public security basics and get a plain fix for each problem.', 'wp-config-generator': 'Build a clean wp-config.php with fresh salts, a custom table prefix and safe settings.', 'wordpress-htaccess-generator': 'Create a .htaccess file with HTTPS, www, caching, compression and security rules.', 'wordpress-robots-txt-generator': 'Make a robots.txt for WordPress or WooCommerce, with sitemap and optional AI crawler rules.', 'wordpress-search-and-replace': 'Replace URLs in a WordPress database export without breaking serialized data.', 
     'wordpress-theme-detector': 'See which theme any WordPress site uses, its version, author and parent theme.', 'wordpress-plugin-detector': 'List the plugins a WordPress site loads, with versions, installs and update status.', 'wordpress-version-checker': 'Find out if a site runs WordPress, which version and whether it is up to date.', 'wordpress-salt-generator': 'Create fresh random keys and salts for wp-config.php. Made in your browser.', 
@@ -149,6 +162,7 @@
 
   // video and audio pages: related tools, used when the page text lists fewer than these
   var NAME = {
+    'invoice-generator': 'Invoice Generator', 'packing-slip-generator': 'Packing Slip Generator', 'barcode-generator': 'Barcode and SKU Label Generator', 'product-background-remover': 'Product Photo Background Remover', 'marketplace-photo-resizer': 'Marketplace Photo Resizer', 'email-signature-generator': 'Email Signature Generator',
     'free-logo-maker': 'Free Logo Maker', 'free-flyer-maker': 'Free Flyer Maker', 'free-poster-maker': 'Free Poster Maker', 'meme-sticker-maker': 'Meme and Sticker Maker',
     'wordpress-security-checker': 'WordPress Security Checker', 'wp-config-generator': 'wp-config.php Generator', 'wordpress-htaccess-generator': 'WordPress .htaccess Generator', 'wordpress-robots-txt-generator': 'WordPress robots.txt Generator', 'wordpress-search-and-replace': 'WordPress Search and Replace', 
     'wordpress-theme-detector': 'WordPress Theme Detector', 'wordpress-plugin-detector': 'WordPress Plugin Detector', 'wordpress-version-checker': 'WordPress Version Checker', 'wordpress-salt-generator': 'WordPress Salt Generator', 
@@ -173,6 +187,7 @@
     'audio-volume-booster': 'audio-converter,video-to-mp3,audio-trimmer,audio-speed-changer'
   };
   var SLUG = M && M[2] ? M[2].slice(1) : '';
+  var BIZ = /^(invoice-generator|packing-slip-generator|barcode-generator|product-background-remover|marketplace-photo-resizer|email-signature-generator)$/.test(SLUG);
 
   // search engines: tool, breadcrumb and FAQ data for this page, added once and only where the page has none of that type
   function hasLd(type) {
@@ -187,8 +202,8 @@
       var O = location.origin, url = O + P.replace(/\/$/, ''), h = document.querySelector('h1'), name = ((h && h.textContent) || document.title || '').trim();
       var md = document.querySelector('meta[name="description"]'), desc = md ? md.getAttribute('content') : '';
       if (!hasLd('WebApplication') && !hasLd('SoftwareApplication')) addLd({ '@context': 'https://schema.org', '@type': 'WebApplication', name: name, url: url, description: desc,
-        applicationCategory: /^(free-logo-maker|free-flyer-maker|free-poster-maker|meme-sticker-maker)$/.test(SLUG) ? 'DesignApplication' : /^(shopify-|website-|ecommerce-profit-margin|store-policy|wordpress-|wp-config)/.test(SLUG) ? 'BusinessApplication' : MREL[SLUG] ? 'MultimediaApplication' : 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires a modern web browser',
-        isAccessibleForFree: !/^(free-logo-maker|free-flyer-maker|free-poster-maker|meme-sticker-maker)$/.test(SLUG), offers: /^(free-logo-maker|free-flyer-maker|free-poster-maker|meme-sticker-maker)$/.test(SLUG) ? undefined : { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Ecom Swift LLC', url: O } });
+        applicationCategory: BIZ ? 'BusinessApplication' : /^(free-logo-maker|free-flyer-maker|free-poster-maker|meme-sticker-maker)$/.test(SLUG) ? 'DesignApplication' : /^(shopify-|website-|ecommerce-profit-margin|store-policy|wordpress-|wp-config)/.test(SLUG) ? 'BusinessApplication' : MREL[SLUG] ? 'MultimediaApplication' : 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires a modern web browser',
+        isAccessibleForFree: !BIZ && !/^(free-logo-maker|free-flyer-maker|free-poster-maker|meme-sticker-maker)$/.test(SLUG), offers: BIZ ? { '@type': 'Offer', price: '0.99', priceCurrency: 'USD' } : /^(free-logo-maker|free-flyer-maker|free-poster-maker|meme-sticker-maker)$/.test(SLUG) ? undefined : { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Ecom Swift LLC', url: O } });
       if (!hasLd('BreadcrumbList')) addLd({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: O + '/' },
         { '@type': 'ListItem', position: 2, name: ONL ? 'Free online tools' : 'Free PDF tools', item: O + BASE },
@@ -230,7 +245,7 @@
     var k = [].filter.call(root.children, function (c) { return /^(H[1-6]|P)$/.test(c.tagName) && (c.textContent || '').trim(); });
     var intro = k.slice(0, 3), rest = k.slice(3);
     if (intro.length < 3 || rest.length < 2 || rest.length % 2) return false;
-    root.classList.add('es-faq-root', 'es-hubroot');
+    root.classList.add('es-faq-root', 'es-hubroot'); if (ONL) root.classList.add('es-night');
     var wrap = el('div', 'es-faq'), c1 = el('div', 'es-faq-col'), c2 = el('div', 'es-faq-col'), l = el('div', 'es-faq-l');
     intro.forEach(function (n) { l.appendChild(n); }); c1.appendChild(l);
     var firstCol = Math.max(1, Math.round(rest.length / 8)); // items that sit under the heading card (keeps both columns about equally tall)
@@ -265,22 +280,22 @@
       if (rel.length < want.length) rel = want.map(function (x) { return { h: '/online-tools/' + x, t: NAME[x] }; });
     }
     var designPage = /^(free-logo-maker|free-flyer-maker|free-poster-maker|meme-sticker-maker)$/.test(SLUG);
-    var shopPage = designPage || /^(shopify-|website-|ecommerce-profit-margin|store-policy|wordpress-|wp-config)/.test(SLUG);
+    var shopPage = BIZ || designPage || /^(shopify-|website-|ecommerce-profit-margin|store-policy|wordpress-|wp-config)/.test(SLUG);
     if (shopPage && SREL[SLUG] && SREL[SLUG].length) rel = SREL[SLUG].map(function (x) { return { h: '/online-tools/' + x, t: NAME[x] }; });
     if (shopPage && !designPage) rel = rel.slice(0, 3).concat([{ h: 'https://audit.ecomswiftllc.com/', t: 'Free Store Audit', ext: 1, b: 'Score SEO, speed, conversion and AI visibility, with a free PDF report' }]);
     addSchema(faq);
-    var tp = el('div', 'es-tp' + (shopPage ? ' es-shop' : ''));
+    var tp = el('div', 'es-tp' + (shopPage ? ' es-shop' : '') + (BIZ ? ' es-night' : ''));
     var s1 = el('section'), h1 = el('h2', null, 'How to use it'), ol = el('ol', 'es-st');
     steps.forEach(function (s, i) { var li = el('li'), n = el('span', 'n', String(i + 1)), p = el('p', null, s); n.setAttribute('aria-hidden', 'true'); li.appendChild(n); li.appendChild(p); ol.appendChild(li); });
     s1.appendChild(h1); s1.appendChild(ol); tp.appendChild(s1);
     var s2 = el('section'), h2 = el('h2', null, 'Frequently asked questions'), ql = el('div', 'es-ql');
     if (shopPage) {
       var items = faq.filter(function (f) { return f.a; }), nl = Math.max(1, Math.floor((items.length - 3) / 2)), fd = el('div', 'es-fd'), c1 = el('div', 'es-fd-c'), c2 = el('div', 'es-fd-c'), hd = el('div', 'es-fd-h');
-      hd.appendChild(h2); hd.appendChild(el('p', null, 'Plain answers about this tool and how to use it.'));
+      hd.appendChild(h2); hd.appendChild(el('p', null, BIZ ? 'Plain answers about this tool, exporting and your data.' : 'Plain answers about this tool and how to use it.'));
       var ask = el('p', null, 'Still have a question? Email '), ml = el('a', null, 'support@ecomswiftllc.com'); ml.href = 'mailto:support@ecomswiftllc.com'; ask.appendChild(ml); hd.appendChild(ask);
       c1.appendChild(hd);
       items.forEach(function (f, i) { (i < nl ? c1 : c2).appendChild(qa(f.q, el('p', null, f.a))); });
-      fd.appendChild(c1); fd.appendChild(c2); s2.appendChild(fd);
+      fd.appendChild(c1); fd.appendChild(c2); s2.appendChild(fd); if (BIZ) s2.classList.add('es-nsec');
     } else {
       faq.forEach(function (f) { if (!f.a) return; ql.appendChild(qa(f.q, el('p', null, f.a))); });
       s2.appendChild(h2); s2.appendChild(ql);
