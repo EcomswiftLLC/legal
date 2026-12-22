@@ -10,6 +10,8 @@
   var CSS = [
     ".es-faq-root{position:relative!important;height:auto!important;padding:0!important;--es-sans:'Schibsted Grotesk','Helvetica Neue',Arial,system-ui,sans-serif;font-family:var(--es-sans)!important;color:#1B2342;-webkit-font-smoothing:antialiased}",
     ".es-faq-root.es-hubroot{margin:0!important}",
+    /* Wix gives the All tools grid box a negative bottom margin, which pushes the FAQ over the last cards */
+    "html:has(.es-hubroot) div:has(>pdf-toolkit-app){margin-bottom:40px!important}",
     ".es-faq-root *{font-family:var(--es-sans)!important;letter-spacing:normal;box-sizing:border-box}",
     ".es-faq-root span{color:inherit!important;font-size:inherit!important;font-weight:inherit!important}",
     /* accordion (shared) */
@@ -94,18 +96,6 @@
     ".es-shop .es-rg strong{font-size:15.5px!important}",
     ".es-shop .es-rg em{font-size:13.5px!important}",
     ".es-shop .es-all{margin-top:10px}",
-    "/* home page FAQ colours: navy band, translucent cards, white type (business tool pages and the All tools page) */",
-    ".es-tp.es-night section.es-nsec,.es-hubroot.es-night{--n:#131A36;background:var(--n);box-shadow:0 0 0 100vmax var(--n);clip-path:inset(0 -100vmax);padding:44px 0!important}",
-    ".es-night .es-fd-h,.es-night .es-faq-l{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04))!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:none!important}",
-    ".es-night .es-fd-h h2,.es-night .es-faq-l h1,.es-night .es-faq-l h2,.es-night .es-faq-l h3,.es-night .es-faq-l h4,.es-night .es-faq-l h5,.es-night .es-faq-l h6,.es-hubroot.es-night .es-faq .es-faq-l :is(h1,h2,h3,h4,h5,h6) span{color:#fff!important}",
-    ".es-night .es-fd-h p,.es-night .es-faq-l p{color:#C6CDEB!important;border-color:rgba(255,255,255,.14)!important}",
-    ".es-night .es-fd-h a,.es-night .es-faq-l a,.es-night .es-ans a{color:#fff!important}",
-    ".es-night .es-fd .es-qa,.es-night .es-faq .es-qa,.es-night .es-fd .es-qa:hover,.es-night .es-faq .es-qa:hover,.es-night .es-fd .es-qa[open],.es-night .es-faq .es-qa[open]{background:rgba(9,12,30,.55)!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:none!important}",
-    ".es-night .es-qa:hover,.es-night .es-qa[open]{border-color:rgba(255,255,255,.34)!important}",
-    ".es-night .es-fd .es-qa h3,.es-night .es-faq .es-qa h3{color:#fff!important}",
-    ".es-night .es-fd .es-ans p,.es-night .es-faq .es-ans p{color:#C6CDEB!important}",
-    ".es-night .es-pm,.es-night .es-qa[open] .es-pm{background:transparent!important;border-color:rgba(255,255,255,.35)!important}",
-    ".es-night .es-pm::before,.es-night .es-pm::after{background:#fff!important}",
     "@media (max-width:860px){.es-faq{display:flex;flex-direction:column}.es-faq-col{display:contents}.es-faq-l p{max-width:46ch}.es-st{grid-template-columns:1fr}.es-rg{grid-template-columns:repeat(2,minmax(0,1fr))}.es-tp{gap:40px}}",
     "@media (max-width:440px){.es-rg{grid-template-columns:1fr}}",
     "@media (prefers-reduced-motion:reduce){.es-qa[open] .es-ans{animation:none}.es-pm,.es-pm::before,.es-pm::after,.es-rg a{transition:none}}"
@@ -245,7 +235,7 @@
     var k = [].filter.call(root.children, function (c) { return /^(H[1-6]|P)$/.test(c.tagName) && (c.textContent || '').trim(); });
     var intro = k.slice(0, 3), rest = k.slice(3);
     if (intro.length < 3 || rest.length < 2 || rest.length % 2) return false;
-    root.classList.add('es-faq-root', 'es-hubroot'); if (ONL) root.classList.add('es-night');
+    root.classList.add('es-faq-root', 'es-hubroot');
     var wrap = el('div', 'es-faq'), c1 = el('div', 'es-faq-col'), c2 = el('div', 'es-faq-col'), l = el('div', 'es-faq-l');
     intro.forEach(function (n) { l.appendChild(n); }); c1.appendChild(l);
     var firstCol = Math.max(1, Math.round(rest.length / 8)); // items that sit under the heading card (keeps both columns about equally tall)
@@ -284,7 +274,7 @@
     if (shopPage && SREL[SLUG] && SREL[SLUG].length) rel = SREL[SLUG].map(function (x) { return { h: '/online-tools/' + x, t: NAME[x] }; });
     if (shopPage && !designPage) rel = rel.slice(0, 3).concat([{ h: 'https://audit.ecomswiftllc.com/', t: 'Free Store Audit', ext: 1, b: 'Score SEO, speed, conversion and AI visibility, with a free PDF report' }]);
     addSchema(faq);
-    var tp = el('div', 'es-tp' + (shopPage ? ' es-shop' : '') + (BIZ ? ' es-night' : ''));
+    var tp = el('div', 'es-tp' + (shopPage ? ' es-shop' : ''));
     var s1 = el('section'), h1 = el('h2', null, 'How to use it'), ol = el('ol', 'es-st');
     steps.forEach(function (s, i) { var li = el('li'), n = el('span', 'n', String(i + 1)), p = el('p', null, s); n.setAttribute('aria-hidden', 'true'); li.appendChild(n); li.appendChild(p); ol.appendChild(li); });
     s1.appendChild(h1); s1.appendChild(ol); tp.appendChild(s1);
@@ -295,7 +285,7 @@
       var ask = el('p', null, 'Still have a question? Email '), ml = el('a', null, 'support@ecomswiftllc.com'); ml.href = 'mailto:support@ecomswiftllc.com'; ask.appendChild(ml); hd.appendChild(ask);
       c1.appendChild(hd);
       items.forEach(function (f, i) { (i < nl ? c1 : c2).appendChild(qa(f.q, el('p', null, f.a))); });
-      fd.appendChild(c1); fd.appendChild(c2); s2.appendChild(fd); if (BIZ) s2.classList.add('es-nsec');
+      fd.appendChild(c1); fd.appendChild(c2); s2.appendChild(fd);
     } else {
       faq.forEach(function (f) { if (!f.a) return; ql.appendChild(qa(f.q, el('p', null, f.a))); });
       s2.appendChild(h2); s2.appendChild(ql);
