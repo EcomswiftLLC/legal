@@ -49,7 +49,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function $(s, r) { return (r || document).querySelector(s); }
   function img(i) { return MEDIA + CAT[i % CAT.length]; }
-  function rush(p) { return Math.max(19, Math.round(p * 0.2 / 10) * 10 - 1); }
+  function rush(p) { return Math.max(19, Math.round(p * 0.15 / 10) * 10 - 1); }
   function slugNow() { var m = /^\/service\/([a-z0-9-]+)\/?$/i.exec(location.pathname); return m ? m[1].toLowerCase() : null; }
   function jget(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function jset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } }
