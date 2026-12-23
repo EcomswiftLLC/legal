@@ -12,12 +12,28 @@
     return !SKIP.test(p);
   }
   /* Services pages use the soft white, black and gold look instead of the navy glass. */
-  var LIGHT = /^\/((?:pdf|online)-tools(?:\/[a-z0-9-]+)?|sleek-bundles-upsell|privacy-policy|terms-of-service|refund-policy|announcementbar-pro-privacy-policy|services|shopify-store-build-and-redesign|shopify-conversion-rate-optimization|shopify-seo-and-speed-optimization|wix-seo-services|wix-website-development|wix-website-redesign|platforms\/[a-z0-9-]+|service\/[a-z0-9-]+|extensions(?:\/[a-z0-9-]+)?|process|portfolio|shopify-themes|case-studies(?:\/[a-z0-9-]+)?|courses-and-certifications(?:\/[a-z0-9-]+)?|wordpress|woocommerce|framer|webflow|wix|squarespace|magento|bigcommerce|drupal|prestashop|custom-development|ios-apps|android-apps|flutter-apps|react-native-apps|shopify-apps|wix-apps|woocommerce-plugins|browser-extensions|product-listings|order-management|store-maintenance|ecommerce-seo|conversion-optimization|marketplace-listings|analytics-and-tracking|store-migrations|saas-mvp-development|saas-user-accounts|subscription-billing|saas-dashboards|api-integrations|cloud-hosting|web-app-development|saas-ongoing-development|ai-integration|business-automation|ai-workflows|ai-chatbots|ai-agents|data-and-documents|ai-for-ecommerce|ai-audit-and-training|ai-customer-support|ai-sales-assistant|ai-product-recommendations|ai-marketing|paid-ads-management|email-and-sms-marketing|social-media-marketing|lead-generation-funnels|crm-and-sales-pipelines|amazon-management|ebay-management|etsy-management|shopify-management)$/i;
+  var LIGHT = /^\/(journal|blog(?:\/.*)?|post\/.+|(?:pdf|online)-tools(?:\/[a-z0-9-]+)?|sleek-bundles-upsell|privacy-policy|terms-of-service|refund-policy|announcementbar-pro-privacy-policy|services|shopify-store-build-and-redesign|shopify-conversion-rate-optimization|shopify-seo-and-speed-optimization|wix-seo-services|wix-website-development|wix-website-redesign|platforms\/[a-z0-9-]+|service\/[a-z0-9-]+|extensions(?:\/[a-z0-9-]+)?|process|portfolio|shopify-themes|case-studies(?:\/[a-z0-9-]+)?|courses-and-certifications(?:\/[a-z0-9-]+)?|wordpress|woocommerce|framer|webflow|wix|squarespace|magento|bigcommerce|drupal|prestashop|custom-development|ios-apps|android-apps|flutter-apps|react-native-apps|shopify-apps|wix-apps|woocommerce-plugins|browser-extensions|product-listings|order-management|store-maintenance|ecommerce-seo|conversion-optimization|marketplace-listings|analytics-and-tracking|store-migrations|saas-mvp-development|saas-user-accounts|subscription-billing|saas-dashboards|api-integrations|cloud-hosting|web-app-development|saas-ongoing-development|ai-integration|business-automation|ai-workflows|ai-chatbots|ai-agents|data-and-documents|ai-for-ecommerce|ai-audit-and-training|ai-customer-support|ai-sales-assistant|ai-product-recommendations|ai-marketing|paid-ads-management|email-and-sms-marketing|social-media-marketing|lead-generation-funnels|crm-and-sales-pipelines|amazon-management|ebay-management|etsy-management|shopify-management)$/i;
   var CHROME = "#es-nav-host{filter:drop-shadow(0 8px 22px rgba(22,19,15,.14)) drop-shadow(0 0 .6px rgba(22,19,15,.35))}" +
     "#ecs-fi{background:#16130F!important;border-top:1px solid #B8923A!important;color:rgba(255,255,255,.8)!important}#ecs-fi a{color:#fff!important}#ecs-fi a:focus-visible{outline-color:#B8923A!important}";
   function isLight() {
     var p = location.pathname.replace(/\/+$/, "") || "/";
     return LIGHT.test(p) || !!document.querySelector('iframe[src*="/legal/services/"]');
+  }
+  function isBlog() { return /^\/(journal|blog|post)(\/|$)/i.test(location.pathname); }
+  /* Phones: let the tools use the whole width instead of boxes inside boxes. */
+  function wideTools() {
+    var a = document.querySelector("pdf-toolkit-app"), r = a && a.shadowRoot;
+    if (a && innerWidth <= 600) {
+      var box = a.getBoundingClientRect(), full = document.documentElement.clientWidth;
+      if (box.width && Math.abs(box.width - full) > 1) {
+        var shift = box.left - (parseFloat(a.style.marginLeft) || 0);
+        setImp(a, "display", "block"); setImp(a, "width", full + "px"); setImp(a, "max-width", full + "px"); setImp(a, "margin-left", -shift + "px");
+      }
+    }
+    if (!r || r.getElementById("es-wide")) return;
+    var s = document.createElement("style"); s.id = "es-wide";
+    s.textContent = "@media(max-width:600px){.wrap{padding-left:8px!important;padding-right:8px!important}.live-tool .card,.live-tool .lt-panel{padding-left:12px!important;padding-right:12px!important}}";
+    r.appendChild(s);
   }
   function parse(c) {
     var m = /rgba?\(([^)]+)\)/.exec(c || "");
@@ -30,7 +46,7 @@
     return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
   }
   function css() {
-    if (isLight()) return "html,#SITE_CONTAINER,#masterPage,#PAGES_CONTAINER,#SITE_PAGES,#site-root,#main_MF,[id^=pageBackground_],[id^=pageBackground_] *,#BACKGROUND_GROUP_TRANSITION_GROUP,#BACKGROUND_GROUP_TRANSITION_GROUP *{background:transparent!important}body{background:#FBFAF7!important;color:#16130F}" + CHROME;
+    if (isLight()) return "html,#SITE_CONTAINER,#masterPage,#PAGES_CONTAINER,#SITE_PAGES,#site-root,#main_MF,[id^=pageBackground_],[id^=pageBackground_] *,#BACKGROUND_GROUP_TRANSITION_GROUP,#BACKGROUND_GROUP_TRANSITION_GROUP *{background:transparent!important}body{background:" + (isBlog() ? "#fff" : "#FBFAF7") + "!important;color:#16130F}" + (isBlog() ? "#bgLayers_comp-ly2xsgnu3 [data-testid=colorUnderlay]{background:#14193A!important}#comp-ly2xsgnu3 ~ * h2,#comp-ly2xy5is,#comp-ly2xy5is *{color:#fff!important}" : "") + CHROME;
     return "body{background:#0D1226 linear-gradient(180deg,#151c3d 0,#0D1226 640px)!important;color:#fff}" +
       "html,#SITE_CONTAINER,#masterPage,#PAGES_CONTAINER,#SITE_PAGES,#site-root,#main_MF,[id^=pageBackground_],[id^=pageBackground_] *,#BACKGROUND_GROUP_TRANSITION_GROUP,#BACKGROUND_GROUP_TRANSITION_GROUP *{background:transparent!important}";
   }
@@ -139,7 +155,7 @@
     var light = isLight();
     if (st && st.getAttribute("data-light") !== (light ? "1" : "0")) { st.remove(); st = null; }
     if (!st) { st = document.createElement("style"); st.id = "es-skin"; st.setAttribute("data-light", light ? "1" : "0"); st.textContent = css(); document.head.appendChild(st); }
-    if (light) { document.documentElement.classList.add("es-light"); platformAssets(); legalAssets(); serviceAssets(); return; }
+    if (light) { document.documentElement.classList.add("es-light"); wideTools(); platformAssets(); legalAssets(); serviceAssets(); return; }
     try { glassify(); recolor(); } catch (e) { /* keep page usable */ }
   }
   function later() { clearTimeout(t); t = setTimeout(run, 160); }

@@ -4,7 +4,7 @@
   var B = '[data-hook="post-description"]', P = 'html body ' + B + ' ';
   var font = "'Schibsted Grotesk','Helvetica Neue',Arial,system-ui,sans-serif";
   var css = [
-    '[data-hook="post-title"],[data-hook="post-title"] *{font-family:' + font + '!important;color:#14193A!important;font-weight:800!important;letter-spacing:-.022em!important;line-height:1.14!important}',
+    '[data-hook="post-page"] [data-hook="post-title"],[data-hook="post-page"] [data-hook="post-title"] *{font-family:' + font + '!important;color:#14193A!important;font-weight:800!important;letter-spacing:-.022em!important;line-height:1.14!important}',
     P + 'p,' + P + 'li,' + P + 'li span,' + P + 'p span{font-family:' + font + '!important;font-size:18px!important;line-height:1.75!important;color:#2B3154!important}',
     P + '[data-ricos-paragraph]{margin:0 0 20px!important}',
     P + '[data-hook="rcv-block-first"]~p:first-of-type,' + P + '.es-lead,' + P + '.es-lead span{font-size:20.5px!important;line-height:1.7!important;color:#1B2342!important}',
