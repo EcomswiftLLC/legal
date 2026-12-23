@@ -16,6 +16,9 @@
   var CHROME = "#es-nav-host{filter:drop-shadow(0 8px 22px rgba(22,19,15,.14)) drop-shadow(0 0 .6px rgba(22,19,15,.35))}" +
     "#ecs-fi{background:#16130F!important;border-top:1px solid #B8923A!important;color:rgba(255,255,255,.8)!important}#ecs-fi a{color:#fff!important}#ecs-fi a:focus-visible{outline-color:#B8923A!important}";
   function isLight() {
+    return true;
+  }
+  function wasLight() {
     var p = location.pathname.replace(/\/+$/, "") || "/";
     return LIGHT.test(p) || !!document.querySelector('iframe[src*="/legal/services/"]');
   }
@@ -46,7 +49,7 @@
     return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
   }
   function css() {
-    if (isLight()) return "html,#SITE_CONTAINER,#masterPage,#PAGES_CONTAINER,#SITE_PAGES,#site-root,#main_MF,[id^=pageBackground_],[id^=pageBackground_] *,#BACKGROUND_GROUP_TRANSITION_GROUP,#BACKGROUND_GROUP_TRANSITION_GROUP *{background:transparent!important}body{background:" + (isBlog() ? "#fff" : "#FBFAF7") + "!important;color:#16130F}" + (isBlog() ? "#bgLayers_comp-ly2xsgnu3 [data-testid=colorUnderlay]{background:#14193A!important}#comp-ly2xsgnu3 ~ * h2,#comp-ly2xy5is,#comp-ly2xy5is *{color:#fff!important}" : "") + CHROME;
+    if (isLight()) return "html,#SITE_CONTAINER,#masterPage,#PAGES_CONTAINER,#SITE_PAGES,#site-root,#main_MF,[id^=pageBackground_],[id^=pageBackground_] *,#BACKGROUND_GROUP_TRANSITION_GROUP,#BACKGROUND_GROUP_TRANSITION_GROUP *{background:transparent!important}body{background:" + "#fff" + "!important;color:#16130F}" + (isBlog() ? "#bgLayers_comp-ly2xsgnu3 [data-testid=colorUnderlay]{background:#14193A!important}#comp-ly2xsgnu3 ~ * h2,#comp-ly2xy5is,#comp-ly2xy5is *{color:#fff!important}" : "") + CHROME;
     return "body{background:#0D1226 linear-gradient(180deg,#151c3d 0,#0D1226 640px)!important;color:#fff}" +
       "html,#SITE_CONTAINER,#masterPage,#PAGES_CONTAINER,#SITE_PAGES,#site-root,#main_MF,[id^=pageBackground_],[id^=pageBackground_] *,#BACKGROUND_GROUP_TRANSITION_GROUP,#BACKGROUND_GROUP_TRANSITION_GROUP *{background:transparent!important}";
   }
@@ -111,6 +114,40 @@
   }
   /* CMS platform pages (/platforms/<slug>): load their layout CSS and the FAQ accordion script. */
   var PSLUG = /^\/(wordpress|woocommerce|framer|webflow|wix|squarespace|magento|bigcommerce|drupal|prestashop|custom-development|ios-apps|android-apps|flutter-apps|react-native-apps|shopify-apps|wix-apps|woocommerce-plugins|browser-extensions|product-listings|order-management|store-maintenance|ecommerce-seo|conversion-optimization|marketplace-listings|analytics-and-tracking|store-migrations|saas-mvp-development|saas-user-accounts|subscription-billing|saas-dashboards|api-integrations|cloud-hosting|web-app-development|saas-ongoing-development|ai-integration|business-automation|ai-workflows|ai-chatbots|ai-agents|data-and-documents|ai-for-ecommerce|ai-audit-and-training|ai-customer-support|ai-sales-assistant|ai-product-recommendations|ai-marketing|paid-ads-management|email-and-sms-marketing|social-media-marketing|lead-generation-funnels|crm-and-sales-pipelines|amazon-management|ebay-management|etsy-management|shopify-management)$/i;
+  /* Native sections that were painted dark become white, and their white text turns dark.
+     Sections with a photo or video behind them are left as they are. */
+  function hasMedia(el) { return !!(el && el.querySelector(':scope > [id^="bgLayers_"] img, :scope > [id^="bgLayers_"] video, :scope > [id^="bgMedia_"] img, :scope > [id^="bgMedia_"] video')); }
+  function whiten() {
+    var us = document.querySelectorAll('[data-testid="colorUnderlay"]');
+    for (var i = 0; i < us.length; i++) {
+      var u = us[i], bgl = u.closest('[id^="bgLayers_"]');
+      if (u.getAttribute("data-esw") || !bgl) continue;
+      var owner = bgl.parentElement;
+      if (!owner || owner.id === "SITE_HEADER" || owner.id === "SITE_FOOTER" || owner.closest("#SITE_FOOTER") || hasMedia(owner)) continue;
+      var c = parse(getComputedStyle(u).backgroundColor);
+      if (!c || c.a < 0.3 || lum(c) > 0.2 || owner.getBoundingClientRect().width < 260) continue;
+      u.setAttribute("data-esw", "1");
+      setImp(u, "background", "#fff");
+    }
+    var els = document.querySelectorAll("#PAGES_CONTAINER h1,#PAGES_CONTAINER h2,#PAGES_CONTAINER h3,#PAGES_CONTAINER h4,#PAGES_CONTAINER h5,#PAGES_CONTAINER h6,#PAGES_CONTAINER p,#PAGES_CONTAINER span,#PAGES_CONTAINER a,#PAGES_CONTAINER li,#PAGES_CONTAINER label,#PAGES_CONTAINER div");
+    for (var j = 0; j < els.length; j++) {
+      var el = els[j];
+      if (el.getAttribute("data-esw") || !hasText(el)) continue;
+      var fg = parse(getComputedStyle(el).color);
+      if (!fg || lum(fg) < 0.55) continue;
+      var light = true;
+      for (var e = el; e && e.id !== "PAGES_CONTAINER"; e = e.parentElement) {
+        if (hasMedia(e) || getComputedStyle(e).backgroundImage !== "none") { light = false; break; }
+        var under = e.querySelector(':scope > [id^="bgLayers_"] [data-testid="colorUnderlay"]');
+        var b = parse(getComputedStyle(under || e).backgroundColor);
+        if (b && b.a > 0.5) { light = lum(b) > 0.6; break; }
+      }
+      if (!light) continue;
+      el.setAttribute("data-esw", "1");
+      if (/about us/i.test(el.textContent) && el.textContent.length < 20) setImp(el, "text-shadow", "0 0 6px #fff,0 0 14px #fff,0 0 22px #fff");
+      setImp(el, "color", /^H[1-3]$/.test(el.tagName) || parseFloat(getComputedStyle(el).fontSize) >= 26 ? "#14193A" : "#3A4060");
+    }
+  }
   function platformAssets() {
     var p = location.pathname.replace(/\/+$/, "");
     var m = PSLUG.exec(p), old = /^\/platforms\//i.test(p);
@@ -155,7 +192,7 @@
     var light = isLight();
     if (st && st.getAttribute("data-light") !== (light ? "1" : "0")) { st.remove(); st = null; }
     if (!st) { st = document.createElement("style"); st.id = "es-skin"; st.setAttribute("data-light", light ? "1" : "0"); st.textContent = css(); document.head.appendChild(st); }
-    if (light) { document.documentElement.classList.add("es-light"); wideTools(); platformAssets(); legalAssets(); serviceAssets(); return; }
+    if (light) { document.documentElement.classList.add("es-light"); wideTools(); platformAssets(); legalAssets(); serviceAssets(); try { whiten(); } catch (e) {} return; }
     try { glassify(); recolor(); } catch (e) { /* keep page usable */ }
   }
   function later() { clearTimeout(t); t = setTimeout(run, 160); }
