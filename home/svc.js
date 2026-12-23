@@ -10,7 +10,8 @@
   var CAT = ["b2970c_b39d8eeda7d44d74a9b3df1972529b96~mv2.webp", "b2970c_3f1b4de685a44fc1b4f591b83cc58dcc~mv2.webp", "b2970c_472efb37848341a282994ac5f3ed5984~mv2.webp", "b2970c_af682593689f4db7a1257efefc1fd529~mv2.webp", "b2970c_be4aa33273ae42628091dda77265b61f~mv2.webp", "b2970c_a0af11a457c142e9b65a8c646f9d96f1~mv2.webp", "b2970c_c8c44784d1bb4d08be5153ec34739872~mv2.webp", "b2970c_a78b1bf7074542cebda4698a46949cce~mv2.webp", "b2970c_5916c892023e4839ac399d36c9b612b5~mv2.webp", "b2970c_08543b0ada414be6842af4111c1890ab~mv2.webp", "b2970c_0b167f6c84e44ebfa84b88e78dcb5b8d~mv2.webp", "b2970c_3a7d8f117b944a90a72d6c050d8bb182~mv2.webp"];
   var ALT = ["Laptop beside a shopping cart", "Code on a computer screen", "Shipping box marked fragile", "Website wireframes sketched beside a phone", "Hands sorting clothes on a rack", "Team meeting around a table", "Analytics chart on a tablet", "Phone showing app icons", "Parcel being packed beside a laptop", "Letter tiles spelling SEO", "Hands holding a gift-wrapped package", "Clipboard with a calculator and notes"];
   var NAMES = { basic: "Basic", standard: "Standard", premium: "Premium" };
-  var REVS = { basic: 2, standard: 4, premium: 6 };
+  var REVS = { basic: 3, standard: 6, premium: 10 };
+  var FIXD = { basic: 14, standard: 30, premium: 60 }; // days of free fixes after delivery
   var CK = "es_svc_cart", RK = "es_svc_req";
   var FORMS = {
     store: { head: "Tell us about your store", url: "Your store link", ph: "https://yourstore.com", none: "I do not have a store yet. Build one from scratch.", name: "Store name", nph: "For example, Oak and Linen", nsmall: "You can change it later.", sell: "What will you sell?", sph: "For example, skincare or home decor", kind: ["Your products", "I have my own products", "I want to dropship"], mkt: "Primary market", mph: "For example, United States", msmall: "The country or region you mainly sell to.", eurl: "Enter your store link, or tick the box if you do not have a store yet.", ename: "Enter a store name. You can change it later.", esell: "Tell us what you plan to sell.", ekind: "Choose whether you have your own products or want to dropship.", emkt: "Enter the country or region you mainly sell to.", thing: "store" },
@@ -48,15 +49,16 @@
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function $(s, r) { return (r || document).querySelector(s); }
   function img(i) { return MEDIA + CAT[i % CAT.length]; }
-  function rush(p) { return Math.max(50, Math.round(p * 0.2 / 50) * 50); }
+  function rush(p) { return Math.max(19, Math.round(p * 0.2 / 10) * 10 - 1); }
   function slugNow() { var m = /^\/service\/([a-z0-9-]+)\/?$/i.exec(location.pathname); return m ? m[1].toLowerCase() : null; }
   function jget(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function jset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } }
 
   /* ---- data helpers ---- */
-  function pk() { return D.pkgs.map(function (p, i) { var id = ["basic", "standard", "premium"][i]; return { id: id, name: NAMES[id], price: p.price, days: p.days, rev: REVS[id], blurb: p.blurb, list: p.list }; }); }
+  function pk() { return D.pkgs.map(function (p, i) { var id = ["basic", "standard", "premium"][i]; return { id: id, name: NAMES[id], price: p.price, days: p.days, rev: REVS[id], blurb: p.blurb, list: p.list.concat([FIXD[id] + " days of free fixes after delivery"], id === "premium" && gift() ? ["Included free: " + gift()[0]] : []) }; }); }
+  function gift() { return D.inc == null ? null : D.add[D.inc]; } // the extra that Premium includes at no charge
   function P() { return pk().filter(function (p) { return p.id === st.pkg; })[0]; }
-  function addList(p) { var a = D.add.map(function (x, i) { return { id: "a" + i, name: x[0], desc: x[1], price: x[2] }; }); a.push({ id: "rush", name: "Rush delivery", desc: "About half the delivery time.", price: rush(p.price) }); return a; }
+  function addList(p) { var a = D.add.map(function (x, i) { return { id: "a" + i, name: x[0], desc: x[1], price: x[2] }; }); if (p.id === "premium" && gift()) a.splice(D.inc, 1); a.push({ id: "rush", name: "Rush delivery", desc: "About half the delivery time.", price: rush(p.price) }); return a; }
   function picked() { var p = P(); return addList(p).filter(function (a) { return st.add[a.id]; }); }
   function days() { var d = P().days; return st.add.rush ? Math.ceil(d / 2) : d; }
   function total() { var p = P(); return p.price + picked().reduce(function (s, a) { return s + a.price; }, 0); }
@@ -70,7 +72,7 @@
   }
   function compare() {
     var P3 = pk();
-    var rows = [["Delivery", P3.map(function (p) { return p.days + " days"; })]].concat(D.cmp).concat([["Revisions", P3.map(function (p) { return String(p.rev); })]]);
+    var rows = [["Delivery", P3.map(function (p) { return p.days + " days"; })]].concat(D.cmp).concat([["Revisions", P3.map(function (p) { return String(p.rev); })], ["Free fixes after delivery", P3.map(function (p) { return FIXD[p.id] + " days"; })]]).concat(gift() ? [["Included free", ["None", "None", gift()[0]]]] : []);
     return '<div class="tbl"><table><thead><tr><th scope="col"><span class="sr">Feature</span></th>' + P3.map(function (p) { return '<th scope="col">' + p.name + "<small>" + usd(p.price) + "</small></th>"; }).join("") + "</tr></thead><tbody>" +
       rows.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + "</th>" + r[1].map(function (v) { return "<td>" + esc(v) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
   }
@@ -119,6 +121,7 @@
     var a = [["How long does it take?", "Basic is delivered in 3 days, Standard in 5 days and Premium in 7 days. The clock starts when we have your brief and access. Nothing goes beyond 7 days, and Rush delivery makes it faster."]];
     a = a.concat(D.faq);
     a.push(["What do I need to send you?", "A link to your " + th + ", " + (isShop() ? "access for us as a collaborator or staff user" : "access for us as a team or staff user, if your platform has that option") + " (never your password), and any brand files or notes you have. We send a short checklist after you order."]);
+    a.push(["What happens after delivery?", "Every package includes free fixes to the work we delivered: 14 days with Basic, 30 days with Standard and 60 days with Premium. New pages, features or tasks are quoted separately."]);
     a.push(["Is the price fixed?", "Each package is a fixed price for the scope listed. If you need more than Premium covers, send a brief and we reply with a written quote in US dollars."]);
     return a;
   }
