@@ -44,8 +44,18 @@
     if (/online-tools|pdf-tools/.test(href)) return 'Open the tool';
     return 'View details';
   }
+  // Keep the added blocks on the same column as the article text.
+  function fit(n, body) { n.style.width = body.offsetWidth + 'px'; n.style.maxWidth = '100%'; n.style.marginLeft = n.style.marginRight = 'auto'; }
+  // The blog layout leaves the cover out of the post, so show it above the contents list.
+  function cover(body, before, path) {
+    var meta = document.querySelector('meta[property="og:image"]'), shown = document.querySelector('[data-hook="post-hero-image"] img');
+    if (!meta || !meta.content || (shown && shown.offsetHeight > 80)) return;
+    var img = el('img', 'es-cover'); img.dataset.p = path; img.src = meta.content; img.alt = ''; img.width = 1200; img.height = 630; fit(img, body);
+    img.style.cssText += ';display:block;height:auto;border-radius:16px;margin-bottom:22px';
+    before.parentNode.insertBefore(img, before);
+  }
   function enhance() {
-    var old = document.querySelectorAll('.es-toc,.es-cta'), body = document.querySelector(B);
+    var old = document.querySelectorAll('.es-toc,.es-cta,.es-cover'), body = document.querySelector(B);
     var path = location.pathname;
     if (!/^\/post\//.test(path) || !body) { old.forEach(function (n) { n.remove(); }); return; }
     var heads = body.querySelectorAll('h2'), link = product(body);
@@ -59,12 +69,13 @@
       a.addEventListener('click', function (e) { e.preventDefault(); h.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
       li.appendChild(a); ol.appendChild(li);
     });
-    d.appendChild(ol); body.parentNode.insertBefore(d, body);
+    d.appendChild(ol); fit(d, body); body.parentNode.insertBefore(d, body);
+    cover(body, d, path);
     if (link) {
       var c = el('div', 'es-cta'), go = el('a', '', label(link.href)); c.dataset.p = path;
       var title = document.querySelector('[data-hook="post-title"]');
       c.appendChild(el('strong', '', 'Try it: ' + ((title && title.textContent) || document.title).split(':')[0].trim()));
-      go.href = link.href; go.rel = 'noopener'; go.target = '_blank'; c.appendChild(go);
+      go.href = link.href; go.rel = 'noopener'; go.target = '_blank'; c.appendChild(go); fit(c, body);
       body.parentNode.insertBefore(c, body.nextSibling);
     }
   }
