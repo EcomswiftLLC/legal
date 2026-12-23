@@ -24,6 +24,8 @@
     '.es-cta strong{color:#fff;font-size:20px;line-height:1.35;flex:1 1 260px}',
     '.es-cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#fff;color:#14193A!important;font-weight:700;font-size:16px;text-decoration:none}',
     '.es-cta a:focus-visible{outline:3px solid #8FA0FF;outline-offset:3px}',
+    '.es-toc,.es-cta{max-width:740px!important;margin-left:auto!important;margin-right:auto!important}',
+    '@media(max-width:700px){.es-toc,.es-cta{margin-left:18px!important;margin-right:18px!important;width:auto!important}}',
     '@media(max-width:700px){' + P + 'p,' + P + 'li,' + P + 'li span,' + P + 'p span{font-size:17px!important}' + P + 'h2,' + P + 'h2 span{font-size:23px!important}.es-toc ol{columns:1}.es-cta a{width:100%;justify-content:center;box-sizing:border-box}}'
   ].join('\n');
   function style() { if (document.getElementById('es-blog-css')) return; var s = document.createElement('style'); s.id = 'es-blog-css'; s.textContent = css; document.head.appendChild(s); }
@@ -44,18 +46,19 @@
     if (/online-tools|pdf-tools/.test(href)) return 'Open the tool';
     return 'View details';
   }
-  // Keep the added blocks on the same column as the article text.
-  function fit(n, body) { n.style.boxSizing = 'border-box'; n.style.width = (body.querySelector('p') || body).offsetWidth + 'px'; n.style.maxWidth = '100%'; n.style.marginLeft = n.style.marginRight = 'auto'; }
-  // The blog layout leaves the cover out of the post, so show it above the contents list.
-  function cover(body, before, path) {
-    var meta = document.querySelector('meta[property="og:image"]'), shown = document.querySelector('[data-hook="post-hero-image"] img');
-    if (!meta || !meta.content || (shown && shown.offsetHeight > 80)) return;
-    var img = el('img', 'es-cover'); img.dataset.p = path; img.src = meta.content; img.alt = ''; img.width = 1200; img.height = 630; fit(img, body);
-    img.style.cssText += ';display:block;height:auto;border-radius:16px;margin-bottom:22px';
-    before.parentNode.insertBefore(img, before);
+  // The cover is drawn by CSS, so its space is reserved early and survives the page redrawing itself.
+  function cover() {
+    var old = document.getElementById('es-cover-css'), meta = document.querySelector('meta[property="og:image"]');
+    var url = /^\/post\//.test(location.pathname) && meta && meta.content;
+    if (!url) { if (old) old.remove(); return; }
+    if (old && old.dataset.u === url) return;
+    if (!old) { old = el('style'); old.id = 'es-cover-css'; document.head.appendChild(old); }
+    old.dataset.u = url;
+    var T = '[data-hook="post-page"]:not(:has([data-hook="post-hero-image"] img)) h1[data-hook="post-title"]';
+    old.textContent = T + '::after{content:"";display:block;width:100%;margin:22px 0 6px;aspect-ratio:1200/630;border-radius:16px;background:#F3F4FC url("' + url.replace(/["\\\n]/g, '') + '") center/cover no-repeat}';
   }
   function enhance() {
-    var old = document.querySelectorAll('.es-toc,.es-cta,.es-cover'), body = document.querySelector(B);
+    var old = document.querySelectorAll('.es-toc,.es-cta'), body = document.querySelector(B);
     var path = location.pathname;
     if (!/^\/post\//.test(path) || !body) { old.forEach(function (n) { n.remove(); }); return; }
     var heads = body.querySelectorAll('h2'), link = product(body);
@@ -69,16 +72,19 @@
       a.addEventListener('click', function (e) { e.preventDefault(); h.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
       li.appendChild(a); ol.appendChild(li);
     });
-    d.appendChild(ol); fit(d, body); body.parentNode.insertBefore(d, body);
-    cover(body, d, path);
+    d.appendChild(ol); body.parentNode.insertBefore(d, body);
     if (link) {
       var c = el('div', 'es-cta'), go = el('a', '', label(link.href)); c.dataset.p = path;
       var title = document.querySelector('[data-hook="post-title"]');
       c.appendChild(el('strong', '', 'Try it: ' + ((title && title.textContent) || document.title).split(':')[0].trim()));
-      go.href = link.href; go.rel = 'noopener'; go.target = '_blank'; c.appendChild(go); fit(c, body);
+      go.href = link.href; go.rel = 'noopener'; go.target = '_blank'; c.appendChild(go);
       body.parentNode.insertBefore(c, body.nextSibling);
     }
   }
   style();
-  setInterval(enhance, 900);
+  var wait;
+  function later() { if (wait) return; wait = setTimeout(function () { wait = 0; cover(); enhance(); }, 120); }
+  cover(); enhance();
+  new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener('popstate', later);
 })();

@@ -2,7 +2,7 @@
 /* Old Wix header, its logo and the checkout/cart header: hide at once, on every page except home (which has its own header). */
 try{if(location.pathname.replace(/\/+$/,'')!==''&&!document.getElementById('es-old-hide')){var __oh=document.createElement('style');__oh.id='es-old-hide';__oh.textContent='#SITE_HEADER,#SITE_HEADER *,[id^="TPAMultiSection_"][id$=":header"],[id^="TPAMultiSection_"][id$=":header"] *,[data-hook="CheckoutAppDataHook.header"],[data-hook="CheckoutAppDataHook.header"] *,[data-hook^="StoreNameAndLogoDataHooks"],[data-hook^="StoreNameAndLogoDataHooks"] *{visibility:hidden!important}';(document.head||document.documentElement).appendChild(__oh)}}catch(e){}
 /* Checkout: no site menu; load the lean checkout layer right away. */
-try{if(!document.getElementById('es-blog-js')){var __bj=document.createElement('script');__bj.id='es-blog-js';__bj.async=true;__bj.src='https://ecomswiftllc.github.io/legal/home/blog.js?v=4';document.head.appendChild(__bj)}}catch(e){}
+try{if(!document.getElementById('es-blog-js')){var __bj=document.createElement('script');__bj.id='es-blog-js';__bj.async=true;__bj.src='https://ecomswiftllc.github.io/legal/home/blog.js?v=5';document.head.appendChild(__bj)}}catch(e){}
 function isCheckout(){return /^\/checkout(\/|$)/i.test(location.pathname)}
 function leanCheckout(){if(window.__esCoL)return;window.__esCoL=1;var c=document.createElement('script');c.src='https://ecomswiftllc.github.io/legal/home/checkout.js?v=10';c.async=true;(document.head||document.documentElement).appendChild(c)}
 try{if(isCheckout()){document.documentElement.classList.add('es-co');leanCheckout()}}catch(e){}
@@ -97,7 +97,7 @@ if(!window.__esNav){window.__esNav=1;
  try{new MutationObserver(function(){clearTimeout(window.__esNavT);window.__esNavT=setTimeout(sync,120)}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
  addEventListener('popstate',sync)}
 function mount(){
- if(!window.__esSkinL){window.__esSkinL=1;var sk=document.createElement('script');sk.src='https://ecomswiftllc.github.io/legal/home/glass-skin.js?v=21';sk.defer=true;document.head.appendChild(sk)}
+ if(!window.__esSkinL){window.__esSkinL=1;var sk=document.createElement('script');sk.src='https://ecomswiftllc.github.io/legal/home/glass-skin.js?v=22';sk.defer=true;document.head.appendChild(sk)}
  if(!document.getElementById('es-font')){var l=document.createElement('link');l.id='es-font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap';document.head.appendChild(l)}
  var st=document.createElement('style');st.id='es-nav-style';st.textContent='#SITE_HEADER{visibility:hidden!important}#PAGES_CONTAINER{padding-top:56px}@media(max-width:700px){#PAGES_CONTAINER{padding-top:76px}}#es-nav-host{position:fixed;top:0;left:0;right:0;z-index:2147483000;pointer-events:none}';document.head.appendChild(st);
  var host=document.createElement('div');host.id='es-nav-host';document.body.insertBefore(host,document.body.firstChild);

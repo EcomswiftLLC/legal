@@ -26,13 +26,6 @@
   /* Phones: let the tools use the whole width instead of boxes inside boxes. */
   function wideTools() {
     var a = document.querySelector("pdf-toolkit-app"), r = a && a.shadowRoot;
-    if (a && innerWidth <= 600) {
-      var box = a.getBoundingClientRect(), full = document.documentElement.clientWidth;
-      if (box.width && Math.abs(box.width - full) > 1) {
-        var shift = box.left - (parseFloat(a.style.marginLeft) || 0);
-        setImp(a, "display", "block"); setImp(a, "width", full + "px"); setImp(a, "max-width", full + "px"); setImp(a, "margin-left", -shift + "px");
-      }
-    }
     if (!r || r.getElementById("es-wide")) return;
     var s = document.createElement("style"); s.id = "es-wide";
     s.textContent = "@media(max-width:600px){.wrap{padding-left:8px!important;padding-right:8px!important}.live-tool .card,.live-tool .lt-panel{padding-left:12px!important;padding-right:12px!important}}";
@@ -49,7 +42,7 @@
     return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
   }
   function css() {
-    if (isLight()) return "html,#SITE_CONTAINER,#masterPage,#PAGES_CONTAINER,#SITE_PAGES,#site-root,#main_MF,[id^=pageBackground_],[id^=pageBackground_] *,#BACKGROUND_GROUP_TRANSITION_GROUP,#BACKGROUND_GROUP_TRANSITION_GROUP *{background:transparent!important}body{background:" + "#fff" + "!important;color:#16130F}" + (isBlog() ? "#bgLayers_comp-ly2xsgnu3 [data-testid=colorUnderlay]{background:#14193A!important}#comp-ly2xsgnu3 ~ * h2,#comp-ly2xy5is,#comp-ly2xy5is *{color:#fff!important}" : "") + CHROME;
+    if (isLight()) return "html,#SITE_CONTAINER,#masterPage,#PAGES_CONTAINER,#SITE_PAGES,#site-root,#main_MF,[id^=pageBackground_],[id^=pageBackground_] *,#BACKGROUND_GROUP_TRANSITION_GROUP,#BACKGROUND_GROUP_TRANSITION_GROUP *{background:transparent!important}body{background:" + "#fff" + "!important;color:#16130F}" + "@media(max-width:480px){pdf-toolkit-app{display:block!important;width:100vw!important;max-width:none!important;margin-left:-20px!important}}" + (isBlog() ? "@media(max-width:480px){html body .blog-button-background-color{background-color:#fff!important;border-bottom:1px solid #E3E6F5}html body .blog-button-background-color *{color:#14193A!important;fill:#14193A!important}}" : "") + (isBlog() ? "#bgLayers_comp-ly2xsgnu3 [data-testid=colorUnderlay]{background:#14193A!important}#comp-ly2xsgnu3 ~ * h2,#comp-ly2xy5is,#comp-ly2xy5is *{color:#fff!important}" : "") + CHROME;
     return "body{background:#0D1226 linear-gradient(180deg,#151c3d 0,#0D1226 640px)!important;color:#fff}" +
       "html,#SITE_CONTAINER,#masterPage,#PAGES_CONTAINER,#SITE_PAGES,#site-root,#main_MF,[id^=pageBackground_],[id^=pageBackground_] *,#BACKGROUND_GROUP_TRANSITION_GROUP,#BACKGROUND_GROUP_TRANSITION_GROUP *{background:transparent!important}";
   }
@@ -118,6 +111,7 @@
      Sections with a photo or video behind them are left as they are. */
   function hasMedia(el) { return !!(el && el.querySelector(':scope > [id^="bgLayers_"] img, :scope > [id^="bgLayers_"] video, :scope > [id^="bgMedia_"] img, :scope > [id^="bgMedia_"] video')); }
   function whiten() {
+    if (/^\/(post|online-tools|pdf-tools|extensions|service)(\/|$)/i.test(location.pathname)) return;
     var us = document.querySelectorAll('[data-testid="colorUnderlay"]');
     for (var i = 0; i < us.length; i++) {
       var u = us[i], bgl = u.closest('[id^="bgLayers_"]');
@@ -134,7 +128,8 @@
       var el = els[j];
       if (el.getAttribute("data-esw") || !hasText(el)) continue;
       var fg = parse(getComputedStyle(el).color);
-      if (!fg || lum(fg) < 0.55) continue;
+      if (!fg) continue;
+      if (lum(fg) < 0.55) { el.setAttribute("data-esw", "0"); continue; }
       var light = true;
       for (var e = el; e && e.id !== "PAGES_CONTAINER"; e = e.parentElement) {
         if (hasMedia(e) || getComputedStyle(e).backgroundImage !== "none") { light = false; break; }
@@ -142,7 +137,7 @@
         var b = parse(getComputedStyle(under || e).backgroundColor);
         if (b && b.a > 0.5) { light = lum(b) > 0.6; break; }
       }
-      if (!light) continue;
+      if (!light) { el.setAttribute("data-esw", "0"); continue; }
       el.setAttribute("data-esw", "1");
       if (/about us/i.test(el.textContent) && el.textContent.length < 20) setImp(el, "text-shadow", "0 0 6px #fff,0 0 14px #fff,0 0 22px #fff");
       setImp(el, "color", /^H[1-3]$/.test(el.tagName) || parseFloat(getComputedStyle(el).fontSize) >= 26 ? "#14193A" : "#3A4060");
