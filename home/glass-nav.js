@@ -2,7 +2,7 @@
 /* Old Wix header, its logo and the checkout/cart header: hide at once, on every page except home (which has its own header). */
 try{if(location.pathname.replace(/\/+$/,'')!==''&&!document.getElementById('es-old-hide')){var __oh=document.createElement('style');__oh.id='es-old-hide';__oh.textContent='#SITE_HEADER,#SITE_HEADER *,[id^="TPAMultiSection_"][id$=":header"],[id^="TPAMultiSection_"][id$=":header"] *,[data-hook="CheckoutAppDataHook.header"],[data-hook="CheckoutAppDataHook.header"] *,[data-hook^="StoreNameAndLogoDataHooks"],[data-hook^="StoreNameAndLogoDataHooks"] *{visibility:hidden!important}';(document.head||document.documentElement).appendChild(__oh)}}catch(e){}
 /* Checkout: no site menu; load the lean checkout layer right away. */
-try{if(!document.getElementById('es-blog-js')){var __bj=document.createElement('script');__bj.id='es-blog-js';__bj.async=true;__bj.src='https://ecomswiftllc.github.io/legal/home/blog.js?v=2';document.head.appendChild(__bj)}}catch(e){}
+try{if(!document.getElementById('es-blog-js')){var __bj=document.createElement('script');__bj.id='es-blog-js';__bj.async=true;__bj.src='https://ecomswiftllc.github.io/legal/home/blog.js?v=3';document.head.appendChild(__bj)}}catch(e){}
 function isCheckout(){return /^\/checkout(\/|$)/i.test(location.pathname)}
 function leanCheckout(){if(window.__esCoL)return;window.__esCoL=1;var c=document.createElement('script');c.src='https://ecomswiftllc.github.io/legal/home/checkout.js?v=10';c.async=true;(document.head||document.documentElement).appendChild(c)}
 try{if(isCheckout()){document.documentElement.classList.add('es-co');leanCheckout()}}catch(e){}

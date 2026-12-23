@@ -45,7 +45,7 @@
     return 'View details';
   }
   // Keep the added blocks on the same column as the article text.
-  function fit(n, body) { n.style.width = body.offsetWidth + 'px'; n.style.maxWidth = '100%'; n.style.marginLeft = n.style.marginRight = 'auto'; }
+  function fit(n, body) { n.style.boxSizing = 'border-box'; n.style.width = (body.querySelector('p') || body).offsetWidth + 'px'; n.style.maxWidth = '100%'; n.style.marginLeft = n.style.marginRight = 'auto'; }
   // The blog layout leaves the cover out of the post, so show it above the contents list.
   function cover(body, before, path) {
     var meta = document.querySelector('meta[property="og:image"]'), shown = document.querySelector('[data-hook="post-hero-image"] img');
