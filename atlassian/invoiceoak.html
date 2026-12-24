@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>InvoiceOak for Jira: user guide</title><link rel="stylesheet" href="site.css"></head>
+<body><header><strong>Ecom Swift LLC</strong><nav aria-label="Pages"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="timeoak.html">TimeOak</a><a href="taskoak.html">TaskOak</a><a href="invoiceoak.html" aria-current="page">InvoiceOak</a><a href="pdfoak.html">PDFOak</a><a href="contractoak.html">ContractOak</a></nav></header>
+<main class="toc"><nav class="contents" aria-label="On this page"><ul><li><a href="#set-up-about-ten-minutes">Set up (about ten minutes)</a></li><li><a href="#rates-and-rounding">Rates and rounding</a></li><li><a href="#unbilled-time">Unbilled time</a></li><li><a href="#the-invoice-editor">The invoice editor</a></li><li><a href="#from-draft-to-paid">From draft to paid</a></li><li><a href="#the-pdf">The PDF</a></li><li><a href="#estimates">Estimates</a></li><li><a href="#recurring-invoices">Recurring invoices</a></li><li><a href="#reports">Reports</a></li><li><a href="#other-places-in-jira">Other places in Jira</a></li><li><a href="#who-can-see-what">Who can see what</a></li><li><a href="#without-a-license">Without a license</a></li><li><a href="#limits">Limits</a></li><li><a href="#your-data">Your data</a></li></ul></nav><article><h1 id="invoiceoak-for-jira-user-guide">InvoiceOak for Jira: user guide</h1>
+<img class="shot" src="images/invoiceoak.png" width="1840" height="900" alt="InvoiceOak in use">
+<p>InvoiceOak turns the time your team logs in Jira into invoices. It prices worklogs at your rates, builds the invoice, produces the PDF and keeps track of what is unbilled, owed, overdue and paid.</p>
+<p>InvoiceOak does not email invoices and does not take payments. You download the PDF (or attach it to a work item), send it your usual way, and record the payment when it arrives. InvoiceOak applies the tax rates you enter and does not give tax advice.</p>
+<h2 id="set-up-about-ten-minutes">Set up (about ten minutes)</h2>
+<p>Open <strong>Apps</strong> and choose <strong>InvoiceOak</strong>. The overview lists three steps until they are done.</p>
+<ol>
+<li><strong>Business details.</strong> Settings, Business: your name, address, email, phone, website and up to four tax IDs. Choose the default currency (USD unless you change it) and the business time zone, which decides the day a worklog or a due date falls on. Upload a logo (PNG or JPG; a large image is scaled down to fit).</li>
+<li><strong>A client.</strong> Clients, Add a client: billing details, currency, payment terms, and the Jira projects whose time this client pays for. A project belongs to one client. The currency of a client cannot change once the client has invoices, estimates, rates or recurring templates, because their prices are in that currency. Remove the rates and templates first, or add a second client for the other currency.</li>
+<li><strong>A rate.</strong> Settings, Rates and roles for default rates, or the client page for rates of that client.</li>
+</ol>
+<h2 id="rates-and-rounding">Rates and rounding</h2>
+<p>The most specific rate wins, in this order:</p>
+<ol>
+<li>a rate for the person on the client</li>
+<li>a rate for the person's role on the client</li>
+<li>the rate of the person's role in Settings</li>
+<li>a rate for the project</li>
+<li>the client's default rate</li>
+<li>the default rate in Settings</li>
+</ol>
+<p>Every rate can have a start date. Time is priced at the rate in force on the day it was logged, so a rate rise never reprices older work. A default rate in Settings applies to clients billed in the same currency.</p>
+<p>Rates and time rounding are changed by approvers and Jira admins, in Settings and on the client page. A billing member sees them and can edit everything else about a client.</p>
+<p>Roles (Settings, Rates and roles) group people who are billed at the same rate, for example Engineer or Designer. A person has one role.</p>
+<p>Time rounding is set in Settings, Defaults, and can be different per client: none, to the nearest 6 or 15 minutes, or up to the next 6, 15 or 30 minutes. Each worklog is rounded before it is priced. Screens show both the hours logged and the hours billed.</p>
+<h2 id="unbilled-time">Unbilled time</h2>
+<p><strong>Unbilled time</strong> reads worklogs from Jira for the projects linked to your clients. You see time on work items you are allowed to see in Jira.</p>
+<ul>
+<li>Choose a period, client, project and person, or search by work item or note.</li>
+<li>Group by project and work item, by person and work item, by work item, or by week and person. Totals show at every level: client, group and worklog.</li>
+<li>The status buttons show <strong>Unbilled</strong>, <strong>On a draft</strong>, <strong>Billed</strong>, <strong>Not billable</strong> and <strong>Written off</strong>, each with its count.</li>
+<li>Tick a client, a project, a work item or single worklogs. The bar at the bottom shows what is selected.</li>
+<li><strong>Mark not billable</strong> takes internal time out of billing. <strong>Write off</strong> (approvers) records billable time that will not be invoiced, with a reason. <strong>Make billable again</strong> undoes either. Only an approver can change time that is written off: make it billable again, mark it not billable, or put it on an invoice.</li>
+<li>The <strong>Value</strong> of unbilled time is what a draft of exactly that time would come to with the grouping you chose, before invoice discounts and tax. Time on a draft or an invoice shows the amount of its line on that document, so the figures here match the invoice.</li>
+<li><strong>Export CSV</strong> saves the time shown.</li>
+</ul>
+<h3 id="create-an-invoice-from-time">Create an invoice from time</h3>
+<ol>
+<li>Select the time and choose <strong>Create invoice</strong>.</li>
+<li>Choose one line for each work item, person, day, work item and person, or a single line. Each client gets its own draft.</li>
+<li>The dialog shows the worklogs, lines, hours and value of each draft. If a selection is too large for one invoice, it says so with the numbers and how to split it, before anything is saved.</li>
+<li><strong>Create draft</strong>. The time is now held by that draft, so nobody can bill it twice.</li>
+<li>Change anything in the editor and <strong>Save draft</strong>.</li>
+</ol>
+<p>A worklog can be on one invoice only. Deleting a draft, removing its line or voiding the invoice puts the time back under Unbilled time. If a save is interrupted, time can stay held by a draft that does not list it. InvoiceOak notices this when someone bills that time again, and a daily check frees whatever is left, so held time comes back within a day at the latest.</p>
+<h2 id="the-invoice-editor">The invoice editor</h2>
+<ul>
+<li><strong>Lines</strong>: time (hours and hourly rate), fixed fees and expenses (quantity and price). Each line can have a discount in percent or as an amount, and any number of tax rates.</li>
+<li>Lines that came from Jira keep their hours. You can change the text, the rate, the discount and the taxes, and regroup the time lines at any time.</li>
+<li><strong>Discount on the whole invoice</strong>, in percent or as an amount.</li>
+<li><strong>Prices and tax</strong>: tax is added to prices, or prices already include it.</li>
+<li><strong>Dates</strong>: the due date follows the client's payment terms until you change it. The work period is printed on the invoice.</li>
+<li><strong>PO number</strong>, <strong>Notes</strong>, <strong>How to pay</strong> and <strong>Terms</strong> are printed on the PDF.</li>
+<li><strong>Add a timesheet to the PDF</strong> adds pages that list every worklog on the invoice.</li>
+</ul>
+<p>Totals update as you type. Money is kept in whole cents (or the smallest unit of the currency) and rounded half up on each line, so the lines always add up to the total.</p>
+<h3 id="typing-numbers">Typing numbers</h3>
+<p>Amounts, rates, hours, quantities and percentages are read the same way everywhere:</p>
+<ul>
+<li><code>1234.56</code>, <code>1,234.56</code> and <code>1.234,56</code> are all one thousand two hundred thirty four and 56 hundredths.</li>
+<li><code>85,50</code> is 85.50: one comma followed by one or two digits is a decimal comma.</li>
+<li><code>1,234</code> is one thousand two hundred thirty four in USD, EUR and other currencies with two decimals or none. In a currency with three decimals, such as KWD, it could mean two things, so the field asks you to write <code>1234</code> or <code>1.234</code>.</li>
+<li>A number that cannot be read, such as <code>1,23,4</code>, or one with more decimals than the field keeps, is never guessed or rounded. The field shows what is wrong and the form is not saved until it is fixed.</li>
+</ul>
+<h2 id="from-draft-to-paid">From draft to paid</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draft</td>
+<td>Can be edited and deleted. Has no number.</td>
+</tr>
+<tr>
+<td>Finalized</td>
+<td>Has its number and is locked.</td>
+</tr>
+<tr>
+<td>Sent</td>
+<td>You recorded the date you sent it.</td>
+</tr>
+<tr>
+<td>Partially paid</td>
+<td>Payments cover part of the total.</td>
+</tr>
+<tr>
+<td>Paid</td>
+<td>The balance is zero.</td>
+</tr>
+<tr>
+<td>Owed to client</td>
+<td>Payments and credit notes together come to more than the total.</td>
+</tr>
+<tr>
+<td>Overdue</td>
+<td>The due date has passed and a balance remains.</td>
+</tr>
+<tr>
+<td>Void</td>
+<td>Cancelled. It stays on record with its number.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Finalize</strong> (approvers) gives the invoice the next number and locks it. Numbers are issued one at a time, so two people finalizing at once never get the same number. If someone changed the draft after you opened it, Finalize is refused and asks you to reload, so you never issue something you did not read.</li>
+<li><strong>Mark as sent</strong> records the date. InvoiceOak does not send anything.</li>
+<li><strong>Record payment</strong>: amount, date, method and reference. Several part payments are fine. An approver can remove a payment with a reason.</li>
+<li><strong>More, Issue a credit note</strong>: credit the whole invoice or an amount, with a reason. The credit note gets its own number and lowers the balance. You can credit up to the invoice total minus the credit notes already issued. If the invoice was partly paid, a credit note for more than is still owed leaves the difference <strong>owed to the client</strong>: the dialog says how much before you issue it, and the invoice, the list, the overview, the receivables report, the gadget and the CSV exports show it as its own figure. It is never taken off what other invoices are owed. InvoiceOak does not record refunds. Record the refund in your accounts, then remove the payment with the reason, or void the credit note. The PDF of such an invoice shows a credit balance in place of the amount due.</li>
+<li><strong>More, Reopen for editing</strong> (approvers): the invoice becomes a draft again and keeps its number. Not possible once it has payments or credit notes. A number that contains a year stays with that year: the invoice date of a reopened invoice must stay in the same year. To move it to another year, void it and issue a new one.</li>
+<li><strong>More, Void</strong> (approvers): needs a reason. The number stays used and the time goes back to Unbilled time.</li>
+<li><strong>More, Duplicate as a new draft</strong> copies the lines without the Jira time.</li>
+</ul>
+<p>Every step is written to the <strong>Activity</strong> list on the invoice with who did it and when. Entries about the number, the status and money (created, finalized, reopened, void, payments, credit notes) are kept for good. Of the everyday entries (marked as sent, PDF attached) the latest 40 are kept.</p>
+<p>The lists of invoices and estimates load in pages of 500. A site with more than 50,000 documents shows the newest 50,000 and says so above the list.</p>
+<h2 id="the-pdf">The PDF</h2>
+<p>Open an invoice to see the real PDF. <strong>Download PDF</strong> saves it. <strong>More, Attach PDF to a work item</strong> adds it to a Jira work item's attachments.</p>
+<p>Settings, PDF design:</p>
+<ul>
+<li>three layouts: Classic, Band and Side rail</li>
+<li>your accent color and logo</li>
+<li>US Letter or A4</li>
+<li>how dates and numbers are written</li>
+<li>every word on the PDF can be changed, for example to translate your invoices</li>
+<li>the timesheet appendix on or off by default</li>
+</ul>
+<p>Long invoices continue on the next page with &quot;Carried forward&quot; and &quot;Brought forward&quot; totals, and every page is numbered. A finalized invoice keeps the design, logo and business details it was issued with.</p>
+<p>The title of an estimate cannot be &quot;Invoice&quot;, a word that means invoice in another language, or the same word you use for invoices, so an estimate is never mistaken for one.</p>
+<h3 id="letters-the-pdf-can-print">Letters the PDF can print</h3>
+<p>The PDF is set in Instrument Sans. Letters it does not have are set in a second typeface, Noto Sans, at the same size and weight, and only an invoice that needs it carries it.</p>
+<p>These print as you typed them:</p>
+<ul>
+<li>Latin letters with their accents: English, Spanish, French, German, Polish, Czech, Turkish, Vietnamese and similar</li>
+<li>Cyrillic: Russian, Ukrainian, Bulgarian, Serbian and similar</li>
+<li>Greek</li>
+<li>currency signs where the number format you chose uses one, for example the rupee, the won, the dong and the shekel, and signs you type yourself, such as the ruble or the hryvnia</li>
+</ul>
+<p>These do not print: Arabic, Hebrew, Chinese, Japanese, Korean, Thai, Hindi and other Indian scripts, and emoji. Each such character would print as a question mark. InvoiceOak warns you when that would happen and names the field: above the preview, in the Finalize dialog, when you download, and in Settings, PDF design, for the words on the PDF. The invoice can still be made.</p>
+<p>A currency whose sign is in neither typeface, or that your number format writes as a code, is written with its code, for example THB or RUB.</p>
+<p>Text in the PDF can be selected, searched and copied, and every number, with its currency sign, is one piece of text.</p>
+<h3 id="fonts">Fonts</h3>
+<p>The PDF embeds only the letters it uses, from two typefaces that are part of the app. Nothing is loaded from outside Atlassian.</p>
+<ul>
+<li>Instrument Sans, SIL Open Font License 1.1</li>
+<li>Noto Sans, SIL Open Font License 1.1</li>
+</ul>
+<h2 id="estimates">Estimates</h2>
+<p><strong>Estimates</strong> are quotes. Create one like an invoice, finalize it to give it a number, then mark it <strong>accepted</strong> or <strong>declined</strong>. <strong>Convert to invoice</strong> makes a draft invoice with the same lines. An estimate is converted once: while its invoice exists, the button opens that invoice instead of making a second one, and the estimate shows as invoiced when the invoice is finalized. If you delete the draft, you can convert again. An estimate past its valid until date shows as expired.</p>
+<h2 id="recurring-invoices">Recurring invoices</h2>
+<p><strong>Recurring</strong> holds templates for invoices that repeat: retainers, hosting, licenses. Choose the client, how often (every week, 2 weeks, month, 3 months or year), the next date and the lines. Write <code>{period}</code> in a line and it becomes the billed month, quarter or year.</p>
+<ul>
+<li><strong>Create draft</strong> makes the next draft whenever you ask.</li>
+<li>With <strong>Create the draft automatically</strong>, InvoiceOak makes the draft on the day it is due (it checks once a day). It never finalizes or sends anything. Each period gets one draft, even when two people ask at the same moment, and a period whose draft could not be made is tried again the next day.</li>
+<li>Automatic drafts are part of the paid app. On a production site without a license the daily check makes no drafts, and <strong>Create draft</strong> still works by hand.</li>
+<li>The overview lists recurring invoices that are due.</li>
+</ul>
+<h2 id="reports">Reports</h2>
+<ul>
+<li><strong>Revenue</strong>: invoiced and collected by month for the last 12 months, and revenue by client for a period.</li>
+<li><strong>Receivables</strong>: what is owed by how late it is (current, 1 to 30, 31 to 60, 61 to 90, over 90 days), by client and by invoice.</li>
+<li><strong>Time</strong>: unbilled value by client, and hours billed against hours logged by client or person.</li>
+<li><strong>Exports</strong>: invoices and credit notes, payments, and estimates as CSV files for your accountant.</li>
+</ul>
+<p>Every chart has a <strong>Show table</strong> button with the same numbers, and every report has <strong>Export CSV</strong>. Currencies are never added together.</p>
+<h2 id="other-places-in-jira">Other places in Jira</h2>
+<ul>
+<li><strong>Billing panel on a work item</strong>: billed, unbilled, not billable and written off time and value, and the invoices the work item is on.</li>
+<li><strong>Billing page in a project</strong>: the project's client, its invoices and its time.</li>
+<li><strong>Dashboard gadget</strong>: unbilled value and overdue invoices, for all clients or one.</li>
+</ul>
+<h2 id="who-can-see-what">Who can see what</h2>
+<p>Billing is private. Jira admins choose who has access in Settings, Access:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Billing members</th>
+<th>Approvers</th>
+<th>Jira admins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>See invoices, rates and reports</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Prepare drafts, estimates and recurring templates</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Record payments, mark time not billable</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Finalize, void, reopen, credit notes, write off, remove payments</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Change rates and time rounding, for the site or a client</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Change settings, delete clients</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Choose who has access</td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Everyone else sees no amounts anywhere: not in the app, on work items, on project pages or on dashboards.</p>
+<p>When two people change the same draft, client, template or settings tab, the second save is refused with a message instead of silently undoing the first. Reload the page to see the other person's change, then make yours again. Different settings tabs never clash.</p>
+<h2 id="without-a-license">Without a license</h2>
+<p>You can finalize 3 invoices a month. The Finalize dialog shows how many are left, and says so when they are used up. Drafts, estimates, credit notes, payments, reading, PDF download and every export keep working, so nothing you made is ever locked away. Recurring drafts are made by hand, with <strong>Create draft</strong>, and not by the daily check.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>An invoice holds up to 900 worklogs and 300 lines. The Create invoice dialog checks this, and the size of the notes and work item summaries, before it saves, and says how to split a selection that is too large.</li>
+<li>You can have up to 500 clients, archived ones included.</li>
+<li>A view of unbilled time reads up to 5,000 worklogs on 1,000 work items. Choose a shorter period or one client when a notice says not everything is shown.</li>
+<li>Periods can be up to 366 days.</li>
+<li>The logo is stored at up to 150 KB.</li>
+<li>A document, client or template that would be too large to store is refused with a message that says what to shorten. Drafts have a lower size limit than issued invoices, so an invoice always has room for its payments, credit notes and activity.</li>
+</ul>
+<h2 id="your-data">Your data</h2>
+<p>InvoiceOak runs on Atlassian Forge. Clients, rates, invoices and payments are stored in Atlassian's app storage for your site. Nothing is sent outside Atlassian.</p>
+</article></main>
+<footer>Ecom Swift LLC makes these apps and is independent of Atlassian. Jira and Confluence are trademarks of Atlassian.</footer></body></html>

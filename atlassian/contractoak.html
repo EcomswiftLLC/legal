@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ContractOak for Confluence: user guide</title><link rel="stylesheet" href="site.css"></head>
+<body><header><strong>Ecom Swift LLC</strong><nav aria-label="Pages"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="timeoak.html">TimeOak</a><a href="taskoak.html">TaskOak</a><a href="invoiceoak.html">InvoiceOak</a><a href="pdfoak.html">PDFOak</a><a href="contractoak.html" aria-current="page">ContractOak</a></nav></header>
+<main class="toc"><nav class="contents" aria-label="On this page"><ul><li><a href="#ask-for-signatures-or-read-confirmations">Ask for signatures or read confirmations</a></li><li><a href="#sign-confirm-or-decline">Sign, confirm or decline</a></li><li><a href="#the-signature-block-on-a-page">The signature block on a page</a></li><li><a href="#what-the-version-and-fingerprint-mean">What the version and fingerprint mean</a></li><li><a href="#when-the-page-is-edited-after-a-request">When the page is edited after a request</a></li><li><a href="#manage-a-request-you-sent">Manage a request you sent</a></li><li><a href="#statuses">Statuses</a></li><li><a href="#certificates-and-exports">Certificates and exports</a></li><li><a href="#the-contractoak-page">The ContractOak page</a></li><li><a href="#policy-rollouts">Policy rollouts</a></li><li><a href="#recipient-lists">Recipient lists</a></li><li><a href="#reminders-and-due-dates">Reminders and due dates</a></li><li><a href="#settings-confluence-admins">Settings (Confluence admins)</a></li><li><a href="#who-can-do-what">Who can do what</a></li><li><a href="#limits">Limits</a></li><li><a href="#privacy">Privacy</a></li></ul></nav><article><h1 id="contractoak-for-confluence-user-guide">ContractOak for Confluence: user guide</h1>
+<img class="shot" src="images/contractoak.png" width="1840" height="900" alt="ContractOak in use">
+<p>ContractOak lets you ask people to sign a Confluence page, or to confirm that they have read it. Every answer is tied to one exact version of the page and is kept with an audit trail.</p>
+<p>Signatures made with ContractOak are simple electronic signatures: a person who is signed in to their own Atlassian account types their name and agrees to a statement. They are not qualified or certificate-based signatures. Everyone who signs must be a user of your Confluence site.</p>
+<h2 id="ask-for-signatures-or-read-confirmations">Ask for signatures or read confirmations</h2>
+<ol>
+<li>Open the page. Choose <strong>Signatures</strong> under the page title, or open the page's <strong>More actions</strong> menu and choose <strong>Request signatures</strong>.</li>
+<li>Select <strong>New request</strong>.</li>
+<li>Choose what you need:
+<ul>
+<li><strong>Signatures</strong>: each person types their name and agrees. They can also draw a signature. They can decline with a reason.</li>
+<li><strong>Read confirmations</strong>: each person confirms they read the page. There is nothing to type and it cannot be declined.</li>
+</ul>
+</li>
+<li>Give the request a title. It starts as the page title.</li>
+<li>Under <strong>Who is asked</strong>, add people, groups, or a saved list. A group means everyone who is in the group at the moment you send. The form counts the people before you send, for example &quot;3 people will be asked: 1 chosen by name, 2 from leadership-team&quot;. If someone cannot view the page, they are named and the request cannot be sent until you give them access or remove them.</li>
+<li>For signatures, choose the signing order: <strong>Everyone at once</strong>, or <strong>One after another</strong>. In a sequence the people you chose by name sign first, in the order you added them, then group members.</li>
+<li>Optionally set a due date and write a message. The message is shown to each person above the page details.</li>
+<li>Under <strong>How people find out</strong>, choose whether a comment on the page mentions the people who are asked, and whether they are reminded.</li>
+<li>Select <strong>Send for signature</strong> or <strong>Send for confirmation</strong>.</li>
+</ol>
+<p>The request is for the version of the page that is current when you send it. The form names that version at the top, and says what the fingerprint of that version covers. If the page shows attached files, pictures or content included from other pages, the form warns you, because that content is not part of the fingerprint (see &quot;What the version and fingerprint mean&quot;).</p>
+<p>ContractOak does not send email. People learn about a request from the page comment that mentions them (Confluence notifies them about the mention in its usual way) and from the <strong>Waiting for you</strong> list.</p>
+<p>Live docs cannot be signed, because they change without new versions. Publish the content as a page first.</p>
+<h2 id="sign-confirm-or-decline">Sign, confirm or decline</h2>
+<ol>
+<li>Open the page and choose <strong>Signatures</strong> under the page title, or open <strong>Apps, ContractOak, Waiting for you</strong> and select the request.</li>
+<li>Read the page. The request shows which version you are asked about, with a link to exactly that version.</li>
+<li>Select <strong>Sign</strong> (or <strong>Confirm</strong>).</li>
+<li>For a signature, type your full name. You can also draw your signature with a mouse, finger or pen. Leave the drawing empty to sign with your typed name only.</li>
+<li>Select the checkbox next to the consent statement, then select <strong>Sign page</strong> (or <strong>Confirm</strong>).</li>
+</ol>
+<p>To decline a signature request, select <strong>Decline</strong> and say why. The sender sees your reason. An answer cannot be changed afterwards. A decline, like a signature, is recorded for one exact version of the page.</p>
+<p>If the sender cancels or replaces the request in the very moment you answer, your answer is not recorded. You are told so, and the audit trail notes that an answer arrived too late.</p>
+<p>In a sequence you can sign only when it is your turn. Until then the request tells you who signs before you.</p>
+<p>Nobody can sign for someone else. If the wrong person was asked, the sender can reassign that place to another person.</p>
+<h2 id="the-signature-block-on-a-page">The signature block on a page</h2>
+<p>To show a request inside the page body, edit the page, type <code>/Signature block</code> and insert the macro. It shows the newest open request on the page, or one request that you choose in the macro settings.</p>
+<p>The block shows the status, who has answered, and the fingerprint. People who are asked can sign or confirm right there, without opening anything else. When the page is exported to PDF or Word, the block is printed as a table of the people and their answers.</p>
+<h2 id="what-the-version-and-fingerprint-mean">What the version and fingerprint mean</h2>
+<p>Each request stores the page version and a fingerprint of the page at that version. The fingerprint is the SHA-256 hash of the page title, a line feed, and the page body in Confluence storage format with inline comment highlights removed. Anyone who has the same version of the page can compute it again and compare.</p>
+<p>The fingerprint covers the page title and the page text. It does not cover:</p>
+<ul>
+<li>attached files, such as a PDF linked from the page,</li>
+<li>pictures shown on the page,</li>
+<li>content that the page includes from other pages (the Include page and Excerpt include macros).</li>
+</ul>
+<p>That content can change without the page getting a new version, and ContractOak would not notice. If the thing people agree to is an attached file or an included page, put the text into the page itself before you ask for signatures. The new request form shows a warning when the page uses such content.</p>
+<p>ContractOak always decides by the fingerprint, not by the version number. Each answer stores the fingerprint that was computed at the moment it was given. If the text behind a version number no longer matches the request (Confluence can renumber versions when an older version is deleted), the request shows that the text no longer matches its fingerprint, and nobody can answer until the sender asks again for the current version.</p>
+<p>Requests sent before the title was added to the fingerprint keep their original fingerprint of the text only, and are still checked that way. Each request and certificate says which of the two applies.</p>
+<p><strong>Open this version</strong> on a request opens the page exactly as it was when people were asked.</p>
+<h2 id="when-the-page-is-edited-after-a-request">When the page is edited after a request</h2>
+<p>A signature belongs to one exact title and text. If someone edits the page while a request is open, ContractOak compares the fingerprints.</p>
+<ul>
+<li>If title and text are unchanged (for example the page was saved again without changes, or restored to the same content), nothing happens.</li>
+<li>If the title or the text changed, the request is marked <strong>Page edited</strong> and answering is paused, for signing and for declining. Answers already given are kept. Renaming a page counts as a change.</li>
+</ul>
+<p>The sender, a space admin or a Confluence admin then chooses:</p>
+<ul>
+<li><strong>Ask everyone again for version N</strong>: sends a new request for the current version to the same people, including those who already signed the older version. The old request is closed as <strong>Replaced</strong>. Its answers, audit trail and certificate stay available. This does not use up a free request as long as the people stay the same. If you later add someone new to that request, it counts as one request.</li>
+<li><strong>Keep collecting for version N</strong>: people keep answering for the older version. Each of them sees that the page has been edited since, with a link to the version they are asked about. Use this when the edit does not change what people agree to, such as a fixed typo.</li>
+</ul>
+<p>A completed request whose page changes later is not touched. It shows a note that the current version has not been signed.</p>
+<h2 id="manage-a-request-you-sent">Manage a request you sent</h2>
+<p>Open the request on the page, or from <strong>Apps, ContractOak, Sent by you</strong>. The sender, admins of the space and Confluence admins can:</p>
+<ul>
+<li><strong>Remind now</strong>: posts a comment on the page that mentions everyone who has not answered. In a sequence only the person whose turn it is gets mentioned. One reminder an hour at most.</li>
+<li><strong>Change due date</strong>: set, move or remove the due date.</li>
+<li><strong>Change who is asked</strong>: add people or groups, remove people who have not answered, or reassign one person's place to someone else. People who have answered stay on the record and cannot be removed.</li>
+<li><strong>Copy to another page</strong>: sends a new request with the same title, message and people on another page, for that page's current version.</li>
+<li><strong>Cancel request</strong>: closes the request with a reason. Nobody can answer afterwards. Answers already given stay on the record. A request that everyone has answered is complete and cannot be cancelled.</li>
+<li><strong>Download certificate</strong> (completed requests) or <strong>Download record (PDF)</strong> (any other state).</li>
+<li><strong>Attach certificate to the page</strong>: adds the certificate PDF to the page's attachments. The audit trail notes who attached it.</li>
+<li><strong>Export people (CSV)</strong> and <strong>Export audit trail (CSV)</strong>.</li>
+<li><strong>Show activity</strong>: the audit trail on screen.</li>
+</ul>
+<p>If the page was moved to another space, the admins of the space it is in now manage its requests.</p>
+<p>To keep the audit trail readable, one request can be changed (due date, people, reassigning, reminding by hand) up to 30 times a day and 500 times in all. Answers are never limited.</p>
+<p>Only Confluence admins and admins of the space can delete a request. See Settings below.</p>
+<h3 id="if-the-page-is-deleted">If the page is deleted</h3>
+<p>The records outlive the page. When a page is deleted, its requests can no longer be answered or changed, but the person who sent a request and Confluence admins can still open it from <strong>Apps, ContractOak</strong> (marked <strong>Page deleted</strong>), read it, download the certificate and export the people and the audit trail. Other people, including those who signed, can no longer open it, because nobody can check any more whether they may view the page. If the page is restored, its requests work as before.</p>
+<h2 id="statuses">Statuses</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open</td>
+<td>People can still answer.</td>
+</tr>
+<tr>
+<td>Overdue</td>
+<td>Open, and the due date has passed. People can still answer.</td>
+</tr>
+<tr>
+<td>Page edited</td>
+<td>Open, but the page text changed after the request. Answering is paused until the sender decides.</td>
+</tr>
+<tr>
+<td>Completed</td>
+<td>Everyone signed or confirmed.</td>
+</tr>
+<tr>
+<td>Cancelled</td>
+<td>The sender closed it. The reason is shown.</td>
+</tr>
+<tr>
+<td>Replaced</td>
+<td>A newer request for a newer version took its place.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A signature request in which someone declined stays open and shows how many people declined, each with their reason. A decline cannot be undone, and in a sequence the signing order stops there. The usual next step is to change the page and ask everyone again for the new version, or to cancel the request.</p>
+<h2 id="certificates-and-exports">Certificates and exports</h2>
+<p>The certificate is a PDF with the document title, space, link, version, link to that version, fingerprint, who asked and when, every person with their name, answer, time in UTC and in their own time zone, the consent statement they agreed to, drawn signatures, and the full audit trail with every event. It ends with a plain statement of what the record is and is not, including how the fingerprint is computed and that attached files, pictures and included pages are not part of it.</p>
+<p>The certificate prints names and titles in Latin scripts (Vietnamese included), Greek and Cyrillic. Both typefaces are embedded in the file, Instrument Sans and Noto Sans, each under the SIL Open Font License 1.1. Characters in other scripts, such as Arabic, Hebrew, Hindi, Chinese, Japanese, Korean or Thai, and emoji, are printed as &quot;?&quot;. The certificate says so, and prints the Atlassian account id next to such a name so the line still identifies the person. The CSV exports and the screens always show the full name.</p>
+<ul>
+<li>A completed signature request gives a <strong>Certificate of signature</strong>. A completed read confirmation gives a <strong>Read confirmation record</strong>.</li>
+<li>For a request that is not complete, <strong>Download record (PDF)</strong> gives the same document marked as in progress, cancelled or replaced.</li>
+<li>If an admin turned on automatic attaching, the certificate is added to the page's attachments when the last person answers.</li>
+<li><strong>Export people (CSV)</strong> has one row per person. <strong>Export audit trail (CSV)</strong> has one row per event.</li>
+</ul>
+<h2 id="the-contractoak-page">The ContractOak page</h2>
+<p>Open <strong>Apps, ContractOak</strong>.</p>
+<ul>
+<li><strong>Waiting for you</strong>: every open request where you still have to answer. Requests where it is your turn say <strong>Sign now</strong> or <strong>Confirm now</strong>.</li>
+<li><strong>Sent by you</strong>: your requests with completion numbers.</li>
+<li><strong>All requests</strong>: for Confluence admins, every request on the site. For space admins, the requests in the spaces they administer. It shows totals, the share of requests completed, the share of people who answered, and people answered by space.</li>
+<li><strong>Policy rollouts</strong> and <strong>Recipient lists</strong>: see below.</li>
+</ul>
+<p>Each list shows the newest requests first and can be searched by title and filtered by type, status, space, requester and <strong>Overdue only</strong>. <strong>Export</strong> gives two CSV files: the requests shown, or one row for every person asked on those requests. If a list or an export does not hold everything, it says so. Select a request to open it without leaving the list.</p>
+<p>Inside a space, <strong>Signatures</strong> in the space's app list shows the requests on pages of that space that you can view.</p>
+<h2 id="policy-rollouts">Policy rollouts</h2>
+<p>A rollout sends the same read confirmation to many pages at once. Each page gets its own request, tied to its current version.</p>
+<ol>
+<li>Open <strong>Apps, ContractOak, Policy rollouts</strong> and select <strong>New rollout</strong>.</li>
+<li>Give it a title.</li>
+<li>Choose the pages: <strong>Every page under a parent page</strong> (with or without the parent itself), or <strong>Pages I choose</strong>. A rollout covers up to 60 pages.</li>
+<li>Choose who confirms: people, groups or a saved list. A group stays a group: each time the rollout runs, whoever is in it then gets asked.</li>
+<li>Set the days to answer and, if you want, <strong>Ask again</strong> every 3, 6, 12 or 24 months.</li>
+<li>Select <strong>Send</strong>.</li>
+</ol>
+<p>People are checked page by page. Someone who cannot view one of the pages is skipped for that page, and the rollout says how many were skipped.</p>
+<p>The rollout page shows, for every page, whether its request was sent and how many people confirmed. Select a page to open its request. A page that could not be sent can be retried.</p>
+<p>When a rollout repeats, the daily job sends a new round of requests for the versions that are current then, to the people who are in the groups then. A request of the round before that is still open is closed as <strong>Replaced</strong> by the new one, with its answers kept. <strong>Stop rollout</strong> ends the repeats. Requests already sent stay open. A stopped rollout can be deleted by the person who made it or a Confluence admin; its requests stay on their pages.</p>
+<p>A repeat is sent by the schedule on behalf of the person who set up the rollout, and the record says exactly that: the new requests name &quot;Scheduled repeat of (name)'s rollout&quot; as their sender, in the request, the page comment, the certificate and the audit trail. Three rules keep a repeat within what that person could do:</p>
+<ul>
+<li>Only pages that the person sent successfully before are repeated. A page that failed in an earlier round is not sent by the schedule. Retry it by hand.</li>
+<li>A page the person can no longer view is skipped, and the rollout says so.</li>
+<li>If the person is no longer an active Confluence user, nothing is sent. The rollout shows <strong>The repeat is paused</strong> with the reason until the person is active again, or until someone stops the rollout and sets up a new one.</li>
+</ul>
+<p>A large round may take more than one daily run. The rollout shows how many pages of the round are sent so far, and no page gets a round twice.</p>
+<p>Repeating a rollout needs a license. Each page in a rollout counts as one request.</p>
+<h2 id="recipient-lists">Recipient lists</h2>
+<p>A recipient list is a saved set of people and groups, for example &quot;Leadership team&quot;. Make one under <strong>Apps, ContractOak, Recipient lists</strong>, or select <strong>Save as a list</strong> in the new request form. Everyone who can send requests can use every list. You see the lists you made yourself, and, in the new request form of a page where you may send requests, the lists of other people too. Confluence admins see every list, and so does everyone where an admin lets all viewers, or groups you belong to, send requests. On the <strong>Recipient lists</strong> tab and in the rollout form, where no single page is involved, other people see the lists they made themselves. Someone who cannot send requests sees only their own lists. Only the person who made a list, or a Confluence admin, can change or delete it.</p>
+<h2 id="reminders-and-due-dates">Reminders and due dates</h2>
+<ul>
+<li>Reminders are comments on the page that mention the people who have not answered. Each new reminder replaces the reminder comment before it, so a page never fills up with reminders.</li>
+<li>Reminders go out once a day, on the schedule an admin set (every 3 days and at most 5 reminders for one request, unless changed). There can also be one reminder the day before the due date.</li>
+<li>After the due date a request shows as <strong>Overdue</strong>. People can still answer.</li>
+<li>No reminders are sent while answering is paused because the page was edited.</li>
+</ul>
+<h2 id="settings-confluence-admins">Settings (Confluence admins)</h2>
+<p>Open <strong>Settings, Apps, ContractOak settings</strong> (or <strong>Apps, Manage apps, ContractOak, Configure</strong>).</p>
+<ul>
+<li><strong>Plan and usage</strong>: the plan, requests sent this month, requests kept and answers recorded, and a list of deleted requests.</li>
+<li><strong>Who can send requests</strong>: anyone who can edit the page, anyone who can view the page, or only members of groups you choose. Space admins and Confluence admins can always send.</li>
+<li><strong>Notifications and reminders</strong>: whether new requests post a comment, whether people are reminded, days between reminders, the most reminders for one request, a reminder the day before the due date, and the default number of days until a request is due.</li>
+<li><strong>Consent statements</strong>: the sentence people agree to when signing, and the sentence they agree to when confirming a page was read. A change applies to new requests. Requests already sent keep the wording people saw.</li>
+<li><strong>Certificates</strong>: attach the certificate to the page automatically when a request is completed.</li>
+<li><strong>Data retention</strong>: keep closed requests until someone deletes them, or delete them automatically 1, 2, 3, 5, 7 or 10 years after they closed. Open requests are never deleted automatically. A certificate attached to a page stays on the page.</li>
+</ul>
+<p>To delete one request, open it from <strong>All requests</strong>, choose <strong>More actions</strong>, then <strong>Delete request</strong>, and type &quot;delete&quot;. The deletion is noted under <strong>Plan and usage</strong> in the same step in which the request becomes unreadable and unsignable for everyone. Its answers and audit trail are then removed; for a very large request the daily job finishes that within a day. Download the certificate and the CSV files first if you may need them.</p>
+<h2 id="who-can-do-what">Who can do what</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Who</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Send a request</td>
+<td>As set by the admin: people who can edit the page (default), people who can view it, or members of chosen groups. Space admins and Confluence admins always can.</td>
+</tr>
+<tr>
+<td>Be asked, and answer</td>
+<td>Only people who can view the page.</td>
+</tr>
+<tr>
+<td>See a request</td>
+<td>Anyone who can view the page. After the page is deleted: the sender and Confluence admins, read-only.</td>
+</tr>
+<tr>
+<td>See who is in a group through the recipient count</td>
+<td>People who can send a request on that page, and whoever manages the request being changed.</td>
+</tr>
+<tr>
+<td>Remind, change people or due date, cancel, copy, decide after an edit</td>
+<td>The sender, admins of the space the page is in now, Confluence admins.</td>
+</tr>
+<tr>
+<td>Delete a request</td>
+<td>Admins of the space the page is in now, Confluence admins.</td>
+</tr>
+<tr>
+<td>Delete a stopped rollout</td>
+<td>The person who made it, Confluence admins.</td>
+</tr>
+<tr>
+<td>See every request on the site</td>
+<td>Confluence admins. Space admins see their spaces.</td>
+</tr>
+<tr>
+<td>Change settings</td>
+<td>Confluence admins.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Up to 200 people on one request, and up to 25 open requests on one page.</li>
+<li>Up to 60 pages in one rollout, 100 rollouts that are not stopped, and 50 recipient lists on a site.</li>
+<li>Up to 30 changes a day and 500 in all to one request (due date, people, reassigning, reminders by hand). Answers do not count.</li>
+<li>Titles up to 120 characters, messages up to 1,000, consent statements up to 600.</li>
+<li>Lists show up to 2,000 requests. CSV exports hold up to 10,000 rows.</li>
+<li>Without a license a site can send 3 new requests a month. Copying a request and each page of a rollout count as new requests. Asking the same people again after an edit does not; adding someone new to that request afterwards does. Everything already sent stays readable, signable and exportable, and certificates can still be downloaded.</li>
+</ul>
+<h2 id="privacy">Privacy</h2>
+<p>ContractOak runs on Atlassian Forge. Requests, answers, drawn signatures, audit trails, recipient lists and settings are stored in Forge storage for your site. The app reads page titles, versions and text (to compute the fingerprint), names of users and groups, page permissions and the names of a page's attachments (to confirm a certificate is there), and it writes page comments and certificate attachments. It does not send data to any service outside Atlassian, and it sends no email.</p>
+</article></main>
+<footer>Ecom Swift LLC makes these apps and is independent of Atlassian. Jira and Confluence are trademarks of Atlassian.</footer></body></html>

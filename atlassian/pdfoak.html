@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PDFOak for Jira: user guide</title><link rel="stylesheet" href="site.css"></head>
+<body><header><strong>Ecom Swift LLC</strong><nav aria-label="Pages"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="timeoak.html">TimeOak</a><a href="taskoak.html">TaskOak</a><a href="invoiceoak.html">InvoiceOak</a><a href="pdfoak.html" aria-current="page">PDFOak</a><a href="contractoak.html">ContractOak</a></nav></header>
+<main class="toc"><nav class="contents" aria-label="On this page"><ul><li><a href="#where-to-find-it">Where to find it</a></li><li><a href="#the-editor">The editor</a></li><li><a href="#organize-and-merge">Organize and merge</a></li><li><a href="#sign-and-fill">Sign and fill</a></li><li><a href="#annotate-and-stamp">Annotate and stamp</a></li><li><a href="#redact">Redact</a></li><li><a href="#headers-footers-and-numbers">Headers, footers and numbers</a></li><li><a href="#split-and-extract">Split and extract</a></li><li><a href="#compress-and-clean">Compress and clean</a></li><li><a href="#convert">Convert</a></li><li><a href="#save">Save</a></li><li><a href="#settings-jira-admins">Settings (Jira admins)</a></li><li><a href="#limits">Limits</a></li><li><a href="#privacy">Privacy</a></li></ul></nav><article><h1 id="pdfoak-for-jira-user-guide">PDFOak for Jira: user guide</h1>
+<img class="shot" src="images/pdfoak.png" width="1840" height="900" alt="PDFOak in use">
+<p>PDFOak lets you merge, reorder, split, sign, fill, annotate, redact, compress and convert the PDF and picture attachments of a Jira work item, without downloading them first. The result is saved back to the work item as a new attachment.</p>
+<h2 id="where-to-find-it">Where to find it</h2>
+<ul>
+<li>On a work item, open the <strong>PDF tools</strong> panel. It lists the PDF, PNG and JPG attachments with their page counts, sizes and dates. Other file types are counted in one line under the list and left alone.</li>
+<li><strong>Preview</strong> shows a file page by page inside the panel. From there you can also download it or choose <strong>Edit in PDF tools</strong>.</li>
+<li><strong>Tools</strong> next to a file opens the editor on that file with the tool you pick. <strong>Open PDF tools</strong> opens the editor with nothing ticked, ready for joining several files.</li>
+<li>The same editor opens from the work item's actions menu, under <strong>PDF tools</strong>.</li>
+<li>Under <strong>Apps</strong>, <strong>PDFOak</strong> shows your recent results and the limits on your site.</li>
+</ul>
+<p>Nothing changes on the work item until you choose <strong>Save to work item</strong>. The files you start from are never changed.</p>
+<h2 id="the-editor">The editor</h2>
+<p>The tools are listed on the left, the pages are in the middle, the options for the current tool are on the right, and the file name and the save buttons are at the bottom. <strong>Undo</strong> and <strong>Redo</strong> work across all tools. <strong>Preview result</strong> builds the file exactly as it will be saved and shows it, without adding anything to the work item.</p>
+<p>You can use several tools on the same document before saving, for example reorder pages, then sign, then add page numbers.</p>
+<h2 id="organize-and-merge">Organize and merge</h2>
+<ol>
+<li>Tick the files to work on in <strong>Files on this work item</strong>. Ticking several files joins them into one PDF. The pages of each file you tick are added at the end, and you can drag them into any order. Each file gets a letter, and every page shows which file it came from.</li>
+<li>Drag pages to reorder them. Select one or more pages (Shift and click selects a run) and use <strong>Move earlier</strong>, <strong>Move later</strong>, <strong>Rotate left</strong>, <strong>Rotate right</strong>, <strong>Duplicate</strong>, <strong>Remove</strong> or <strong>Blank page</strong>.</li>
+<li><strong>Insert pages from</strong> adds the pages of another attachment after the selected page or at the end. <strong>Select pages</strong> under a ticked file selects all of its pages at once, so you can move, rotate or remove them together.</li>
+</ol>
+<p>With the keyboard: arrow keys go from page to page, Space selects, Alt and arrow keys move, R rotates, D duplicates, Delete removes.</p>
+<p>PNG and JPG attachments become pages of their own. Under <strong>Pictures as pages</strong> choose the page size (the size of the picture, A4 or Letter) and the margin.</p>
+<h2 id="sign-and-fill">Sign and fill</h2>
+<ol>
+<li>Choose <strong>Sign and fill</strong> and go to the page to sign.</li>
+<li>Under <strong>Add to the page</strong> pick <strong>Signature</strong>, <strong>Initials</strong>, <strong>Date</strong>, <strong>Text</strong> or <strong>Check mark</strong>.</li>
+<li>For a signature or initials, <strong>Draw</strong> it with the mouse or a finger, <strong>Type</strong> your name, or <strong>Upload PNG</strong>. With <strong>Keep new signatures for next time</strong> ticked, it is stored for you alone and offered next time. You can keep up to 6 and delete any of them.</li>
+<li>Choose where it goes under <strong>Where on the page</strong> and select <strong>Place on page</strong>, or click the page where it should go. Drag to move, drag the round handle to resize. With the keyboard, arrow keys move the item, Shift makes bigger steps, plus and minus resize it, and Delete removes it.</li>
+<li><strong>All pages</strong> next to a placed item copies it to every page, which is useful for initials.</li>
+</ol>
+<p>If the PDF has form fields, they appear under <strong>Form fields</strong>. Type the values there. Tick <strong>Flatten the form</strong> to make the values part of the page so nobody can change them later, or leave it off to keep the form fillable.</p>
+<p>A signature placed with PDFOak is a visible picture or typed name on the page. It is not a certificate-based digital signature and does not prove who signed. If you need that, use a signing service.</p>
+<h2 id="annotate-and-stamp">Annotate and stamp</h2>
+<p>Add a <strong>Text box</strong>, <strong>Highlight</strong>, <strong>Box</strong>, <strong>Line</strong> or <strong>Stamp</strong>. For highlights, boxes and lines you can also drag on the page to draw the area. Stamps are Approved, Reviewed, Confidential, Draft, Paid, Void or your own words, with your name and today's date if you want them.</p>
+<p>Everything you add becomes part of the page in the saved file. PDFOak never puts a mark of its own on a file.</p>
+<h2 id="redact">Redact</h2>
+<ol>
+<li>Choose <strong>Redact</strong> and drag over what must go, or select <strong>Add a box</strong> and move it into place.</li>
+<li>Check the result with <strong>Preview result</strong>.</li>
+<li>Save. A warning lists the pages that will change, and you confirm it.</li>
+</ol>
+<h3 id="what-redaction-removes">What redaction removes</h3>
+<ul>
+<li><strong>Everything on a page with a box.</strong> Each page with a box is saved as a picture of the page at 200 dots per inch, with the boxes painted into the picture. The text, pictures and drawings that made up the page are not copied into the new file, so what is under a box cannot be selected, searched, copied or uncovered. This applies to the whole page, also to the parts around the box: text on it can no longer be selected or searched.</li>
+<li><strong>Links, form fields and comments on those pages.</strong> Form values, stamps and comments are drawn into the page first, so they show in the picture and a box covers them like anything else. A comment that cannot be drawn (some sticky notes, for example) is left out, and the result tells you how many were.</li>
+<li><strong>Bookmarks that point at a redacted page.</strong> Their titles often repeat a heading from the page.</li>
+<li><strong>Document properties.</strong> Title, author, subject, keywords and the hidden description of the file are not copied. A title or author you type in <strong>Compress and clean</strong> is written to the new file.</li>
+<li><strong>Fonts and pictures a redacted page shared with other pages.</strong> Pages without a box keep their text and stay searchable, but they only keep the fonts and pictures they use themselves. When PDFOak cannot work out for certain what such a page uses, it saves that page as a picture too and tells you which pages.</li>
+</ul>
+<p>Tick <strong>Turn every page into a picture (strongest)</strong> when nothing of the original file may be carried over. Then every page becomes a picture, no bookmark is kept, and no text in the file can be selected or searched. The file gets larger.</p>
+<p>Before a redacted file is saved, PDFOak checks that no page you left out is still inside it. If that check fails, nothing is saved and you are told.</p>
+<h3 id="what-you-should-still-check">What you should still check</h3>
+<ul>
+<li><strong>The same words elsewhere.</strong> A box removes what is under it on that page. A name that repeats on another page, in a header or in a table of contents needs a box there too. Search the result for it.</li>
+<li><strong>The file name.</strong> The new file takes its name from the original. Change it at the bottom of the editor if the name gives something away.</li>
+<li><strong>The original attachment.</strong> It still holds everything. Delete it from the work item if it must not stay there. The history of the work item still shows its file name.</li>
+<li><strong>The work item itself.</strong> Comments, the description and other attachments in Jira are not touched by PDFOak.</li>
+<li><strong>The preview.</strong> Select <strong>Preview result</strong> and look at every page with a box before you save.</li>
+</ul>
+<h2 id="headers-footers-and-numbers">Headers, footers and numbers</h2>
+<p>Under <strong>Headers and numbers</strong> you can add page numbers (with a choice of format, position and size, and no number on the first page if you prefer), a header and a footer with left, center and right text, and Bates numbers with a prefix, a start number and a number of digits. In headers and footers, <code>{page}</code>, <code>{pages}</code>, <code>{date}</code>, <code>{file}</code> and <code>{key}</code> are filled in for you.</p>
+<h2 id="split-and-extract">Split and extract</h2>
+<p>Choose <strong>Split and extract</strong> and one of:</p>
+<ul>
+<li><strong>Page ranges</strong>: one file for each range, for example <code>1-3, 4, 7-</code>.</li>
+<li><strong>Every few pages</strong>: a new file after a fixed number of pages.</li>
+<li><strong>At bookmarks</strong>: a new file at each bookmark, named after the bookmark. Offered when the document has bookmarks.</li>
+<li><strong>By file size</strong>: as many pages per file as fit under a size you set. Select <strong>Measure the pages</strong> first.</li>
+<li><strong>Selected pages</strong>: one file with only the pages you select.</li>
+</ul>
+<p>The list on the right shows the files that will be made and their names. All of them are saved in one go.</p>
+<h2 id="compress-and-clean">Compress and clean</h2>
+<ul>
+<li><strong>Reduce picture size</strong> scales down the pictures in the file. Choose how much, then <strong>Check the new size</strong> to see the size before and after. If the file would not get smaller, PDFOak says so and keeps it as it is.</li>
+<li><strong>Document details</strong>: remove the title, author, software name and dates, or set a title and author.</li>
+<li><strong>Blank pages</strong>: find pages that come out white, such as the backs of scanned sheets, and remove them.</li>
+</ul>
+<h2 id="convert">Convert</h2>
+<ul>
+<li><strong>Pictures to PDF</strong>: tick PNG or JPG attachments in <strong>Organize</strong> and save.</li>
+<li><strong>Pages to pictures</strong>: turn every page or the selected pages into PNG or JPG at 96, 150 or 300 dots per inch. Save the pictures to the work item as attachments, or download them together as one zip file.</li>
+</ul>
+<h2 id="save">Save</h2>
+<ol>
+<li>Check the <strong>File name</strong> at the bottom. Your Jira admin can set how new files are named, and you can still change the name.</li>
+<li>Select <strong>Save to work item</strong>. The dialog lists the new attachments.</li>
+<li>Optionally tick <strong>Add a comment that lists the new files</strong>, and, if you are allowed to, tick the option to delete the originals after saving. Deleting asks for a confirmation, and nothing is deleted if saving fails.</li>
+<li>Select <strong>Save to work item</strong> again. Keep the browser tab open until it finishes. You can cancel while it works.</li>
+</ol>
+<p><strong>Download</strong> gives you the same result as a file on your computer instead.</p>
+<p>If Jira reports a different size for a file than the one PDFOak sent, the file is on the work item but may be damaged. PDFOak says so and lists it. Open it from the work item to check before you save again, so you do not end up with two copies.</p>
+<h2 id="settings-jira-admins">Settings (Jira admins)</h2>
+<p>Open <strong>Apps, Manage apps, PDFOak settings</strong>.</p>
+<ul>
+<li><strong>Plan and usage</strong>: whether the site is licensed, and the number of saves, files and megabytes added each month.</li>
+<li><strong>Limits</strong>: the largest file (up to 100 MB) and the most pages in one job (up to 2,000).</li>
+<li><strong>Name for new files</strong>: a pattern with the placeholders <code>{name}</code>, <code>{action}</code>, <code>{key}</code>, <code>{date}</code> and <code>{user}</code>. The default is <code>{name} ({action})</code>, for example &quot;Statement of work (signed).pdf&quot;.</li>
+<li><strong>Add a comment that lists the new files, unless the person turns it off</strong>.</li>
+<li><strong>Who may delete original files after saving</strong>: anyone who may delete that attachment in Jira, Jira admins only, or nobody.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Files up to 25 MB each, 75 MB in one job and 500 pages, unless your admin changed these. Larger files need more memory in the browser.</li>
+<li>One save can make up to 50 files. Saving also follows the attachment size limit of your Jira site.</li>
+<li>You need the Jira permission to add attachments to save to a work item. Without it you can still open, preview, edit and download.</li>
+<li>Deleting an original needs Jira's permission to delete that attachment, and your admin can turn deleting off.</li>
+<li>Password protected PDFs cannot be opened. Save a copy without the password and attach that.</li>
+<li>PDFOak does not add passwords to files, does not make certificate signatures, and does not recognize text in scans.</li>
+<li>Text you add uses the Instrument Sans typeface, which covers Latin letters. Other scripts cannot be typed into text boxes, stamps or headers yet.</li>
+<li>A form stays fillable only when the pages are saved in their original order from one file without redaction. Otherwise the form is flattened, and the save dialog tells you.</li>
+<li>Without a license a site can save 5 results to work items each month. Only saves made with PDFOak's own <strong>Save to work item</strong> button are counted, one for each save, however many files it adds. Opening, previewing, editing and downloading are always free and are never counted or blocked. A save that fails before any file reaches the work item is not counted.</li>
+<li>A header, footer or stamp with a character the typeface cannot write is refused with a message that names the character. This includes a file name used through <code>{file}</code>. A form value with such a character is not written: the field stays as it was, and you are told which one.</li>
+</ul>
+<h2 id="privacy">Privacy</h2>
+<ul>
+<li>Your files go from Jira to your browser and back to Jira. They are not sent to the app's servers or to anyone else, and the app loads nothing from outside Atlassian.</li>
+<li>The app stores the site settings, monthly counts of saves, your saved signatures and initials, and your list of recent results (file names, sizes and page counts, never file contents). While a save runs it also notes which work item the save is for. That note is removed when the save ends, or after a day if the browser was closed. Only you see your signatures and your list. <strong>Clear this list</strong> on the PDFOak page removes the list.</li>
+<li>Reading and saving attachments happens with your own Jira permissions. You cannot open a file here that you could not open in Jira.</li>
+</ul>
+</article></main>
+<footer>Ecom Swift LLC makes these apps and is independent of Atlassian. Jira and Confluence are trademarks of Atlassian.</footer></body></html>

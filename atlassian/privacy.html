@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy for the Oak apps on Atlassian Marketplace</title><link rel="stylesheet" href="site.css"></head>
+<body><header><strong>Ecom Swift LLC</strong><nav aria-label="Pages"><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="timeoak.html">TimeOak</a><a href="taskoak.html">TaskOak</a><a href="invoiceoak.html">InvoiceOak</a><a href="pdfoak.html">PDFOak</a><a href="contractoak.html">ContractOak</a></nav></header>
+<main class="toc"><nav class="contents" aria-label="On this page"><ul><li><a href="#the-short-version">The short version</a></li><li><a href="#what-each-app-stores-and-where">What each app stores, and where</a></li><li><a href="#what-we-receive">What we receive</a></li><li><a href="#how-long-data-is-kept">How long data is kept</a></li><li><a href="#your-choices-and-rights">Your choices and rights</a></li><li><a href="#security">Security</a></li><li><a href="#children">Children</a></li><li><a href="#changes">Changes</a></li><li><a href="#contact">Contact</a></li></ul></nav><article><h1 id="privacy-policy-for-the-oak-apps-on-atlassian-marketplace">Privacy Policy for the Oak apps on Atlassian Marketplace</h1>
+<p>Last updated: December 24, 2026</p>
+<p>This policy covers these apps made by Ecom Swift LLC (&quot;we&quot;, &quot;us&quot;) for Jira Cloud and Confluence Cloud:</p>
+<ul>
+<li>Time in Status, Cycle &amp; Lead Time Reports for Jira: TimeOak</li>
+<li>Checklists, Templates &amp; Definition of Done for Jira: TaskOak</li>
+<li>Invoice Generator, Billing &amp; Timesheets for Jira: InvoiceOak</li>
+<li>PDF Editor, Merge, Split &amp; Sign for Jira Attachments: PDFOak</li>
+<li>E-Signatures &amp; Read Confirmation for Confluence: ContractOak</li>
+</ul>
+<h2 id="the-short-version">The short version</h2>
+<ul>
+<li>The apps run entirely on Atlassian Forge, Atlassian's own app platform. App code, app storage and logs are hosted by Atlassian.</li>
+<li>The apps do not send your Jira or Confluence data to our servers or to any third party. We have no servers that receive it.</li>
+<li>We do not sell data, show ads, or use your content to train AI models.</li>
+<li>We, Ecom Swift LLC, cannot see the content of your site. We see only what Atlassian shows every Marketplace partner: license and billing records, and technical logs that we keep free of your content.</li>
+</ul>
+<h2 id="what-each-app-stores-and-where">What each app stores, and where</h2>
+<p>All app storage is Atlassian Forge storage in your site's Atlassian cloud. It follows Atlassian's data residency for Forge hosted storage.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>App</th>
+<th>What it reads from your site</th>
+<th>What it stores in Forge storage</th>
+<th>What it writes back to your site</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TimeOak</td>
+<td>Work items, their status and assignee history, statuses, projects, user display names. Reports are read in your browser with your own permissions. Aging alerts read work items as the app.</td>
+<td>Settings (working calendar, display choice, flow statuses, aging alert rules), the filters of saved reports with the account ID of the person who saved each one, and a short log of alert runs that holds work item keys. No work item content.</td>
+<td>Aging alerts add an internal comment or a label, and a small work item property that remembers what was already flagged.</td>
+</tr>
+<tr>
+<td>TaskOak</td>
+<td>The work item being viewed, its project, work item type and statuses, user display names, and work items matching a filter you choose for the progress views. Read with your own permissions.</td>
+<td>Checklist templates, automatic rules and when each last ran, site and project settings, and short-lived locks. No checklist content.</td>
+<td>Checklists, a summary of their progress and a history of checklist changes (who ticked what and when, by account ID) are saved on the work item itself as work item properties, so they stay in Jira. Two progress fields are updated. If you choose, an item is turned into a new work item or a person is notified through Jira.</td>
+</tr>
+<tr>
+<td>InvoiceOak</td>
+<td>Worklogs (who, when, how long, and the worklog comment), work item keys and summaries, projects, user display names, and the groups a person belongs to when access is given by group.</td>
+<td>Your business profile and logo, clients and their billing contacts, rates and roles, invoices, estimates and credit notes with their lines, payments you record, recurring invoice templates, which worklogs were invoiced or written off, numbering, the access list, and an activity log of who did what (by account ID).</td>
+<td>Nothing, unless you choose to attach an invoice PDF to a work item.</td>
+</tr>
+<tr>
+<td>PDFOak</td>
+<td>Attachments of the work item you open. Files are downloaded to your browser and processed there. They are never sent to app servers.</td>
+<td>Site settings, monthly counts of saves (number of files and total size, no names), a record of each save in progress (the work item key and a one-time code, removed when the save ends or after a day), and for each person: the signatures and initials they chose to keep (small pictures, up to six) and a list of their recent results (file names, work item keys, dates). No file contents.</td>
+<td>The files you choose to save are added to the work item as attachments. A comment listing them is added if you leave that option on. Originals are removed only if you ask and Jira allows you to delete them.</td>
+</tr>
+<tr>
+<td>ContractOak</td>
+<td>The page being signed (title, version, and the body used to compute a fingerprint), pages under a parent you choose for a rollout, spaces, user display names, groups and group members you choose, and whether each person may view the page.</td>
+<td>Signature and read confirmation requests, who signed, confirmed or declined and when, the name each signer typed, a drawn signature if they added one (stored as pen strokes), decline reasons, the page version and its SHA-256 fingerprint, the consent text shown, an audit trail, policy rollouts, saved recipient lists, settings, and a log of deleted requests.</td>
+<td>A comment on the page that mentions the people asked, reminder comments if you turn them on, and a PDF certificate attached to the page if you choose that.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Personal data in this storage is limited to Atlassian account IDs, display names, the name a signer types and the signature a signer draws in ContractOak, the signature pictures a person chooses to keep in PDFOak, and whatever your own team enters (for example client contact details in InvoiceOak, or a reason for declining in ContractOak). ContractOak admins can set how long closed requests are kept and can delete a request.</p>
+<h2 id="what-we-receive">What we receive</h2>
+<ul>
+<li><strong>License and sales records from Atlassian</strong>: site identifier, company name, technical and billing contact name and email, country, license tier and dates. Atlassian provides these to every Marketplace partner. We use them to bill through Atlassian, answer support requests and send essential product notices.</li>
+<li><strong>Support messages</strong>: what you send us when you ask for help.</li>
+<li><strong>Technical logs</strong>: Forge keeps logs of app errors in Atlassian's systems. We write logs without the content of your work items, pages, invoices or files.</li>
+</ul>
+<p>We receive no analytics from the apps. They contain no tracking scripts and load nothing from outside Atlassian.</p>
+<h2 id="how-long-data-is-kept">How long data is kept</h2>
+<ul>
+<li>App storage stays until you delete it in the app or uninstall the app. After uninstall, Atlassian deletes Forge hosted storage under its own retention rules.</li>
+<li>Data written to your site (work item properties, comments, attachments) belongs to your site and stays there until you remove it.</li>
+<li>License and support records are kept for as long as we need them for accounting, tax and legal duties.</li>
+</ul>
+<h2 id="your-choices-and-rights">Your choices and rights</h2>
+<p>Your Jira or Confluence admin controls the app and its data. You can export what the apps hold (CSV and PDF exports are built in) and delete it. To ask about personal data we hold as a controller (license and support records), write to <a href="mailto:support@ecomswiftllc.com">support@ecomswiftllc.com</a>. We answer within 30 days. Depending on where you live you may have rights of access, correction, deletion, restriction, objection and portability, and the right to complain to your data protection authority.</p>
+<p>For personal data inside your site, your organization is the controller and Atlassian hosts it. We act as a processor only to the limited extent described here. A data processing addendum is available on request.</p>
+<h2 id="security">Security</h2>
+<p>The apps use Atlassian's own sign-in and permission checks. Every action is checked against the signed-in user's permissions in Jira or Confluence. The apps request only the scopes they need, listed on each Marketplace listing. To report a security issue, write to <a href="mailto:support@ecomswiftllc.com">support@ecomswiftllc.com</a>.</p>
+<h2 id="children">Children</h2>
+<p>The apps are business tools and are not directed at children.</p>
+<h2 id="changes">Changes</h2>
+<p>We will post changes here and update the date above. For a material change we will also note it in the app's release notes.</p>
+<h2 id="contact">Contact</h2>
+<p>Ecom Swift LLC, 30 N Gould St #37906, Sheridan, WY 82801, USA. Email: <a href="mailto:support@ecomswiftllc.com">support@ecomswiftllc.com</a>.</p>
+</article></main>
+<footer>Ecom Swift LLC makes these apps and is independent of Atlassian. Jira and Confluence are trademarks of Atlassian.</footer></body></html>
