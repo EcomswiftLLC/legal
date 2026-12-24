@@ -4,81 +4,100 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Guide - RuleGate: Orders &amp;amp; Checkout</title>
-<meta name="description" content="How to install RuleGate: Orders &amp;amp; Checkout, build order, payment and delivery rules, test them and turn on the storefront helpers.">
+<title>Guide - OLE: Order Limits &amp; ETA</title>
+<meta name="description" content="How to install OLE: Order Limits &amp; ETA, set order limits, show delivery dates, turn on order tracking and test a cart.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="bar-in">
-<a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>RuleGate: Orders &amp; Checkout<small>Help center</small></a>
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>OLE: Order Limits &amp; ETA<small>Help center</small></a>
 <nav aria-label="Main"><ul><li><a href="index.html">Help center</a></li><li><a href="install-and-use-guide.html" aria-current="page">Guide</a></li><li><a href="faq.html">FAQ</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="changelog.html">Changelog</a></li></ul></nav>
 </div></header>
 <main id="main">
 
 <div class="prose">
 <p class="eyebrow">Guide</p>
-<h1>Install and use RuleGate: Orders &amp; Checkout</h1>
+<h1>Install and use OLE: Order Limits &amp; ETA</h1>
 <hr class="rule">
-<p class="lead">RuleGate: Orders &amp; Checkout adds rules to your checkout. The rules run on Shopify's servers, so they apply to every shopper and can't be skipped by changing the page.</p>
+<p class="lead">OLE: Order Limits &amp; ETA does three things: it limits what can be ordered, it shows when an order will arrive, and it lets shoppers follow their order. Limits run on Shopify's servers at checkout, so they apply to every shopper and can't be skipped by changing the page.</p>
 
 <h2 id="install">1. Install and open the app</h2>
-<p>Install RuleGate: Orders &amp; Checkout from the Shopify App Store and approve the permissions. The app opens inside your Shopify admin. Its menu has Home, Order rules, Payment rules, Delivery rules, Templates, Test a cart, Activity and Settings.</p>
-<div class="note">RuleGate: Orders &amp; Checkout works with Shopify's current checkout. If your store still uses the old <code>checkout.liquid</code> checkout, upgrade first, because Shopify Functions only run on the current checkout.</div>
+<p>Install OLE: Order Limits &amp; ETA from the Shopify App Store and approve the permissions. The app opens inside your Shopify admin. Its menu has Order limits, Delivery dates, Order tracking and Help. Home shows which of the three are on.</p>
+<div class="note">OLE: Order Limits &amp; ETA works with Shopify's current checkout. If your store still uses the old <code>checkout.liquid</code> checkout, upgrade first, because Shopify Functions only run on the current checkout.</div>
 
-<h2 id="first">2. Add your first rule</h2>
-<p>Open <strong>Templates</strong> and choose a ready-made rule such as a minimum order value, a limit per product, blocking PO boxes or hiding Cash on Delivery for big orders. It opens in the editor with sensible values. Change what you need, then save. The save bar at the top appears as soon as there is something to save.</p>
-<p>Every template says what to check before turning it on, for example the amount or the tag to use.</p>
-
-<h2 id="order">3. Order rules</h2>
-<p>Order rules stop checkout and show the shopper your message. Choose a rule type:</p>
+<h2 id="limit">2. Add an order limit</h2>
+<p>Open <strong>Order limits</strong> and press <strong>Add a limit</strong>. Pick what to set, enter a number and save.</p>
 <table>
-<tr><th>Rule type</th><th>What it checks</th></tr>
-<tr><td>Quantity of items</td><td>A minimum, a maximum, or a multiple (for case packs) for the whole cart, or for chosen products, variants, collections, tags, vendors or product types. You decide whether to add the matching products together or check each product on its own.</td></tr>
-<tr><td>Order value</td><td>A minimum or maximum subtotal, in your store currency. Shoppers see the amount in their own currency.</td></tr>
-<tr><td>Order weight</td><td>A minimum or maximum total weight in kilograms, using the weight set on each product variant in Shopify. Not available together with an address condition.</td></tr>
-<tr><td>Number of different products</td><td>A minimum or maximum number of cart lines.</td></tr>
-<tr><td>Block checkout</td><td>Stops checkout whenever the conditions are true, for example a PO box address, a blocked country or postcode, or wholesale-only products for retail customers.</td></tr>
+<tr><th>Limit</th><th>What it does</th><th>Example</th></tr>
+<tr><td>Minimum order value</td><td>The smallest order total you accept, in your store currency. It counts everything in the cart. Shoppers see the amount in their own currency.</td><td>$60 per order</td></tr>
+<tr><td>Minimum quantity</td><td>The fewest items a shopper must buy.</td><td>10 of each product</td></tr>
+<tr><td>Pack size</td><td>Items are sold in multiples.</td><td>Boxes of 6</td></tr>
+<tr><td>Maximum quantity</td><td>The most items a shopper can buy in one order.</td><td>2 per order</td></tr>
 </table>
-<h3>Conditions</h3>
-<p>Add conditions to make a rule apply only in some situations. Combine them with <em>all</em> or <em>any</em>. You can use the cart subtotal, total items, number of products, weight, whether the customer is logged in, the customer's past orders and tags, the delivery country, province, postcode, city and address line, the shopper's language, and the tags, products, variants, collections, vendors and types in the cart.</p>
-<p>Postcodes accept single codes (<code>90210</code>), numeric ranges (<code>2000-2234</code>) and prefixes (<code>SW1*</code>).</p>
-<div class="note">Conditions about the delivery address are checked once the shopper has typed their address, so a rule like "block PO boxes" appears at the delivery step of checkout.</div>
-<h3>Schedule</h3>
-<p>Start and end dates use your store's time zone. You can also limit a rule to certain days of the week.</p>
+<p>For quantity limits and pack sizes, choose which products count: all products, specific products or collections. Choose who the limit is for: everyone, customers with a tag (for example <code>wholesale</code>) or customers without a tag.</p>
+<p>The form shows a preview of what shoppers will see while you type: the bar in the cart and the message at checkout.</p>
 <h3>Messages</h3>
-<p>Write the message shoppers see. You can use <code>{min}</code>, <code>{max}</code>, <code>{step}</code>, <code>{have}</code> and <code>{product}</code>. Fill in as many of the 12 languages as you like: English, French, German, Spanish, Italian, Portuguese, Dutch, Swedish, Danish, Polish, Turkish and Japanese. A language you leave empty uses a built-in message in that language, and if the shopper's language is not one of those, English is used.</p>
+<p>The message shoppers see is written for you in 12 languages: English, French, German, Spanish, Italian, Portuguese, Dutch, Swedish, Danish, Polish, Turkish and Japanese. Press <strong>Edit</strong> on the limit to use your own words. Shoppers who use another language see English.</p>
+<h3>Where a limit applies</h3>
+<p>Checkout enforces every limit. A shopper whose cart doesn't meet a limit sees your message at checkout and can't pay until the cart is fixed. A maximum quantity also stops the shopper when they add to the cart. A minimum can't do that, because nobody can meet a minimum before they've added anything.</p>
 
-<h2 id="payment">4. Payment rules</h2>
-<p>Hide, rename or reorder payment methods by their name. For example, hide Cash on Delivery when the subtotal is above 200, rename Bank transfer to explain when the order ships, or show cards first. A hide can be limited to the express checkout buttons or to the payment list. Checkout always keeps at least one payment method.</p>
-<p>Rules are applied from top to bottom, so use the arrows on the list to put the most important rule first.</p>
+<h2 id="theme">3. Show limits before checkout</h2>
+<p>Shoppers are happier when they learn about a limit before checkout. On <strong>Order limits</strong> or <strong>Help</strong>, press <strong>Open theme editor</strong>. The switch <strong>OLE limits and dates</strong> under App embeds is already turned on for you. Press Save in the theme editor.</p>
+<ul>
+<li><strong>Product page:</strong> the quantity box starts at your minimum and moves in pack sizes, with a short note such as "Minimum 3 per order".</li>
+<li><strong>Cart and cart drawer:</strong> a progress bar shows how much is still missing, for example "Add $24.00 more to check out".</li>
+<li><strong>Checkout button:</strong> you can pause it until the limits are met. It turns grey and explains what's missing.</li>
+</ul>
+<p>On <strong>Help</strong> you choose how limits look in the cart (a progress bar, or a plain line of text) and whether the checkout button is paused. The bar uses your theme's own font and colors. OLE adds one small script to your theme and nothing else, and it makes no network requests.</p>
 
-<h2 id="delivery">5. Delivery rules</h2>
-<p>Hide, rename or reorder delivery options by name, type (shipping, pickup, local delivery, pickup point) or price. Shopify requires the cheapest shipping option to stay first, so a move that would break this is skipped. Every delivery group keeps at least one option, and carrier-calculated rates keep their carrier name when renamed.</p>
+<h2 id="dates">4. Delivery dates</h2>
+<p>Open <strong>Delivery dates</strong>.</p>
+<ol>
+<li><strong>When you ship.</strong> Choose your order-by time (orders placed later ship the next shipping day), your packing time and the days of the week you ship. Add holidays if you close on some days. Times use your store's time zone.</li>
+<li><strong>Delivery time.</strong> Enter how many business days your carrier takes. Add a row for each country or shipping option that is faster or slower, for example Express in 1 to 2 days.</li>
+<li><strong>Where to show dates.</strong> Product page, cart and checkout. Then press <strong>Turn on</strong>.</li>
+</ol>
+<p>Shoppers see a line such as "Get it Thu, Dec 31 to Wed, Jan 6", with a countdown to your order-by time, in their own language. Dates follow the shopper's country.</p>
+<p>At checkout the date is added to the shipping option's name, for example "Standard, arrives Dec 31 to Jan 6". For rates calculated live by a carrier, Shopify keeps the carrier's name in front.</p>
+<p>To choose exactly where the date sits on the product page, press <strong>Add the delivery date block</strong> on the Help page and place the <strong>OLE delivery date</strong> block in your product template.</p>
+<div class="note">The dates are estimates worked out from the times you enter. They are not a promise from your carrier.</div>
 
-<h2 id="test">6. Test a cart</h2>
-<p>The Test a cart page runs a cart you describe through your live rules: products with quantities, prices, tags and collections, the customer, the address, the language and the date. It shows the messages shoppers would see, and which payment and delivery options would be hidden or renamed. It uses the same logic as checkout and places no order.</p>
+<h2 id="tracking">5. Order tracking</h2>
+<p>Open <strong>Order tracking</strong> and press <strong>Turn on</strong>. Shopify asks you to allow the app to read an order's delivery status. Then press <strong>Open editor</strong>, go to the Order status page, add the <strong>OLE order tracking</strong> block and save.</p>
+<p>Shoppers open their order from the emails Shopify already sends them. They see when the order should arrive. Once they sign in they also see each step, from ordered to delivered, and a link to the carrier's tracking page. Signing in is Shopify's rule, so that shoppers only see their own orders.</p>
+<p>The steps and dates come from the delivery updates your carrier sends to Shopify. Some carriers send only a few. There is no limit on the number of orders. Order tracking needs Shopify's current customer accounts.</p>
 
-<h2 id="helpers">7. Storefront helpers (optional)</h2>
-<p>In <strong>Settings</strong>, choose <strong>Open theme editor</strong> and turn on <strong>Checkpoint helpers</strong> under App embeds, then save your theme. On product pages the quantity box follows your minimum, maximum and multiple rules and a short note explains them. On the cart page a notice lists what is still needed before checkout. The helper loads one small script, only on product and cart pages, and makes no network requests.</p>
-<p>It shows simple rules only (plain minimums, maximums and multiples that don't depend on the cart contents or the address). Checkout enforces all rules either way.</p>
+<h2 id="test">6. Try a test cart</h2>
+<p>On <strong>Order limits</strong>, press <strong>Try a test cart</strong>. Add products and quantities and press Run test. You see what a shopper would see at checkout. No order is placed and nothing in your store changes.</p>
 
-<h2 id="activity">8. Activity, undo, export and import</h2>
-<p>On each list you can search your rules, select several at once to pause, resume or delete them together, and add a private note to any rule. The Home page shows a <strong>Rule health</strong> panel when it finds something that can't work as intended: limits that contradict each other, a rule with no conditions that blocks every checkout, a rename hidden behind a hide, a rule whose end date has passed, or a Function close to its size limit.</p>
-<p><strong>Activity</strong> lists your last 40 changes. Undo brings back the earlier version of a rule, or a deleted rule. <strong>Settings</strong> lets you export all rules to a file and import them into another store. Imported rules are added to the existing ones.</p>
+<h2 id="more">7. More kinds of limits</h2>
+<p>At the bottom of <strong>Order limits</strong>, press <strong>See more kinds of limits</strong> for limits the simple form doesn't cover: an order weight limit, a limit on the number of different products, a maximum order value, and blocking checkout for certain addresses (for example PO boxes, a country or a postcode). These limits can have conditions, start and end dates, and days of the week.</p>
+
+<h2 id="before">8. Stores that used the app before OLE</h2>
+<p>If you installed the app when it was called RuleGate: Orders &amp; Checkout, nothing changes until you choose:</p>
+<ul>
+<li>Every rule you had keeps working at checkout exactly as before.</li>
+<li>If you have payment rules or delivery rules, their pages stay in the app's menu and you can still edit them.</li>
+<li>Your store keeps the earlier look (a short note and a plain notice). Order limits offers the new look with the progress bar when you want it.</li>
+<li>Delivery dates and order tracking start switched off.</li>
+</ul>
+
+<h2 id="copies">9. Copies and history</h2>
+<p>On <strong>Help</strong> you can download your limits to keep a copy or move them to another store, import a copy (it adds to what you already have), download a summary as a CSV file, and see recent changes with an undo for each.</p>
 
 <h2 id="limits">Good to know</h2>
 <ul>
-<li>While a shopper is only adding to the cart, only a maximum quantity can stop them. Minimums, multiples, order value and blocking rules apply at checkout, because a shopper can't meet a minimum before they've added anything.</li>
-<li>Shopify lets a checkout Function read about 10 KB of rules. The Space used bar on each list shows how much you have used. Short messages and fewer languages leave more room.</li>
+<li>Limits are per order. A shopper who places a second order starts again.</li>
+<li>Shopify gives a checkout Function a fixed amount of work per cart. On very large carts (more than about 100 different products) Shopify may not finish the check, and checkout then continues without it.</li>
 <li>If a checkout Function ever fails to run, checkout is not blocked.</li>
-<li>Rules created by RuleGate: Orders &amp; Checkout are stored in your own store as app data and are removed when you uninstall the app.</li>
+<li>Your limits and settings are stored in your own store as app data and are removed when you uninstall the app.</li>
 </ul>
 </div>
 
 </main>
 <footer class="site"><div class="in">
-<p>RuleGate: Orders &amp; Checkout is made by Ecom Swift LLC.<br>Support: <a href="mailto:support@ecomswiftllc.com">support@ecomswiftllc.com</a></p>
+<p>OLE: Order Limits &amp; ETA is made by Ecom Swift LLC.<br>Support: <a href="mailto:support@ecomswiftllc.com">support@ecomswiftllc.com</a></p>
 <ul aria-label="Footer"><li><a href="install-and-use-guide.html">Guide</a></li><li><a href="faq.html">FAQ</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="changelog.html">Changelog</a></li></ul>
 </div></footer>
 </body>

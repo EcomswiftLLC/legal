@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Questions and answers - RuleGate: Orders &amp;amp; Checkout</title>
-<meta name="description" content="Answers about RuleGate: Orders &amp;amp; Checkout: plans, messages, minimum orders, payment and delivery rules, privacy and uninstalling.">
+<title>Questions and answers - OLE: Order Limits &amp; ETA</title>
+<meta name="description" content="Answers about OLE: Order Limits &amp; ETA: price, minimum orders, delivery dates, order tracking, privacy and uninstalling.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="bar-in">
-<a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>RuleGate: Orders &amp; Checkout<small>Help center</small></a>
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>OLE: Order Limits &amp; ETA<small>Help center</small></a>
 <nav aria-label="Main"><ul><li><a href="index.html">Help center</a></li><li><a href="install-and-use-guide.html">Guide</a></li><li><a href="faq.html" aria-current="page">FAQ</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="changelog.html">Changelog</a></li></ul></nav>
 </div></header>
 <main id="main">
@@ -20,25 +20,28 @@
 <p class="eyebrow">FAQ</p>
 <h1>Questions and answers</h1>
 <hr class="rule">
-<details><summary>Is RuleGate: Orders &amp;amp; Checkout really free?</summary><p>Yes. There are no plans, no limits on the number of rules from us and no setup fee.</p></details>
-<details><summary>Which Shopify plans work?</summary><p>Order rules, payment rules and delivery rules run as Shopify Functions on Shopify&#x27;s current checkout. If your store still uses the old checkout.liquid checkout, you need to upgrade first.</p></details>
-<details><summary>A rule doesn&#x27;t seem to apply. What should I check?</summary><p>Open Test a cart and describe the cart. Check the rule is Active, that its dates and weekdays include today, and that its conditions are true. Address conditions only apply once the shopper has entered an address. Then check the rule&#x27;s Space used bar isn&#x27;t full: a rule that can&#x27;t be saved is never half-applied.</p></details>
-<details><summary>Why can a shopper add one item below my minimum order value?</summary><p>A minimum can&#x27;t be met before the shopper has added anything, so minimums, multiples and order value are checked at checkout. Only maximum quantities stop a shopper in the cart.</p></details>
-<details><summary>Where do shoppers see my message?</summary><p>At the top of checkout, above the contact section, in the shopper&#x27;s language when you filled it in. Shoppers can&#x27;t continue until the cart or address meets the rules.</p></details>
-<details><summary>Can I use different messages for different languages?</summary><p>Yes, in the rule editor under Message shoppers see. Twelve languages are supported. A language you leave empty falls back to a built-in message, then to English.</p></details>
-<details><summary>What does &#x27;Add them up&#x27; versus &#x27;Check each product&#x27; mean?</summary><p>For a quantity rule on several products, add them up means the total across all matching products must meet the limit. Check each product means every matching product is checked on its own.</p></details>
-<details><summary>Can I hide a payment method for one country?</summary><p>Yes. Create a payment rule that hides the method, and add a condition for the delivery country. Country conditions apply once the shopper has entered their address.</p></details>
-<details><summary>Why is a delivery move skipped?</summary><p>Shopify requires the cheapest shipping option to stay first. A rule that would put a more expensive shipping option in front of it is skipped. Pickup options can go first.</p></details>
-<details><summary>Does RuleGate: Orders &amp;amp; Checkout change my theme?</summary><p>Only if you turn on the optional storefront helpers app embed. It&#x27;s a theme app extension, so nothing is written into your theme files, and turning it off removes it completely.</p></details>
-<details><summary>What happens to my rules if I uninstall?</summary><p>The rules are stored in your own store as app data and are removed with the app. Export your rules from Settings first if you want to keep a copy.</p></details>
-<details><summary>Does RuleGate: Orders &amp;amp; Checkout see my customers&#x27; data?</summary><p>Only what Shopify gives a checkout Function while it runs, for example the cart, the customer&#x27;s tags and number of orders, and the delivery address. This happens inside Shopify and nothing is sent to us. See the privacy policy.</p></details>
+<details><summary>Is OLE: Order Limits &amp; ETA really free?</summary><p>Yes. Every feature is included. There are no paid plans, no setup fee and no limit on orders.</p></details>
+<details><summary>Is this the same app as RuleGate: Orders &amp; Checkout?</summary><p>Yes. It has a new name and new features. Stores that used it before keep every rule they had, including payment and delivery rules, and nothing changes on their storefront until they choose the new look.</p></details>
+<details><summary>Which stores can use it?</summary><p>Order limits and delivery dates at checkout run as Shopify Functions on Shopify's current checkout. If your store still uses the old checkout.liquid checkout, upgrade first. Order tracking needs Shopify's current customer accounts.</p></details>
+<details><summary>A limit doesn&#x27;t seem to apply. What should I check?</summary><p>Open Order limits and check the limit is on. Then press Try a test cart and describe the cart. Check which products and which customers the limit is for. A limit for customers with a tag only applies once the shopper is signed in.</p></details>
+<details><summary>Why can a shopper add one item below my minimum?</summary><p>A minimum can't be met before the shopper has added anything, so minimums and pack sizes are checked at checkout. The cart shows a progress bar so shoppers know what is missing. Only a maximum quantity stops a shopper while they add to the cart.</p></details>
+<details><summary>Where do shoppers see my limit?</summary><p>At checkout, at the top of the page, in the shopper's language. With OLE turned on in your theme they also see it on the product page and as a progress bar in the cart.</p></details>
+<details><summary>Can I change the message?</summary><p>Yes. Open the limit and press Edit next to Message to shoppers. Twelve languages are supported. A language you leave empty uses the built-in message.</p></details>
+<details><summary>Can one person get round a maximum by ordering twice?</summary><p>Yes. Limits apply to each order. The app doesn't read a customer's earlier orders.</p></details>
+<details><summary>How are delivery dates worked out?</summary><p>From what you enter on the Delivery dates page: your order-by time, packing time, the days you ship, your holidays and how many business days your carrier takes. They are estimates, shown in the shopper's language and for the shopper's country.</p></details>
+<details><summary>Why does my shipping option have a date in its name at checkout?</summary><p>Shopify lets an app rename a shipping option but not add a separate line, so the date is added to the name, for example Standard, arrives Dec 31 to Jan 6. You can switch off dates at checkout on the Delivery dates page and keep them on the product page and in the cart.</p></details>
+<details><summary>Why does order tracking ask shoppers to sign in?</summary><p>Shopify only shows an order's delivery steps to the signed-in customer, so shoppers can only see their own orders. Before they sign in, the block shows when the order should arrive and a Sign in button.</p></details>
+<details><summary>Why does tracking show only a few steps?</summary><p>The steps come from the delivery updates your carrier sends to Shopify. Some carriers send every scan and some send only one or two. When a carrier sends none, shoppers see the estimated arrival and a link to the carrier's tracking page.</p></details>
+<details><summary>Does OLE: Order Limits &amp; ETA change my theme?</summary><p>Only if you turn on the OLE limits and dates switch under App embeds. It is a theme app extension, so nothing is written into your theme files, and turning it off removes it completely.</p></details>
+<details><summary>What happens to my limits if I uninstall?</summary><p>They are stored in your own store as app data and are removed with the app. Download a copy from the Help page first if you want to keep them.</p></details>
+<details><summary>Does OLE: Order Limits &amp; ETA see my customers&#x27; data?</summary><p>Only what Shopify gives it while it runs: the cart, the customer's tags and the delivery country at checkout, and the delivery status of the order a shopper is looking at when order tracking is on. This happens inside Shopify or in the shopper's own browser. Nothing is sent to us or stored. See the privacy policy.</p></details>
 <details><summary>How do I get help?</summary><p>Write to support@ecomswiftllc.com with your store address and what you saw. We reply within one business day, Monday to Friday.</p></details>
 <p>Still stuck? Write to <a href="mailto:support@ecomswiftllc.com">support@ecomswiftllc.com</a>.</p>
 </div>
 
 </main>
 <footer class="site"><div class="in">
-<p>RuleGate: Orders &amp; Checkout is made by Ecom Swift LLC.<br>Support: <a href="mailto:support@ecomswiftllc.com">support@ecomswiftllc.com</a></p>
+<p>OLE: Order Limits &amp; ETA is made by Ecom Swift LLC.<br>Support: <a href="mailto:support@ecomswiftllc.com">support@ecomswiftllc.com</a></p>
 <ul aria-label="Footer"><li><a href="install-and-use-guide.html">Guide</a></li><li><a href="faq.html">FAQ</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="changelog.html">Changelog</a></li></ul>
 </div></footer>
 </body>
