@@ -5,11 +5,12 @@
 <img class="shot" src="images/invoiceoak.png" width="1840" height="900" alt="InvoiceOak in use">
 <p>InvoiceOak turns the time your team logs in Jira into invoices. It prices worklogs at your rates, builds the invoice, produces the PDF and keeps track of what is unbilled, owed, overdue and paid.</p>
 <p>InvoiceOak does not email invoices and does not take payments. You download the PDF (or attach it to a work item), send it your usual way, and record the payment when it arrives. InvoiceOak applies the tax rates you enter and does not give tax advice.</p>
+<p>Jira used to call spaces &quot;projects&quot;, and JQL still does: a filter is written <code>project = WEB</code>.</p>
 <h2 id="set-up-about-ten-minutes">Set up (about ten minutes)</h2>
 <p>Open <strong>Apps</strong> and choose <strong>InvoiceOak</strong>. The overview lists three steps until they are done.</p>
 <ol>
-<li><strong>Business details.</strong> Settings, Business: your name, address, email, phone, website and up to four tax IDs. Choose the default currency (USD unless you change it) and the business time zone, which decides the day a worklog or a due date falls on. Upload a logo (PNG or JPG; a large image is scaled down to fit).</li>
-<li><strong>A client.</strong> Clients, Add a client: billing details, currency, payment terms, and the Jira projects whose time this client pays for. A project belongs to one client. The currency of a client cannot change once the client has invoices, estimates, rates or recurring templates, because their prices are in that currency. Remove the rates and templates first, or add a second client for the other currency.</li>
+<li><strong>Business details.</strong> Settings, Business: your name, address, email, phone, website and up to four tax IDs. Choose the default currency (USD unless you change it) and the business time zone, which decides the day a worklog or a due date falls on (InvoiceOak suggests your own when you set it up). Upload a logo (PNG or JPG; a large image is scaled down to fit).</li>
+<li><strong>A client.</strong> Clients, Add a client: billing details, currency, payment terms, and the Jira spaces whose time this client pays for. A space belongs to one client. The currency of a client cannot change once the client has invoices, estimates, rates or recurring templates, because their prices are in that currency. Remove the rates and templates first, or add a second client for the other currency.</li>
 <li><strong>A rate.</strong> Settings, Rates and roles for default rates, or the client page for rates of that client.</li>
 </ol>
 <h2 id="rates-and-rounding">Rates and rounding</h2>
@@ -18,7 +19,7 @@
 <li>a rate for the person on the client</li>
 <li>a rate for the person's role on the client</li>
 <li>the rate of the person's role in Settings</li>
-<li>a rate for the project</li>
+<li>a rate for the Jira space</li>
 <li>the client's default rate</li>
 <li>the default rate in Settings</li>
 </ol>
@@ -27,12 +28,12 @@
 <p>Roles (Settings, Rates and roles) group people who are billed at the same rate, for example Engineer or Designer. A person has one role.</p>
 <p>Time rounding is set in Settings, Defaults, and can be different per client: none, to the nearest 6 or 15 minutes, or up to the next 6, 15 or 30 minutes. Each worklog is rounded before it is priced. Screens show both the hours logged and the hours billed.</p>
 <h2 id="unbilled-time">Unbilled time</h2>
-<p><strong>Unbilled time</strong> reads worklogs from Jira for the projects linked to your clients. You see time on work items you are allowed to see in Jira.</p>
+<p><strong>Unbilled time</strong> reads worklogs from Jira for the Jira spaces linked to your clients. You see time on work items you are allowed to see in Jira.</p>
 <ul>
-<li>Choose a period, client, project and person, or search by work item or note.</li>
-<li>Group by project and work item, by person and work item, by work item, or by week and person. Totals show at every level: client, group and worklog.</li>
+<li>Choose a period, client, space and person, or search by work item or note.</li>
+<li>Group by space and work item, by person and work item, by work item, or by week and person. Totals show at every level: client, group and worklog.</li>
 <li>The status buttons show <strong>Unbilled</strong>, <strong>On a draft</strong>, <strong>Billed</strong>, <strong>Not billable</strong> and <strong>Written off</strong>, each with its count.</li>
-<li>Tick a client, a project, a work item or single worklogs. The bar at the bottom shows what is selected.</li>
+<li>Tick a client, a Jira space, a work item or single worklogs. The bar at the bottom shows what is selected.</li>
 <li><strong>Mark not billable</strong> takes internal time out of billing. <strong>Write off</strong> (approvers) records billable time that will not be invoiced, with a reason. <strong>Make billable again</strong> undoes either. Only an approver can change time that is written off: make it billable again, mark it not billable, or put it on an invoice.</li>
 <li>The <strong>Value</strong> of unbilled time is what a draft of exactly that time would come to with the grouping you chose, before invoice discounts and tax. Time on a draft or an invoice shows the amount of its line on that document, so the figures here match the invoice.</li>
 <li><strong>Export CSV</strong> saves the time shown.</li>
@@ -88,7 +89,7 @@
 </tr>
 <tr>
 <td>Partially paid</td>
-<td>Payments cover part of the total.</td>
+<td>Payments cover part of the total. An invoice with only a credit note stays Finalized or Sent, with a lower balance.</td>
 </tr>
 <tr>
 <td>Paid</td>
@@ -171,7 +172,7 @@
 <h2 id="other-places-in-jira">Other places in Jira</h2>
 <ul>
 <li><strong>Billing panel on a work item</strong>: billed, unbilled, not billable and written off time and value, and the invoices the work item is on.</li>
-<li><strong>Billing page in a project</strong>: the project's client, its invoices and its time.</li>
+<li><strong>Billing page in a Jira space</strong>: the space's client, its invoices and its time.</li>
 <li><strong>Dashboard gadget</strong>: unbilled value and overdue invoices, for all clients or one.</li>
 </ul>
 <h2 id="who-can-see-what">Who can see what</h2>
@@ -230,7 +231,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Everyone else sees no amounts anywhere: not in the app, on work items, on project pages or on dashboards.</p>
+<p>Everyone else sees no amounts anywhere: not in the app, on work items, on Jira space pages or on dashboards.</p>
 <p>When two people change the same draft, client, template or settings tab, the second save is refused with a message instead of silently undoing the first. Reload the page to see the other person's change, then make yours again. Different settings tabs never clash.</p>
 <h2 id="without-a-license">Without a license</h2>
 <p>You can finalize 3 invoices a month. The Finalize dialog shows how many are left, and says so when they are used up. Drafts, estimates, credit notes, payments, reading, PDF download and every export keep working, so nothing you made is ever locked away. Recurring drafts are made by hand, with <strong>Create draft</strong>, and not by the daily check.</p>

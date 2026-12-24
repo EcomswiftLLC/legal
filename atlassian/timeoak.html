@@ -3,11 +3,12 @@
 <body><header><strong>Ecom Swift LLC</strong><nav aria-label="Pages"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="timeoak.html" aria-current="page">TimeOak</a><a href="taskoak.html">TaskOak</a><a href="invoiceoak.html">InvoiceOak</a><a href="pdfoak.html">PDFOak</a><a href="contractoak.html">ContractOak</a></nav></header>
 <main class="toc"><nav class="contents" aria-label="On this page"><ul><li><a href="#run-a-report">Run a report</a></li><li><a href="#save-a-report">Save a report</a></li><li><a href="#export">Export</a></li><li><a href="#what-the-numbers-mean">What the numbers mean</a></li><li><a href="#settings-jira-admins">Settings (Jira admins)</a></li><li><a href="#on-a-work-item">On a work item</a></li><li><a href="#dashboard-gadget">Dashboard gadget</a></li><li><a href="#aging-alerts">Aging alerts</a></li><li><a href="#limits">Limits</a></li><li><a href="#privacy">Privacy</a></li></ul></nav><article><h1 id="timeoak-for-jira-user-guide">TimeOak for Jira: user guide</h1>
 <img class="shot" src="images/timeoak.png" width="1840" height="900" alt="TimeOak in use">
-<p>TimeOak shows how long work items spend in each status, and your cycle and lead times, for any project or filter.</p>
+<p>TimeOak shows how long work items spend in each status, and your cycle and lead times, for any Jira space or filter.</p>
+<p>Jira used to call spaces &quot;projects&quot;, and JQL still does: a filter is written <code>project = WEB</code>.</p>
 <h2 id="run-a-report">Run a report</h2>
 <ol>
-<li>In Jira, open <strong>Apps</strong> and choose <strong>TimeOak</strong>. Inside a project you can also open <strong>Time in status</strong> from the project's app list.</li>
-<li>Choose a project, or leave it empty for every project you can see, and choose a period.</li>
+<li>In Jira, open <strong>Apps</strong> and choose <strong>TimeOak</strong>. Inside a space you can also open <strong>Time in status</strong> from the space's app list.</li>
+<li>Choose a space, or leave it empty for every space you can see, and choose a period.</li>
 <li>Select <strong>Run report</strong>.</li>
 </ol>
 <p>To report on anything else, turn on <strong>Use a JQL filter</strong> and type any JQL, for example <code>project = WEB AND type = Bug AND resolved &gt;= -30d</code>.</p>
@@ -42,7 +43,7 @@
 </tr>
 <tr>
 <td>Compare</td>
-<td>Cycle time, lead time, waiting time and returned work by work item type, priority, project, assignee or label.</td>
+<td>Cycle time, lead time, waiting time and returned work by work item type, priority, space, assignee or label.</td>
 </tr>
 <tr>
 <td>People</td>
@@ -71,7 +72,7 @@
 <li>Time after a work item is done is not counted as waiting time.</li>
 </ul>
 <h2 id="settings-jira-admins">Settings (Jira admins)</h2>
-<p>Open <strong>Apps, Manage apps, TimeOak settings</strong>.</p>
+<p>As a Jira admin, open <strong>Jira settings (the gear), Marketplace apps, TimeOak settings</strong>.</p>
 <ul>
 <li><strong>Working time</strong>: choose <strong>Working hours only</strong>, then set the time zone, working days, start and end of the day, and holidays. Every report, gadget and alert then counts only that time. Daylight saving changes are handled.</li>
 <li><strong>How durations are shown</strong>: working days and hours, or hours only.</li>
@@ -83,12 +84,12 @@
 <h2 id="dashboard-gadget">Dashboard gadget</h2>
 <p>On a dashboard choose <strong>Add gadget</strong> and find <strong>Time in status (TimeOak)</strong>. Enter a JQL filter and pick what to show: time in each status, the weekly trend, or aging work in progress.</p>
 <h2 id="aging-alerts">Aging alerts</h2>
-<p>In <strong>TimeOak settings</strong>, add an alert: choose a status and a limit in hours, and whether TimeOak should comment and mention the assignee, or add a label. You can narrow an alert with JQL. If several statuses share a name (team-managed projects each have their own), the project name is shown beside each one.</p>
+<p>In <strong>TimeOak settings</strong>, add an alert: choose a status and a limit in hours, and whether TimeOak should comment and mention the assignee, or add a label. You can narrow an alert with JQL. If several statuses share a name (team-managed spaces each have their own), the space name is shown beside each one.</p>
 <p><strong>Test alert</strong> shows which work items are over the limit right now. A test changes nothing in Jira.</p>
 <p>Once a day TimeOak checks for work items over the limit. Each stay in a status is flagged once, and flagged again only if the work item leaves the status and comes back. <strong>Recent alert runs</strong> lists what the last runs checked and flagged.</p>
 <p>How alerts behave:</p>
 <ul>
-<li>Comments are added as internal notes, so customers of a service project are not emailed.</li>
+<li>Comments are added as internal notes, so customers of a service space are not emailed.</li>
 <li>An unassigned work item gets the comment without a mention.</li>
 <li>If Jira cannot return the status history during a run, the alert flags nothing in that run and the run history says so. It never guesses.</li>
 <li>One alert reads up to 5,000 work items a day and comments on or labels up to 200 a day. The rest follow in the next run, and the run history says when a run stopped early.</li>

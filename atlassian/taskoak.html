@@ -1,22 +1,23 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TaskOak for Jira: user guide</title><link rel="stylesheet" href="site.css"></head>
 <body><header><strong>Ecom Swift LLC</strong><nav aria-label="Pages"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="timeoak.html">TimeOak</a><a href="taskoak.html" aria-current="page">TaskOak</a><a href="invoiceoak.html">InvoiceOak</a><a href="pdfoak.html">PDFOak</a><a href="contractoak.html">ContractOak</a></nav></header>
-<main class="toc"><nav class="contents" aria-label="On this page"><ul><li><a href="#work-with-a-checklist">Work with a checklist</a></li><li><a href="#templates">Templates</a></li><li><a href="#automatic-rules">Automatic rules</a></li><li><a href="#definition-of-done-in-a-workflow">Definition of Done in a workflow</a></li><li><a href="#search-with-jql">Search with JQL</a></li><li><a href="#progress-in-lists-and-on-boards">Progress in lists and on boards</a></li><li><a href="#project-page-and-my-items">Project page and My items</a></li><li><a href="#dashboard-gadget">Dashboard gadget</a></li><li><a href="#settings">Settings</a></li><li><a href="#limits">Limits</a></li><li><a href="#privacy">Privacy</a></li></ul></nav><article><h1 id="taskoak-for-jira-user-guide">TaskOak for Jira: user guide</h1>
+<main class="toc"><nav class="contents" aria-label="On this page"><ul><li><a href="#work-with-a-checklist">Work with a checklist</a></li><li><a href="#templates">Templates</a></li><li><a href="#automatic-rules">Automatic rules</a></li><li><a href="#definition-of-done-in-a-workflow">Definition of Done in a workflow</a></li><li><a href="#search-with-jql">Search with JQL</a></li><li><a href="#progress-in-lists-and-on-boards">Progress in lists and on boards</a></li><li><a href="#space-page-and-my-items">Space page and My items</a></li><li><a href="#dashboard-gadget">Dashboard gadget</a></li><li><a href="#settings">Settings</a></li><li><a href="#limits">Limits</a></li><li><a href="#privacy">Privacy</a></li></ul></nav><article><h1 id="taskoak-for-jira-user-guide">TaskOak for Jira: user guide</h1>
 <img class="shot" src="images/taskoak.png" width="1840" height="900" alt="TaskOak in use">
 <p>TaskOak adds checklists to Jira work items and lets a team enforce its Definition of Done.
 Checklists are stored on the work item itself, so they stay in Jira and can be searched with JQL.</p>
+<p>Jira used to call spaces &quot;projects&quot;, and JQL still does: a filter is written <code>project = WEB</code>.</p>
 <p>Where to find it:</p>
 <ul>
 <li>On a work item: the <strong>Checklists</strong> panel. Open the apps button under the summary and choose Checklists. The same checklists are also in the details column on the right, with a small count such as 4/9.</li>
-<li>In a project: <strong>Checklists</strong> in the project's app list (progress and &quot;My items&quot;).</li>
-<li>In the Apps menu: <strong>My checklist items</strong>, across all projects.</li>
+<li>In a Jira space: <strong>Checklists</strong> in the space's app list (progress and &quot;My items&quot;).</li>
+<li>In the Apps menu: <strong>My checklist items</strong>, across all spaces.</li>
 <li>On a dashboard: the gadget <strong>Checklist progress (TaskOak)</strong>.</li>
-<li>Project settings, Apps, <strong>Checklists</strong>: automatic rules, project templates, project settings.</li>
-<li>Jira settings, Apps, <strong>TaskOak checklists</strong>: site templates, settings, usage and limits (Jira admins).</li>
+<li>Space settings, Apps, <strong>Checklists</strong>: automatic rules, space templates, space settings.</li>
+<li>Jira settings (the gear), Marketplace apps, <strong>TaskOak settings</strong>: site templates, settings, usage and limits (Jira admins).</li>
 </ul>
-<p>To change a checklist you need the &quot;Edit work items&quot; permission in the project. Everyone who can see the work item can read its checklists.</p>
+<p>To change a checklist you need the &quot;Edit work items&quot; permission in the space. Everyone who can see the work item can read its checklists.</p>
 <h2 id="work-with-a-checklist">Work with a checklist</h2>
-<p><strong>Add items.</strong> Type in &quot;Add an item&quot; and press Enter. The first item on a work item creates a checklist called &quot;Checklist&quot; (a Jira admin or project admin can change that name).</p>
+<p><strong>Add items.</strong> Type in &quot;Add an item&quot; and press Enter. The first item on a work item creates a checklist called &quot;Checklist&quot; (a Jira admin or space admin can change that name).</p>
 <p><strong>Add many lines at once.</strong> Paste several lines into the add box. Each line becomes an item.</p>
 <div class="table" tabindex="0" role="region" aria-label="Table"><table>
 <thead>
@@ -57,15 +58,15 @@ Checklists are stored on the work item itself, so they stay in Jira and can be s
 </ul>
 <p><strong>Several checklists.</strong> &quot;Add checklist&quot; adds an empty checklist, one from a template, or a copy from another work item. Each checklist has its own name, progress and menu: tick all, reset all, rename, add items from a template, save as a template, export, move up or down, delete.</p>
 <p><strong>Hide finished.</strong> The switch at the top hides done and skipped items for you.</p>
-<p><strong>Turn an item into a work item.</strong> In the item's menu choose &quot;Turn into a work item&quot;, pick a subtask or another work type, and create it. The new work item gets the item's text, note, assignee and due date, and the checklist item links to it. If the project does not accept a due date or an assignee when a work item of that type is created, TaskOak creates it without that field and tells you which one was left out.</p>
+<p><strong>Turn an item into a work item.</strong> In the item's menu choose &quot;Turn into a work item&quot;, pick a subtask or another work type, and create it. The new work item gets the item's text, note, assignee and due date, and the checklist item links to it. If the space does not accept a due date or an assignee when a work item of that type is created, TaskOak creates it without that field and tells you which one was left out.</p>
 <p><strong>Export.</strong> &quot;More&quot;, then &quot;Export all as text or Markdown&quot;, or &quot;Export as text or Markdown&quot; in a checklist's menu. Copy the text or download a file. The text format can be pasted back into TaskOak.</p>
 <p><strong>Activity.</strong> &quot;More&quot;, then &quot;Activity&quot; shows who changed what. The most recent 150 changes of a work item are kept.</p>
 <p><strong>Two people at once.</strong> Changes show at once on your screen and are saved in the background. If someone else changed the same work item, both sets of changes are kept. If the item you changed was deleted in the meantime, TaskOak tells you and keeps your other changes. Only one save runs for a work item at a time. When yours has to wait too long you see &quot;Someone else is saving this work item right now&quot;: your change stays on screen and is sent again by itself, or when you select &quot;Try again&quot;.</p>
 <h2 id="templates">Templates</h2>
 <p>A template is a named list of items that can be added to any work item.</p>
 <ul>
-<li>Site templates (Jira settings, Apps, TaskOak checklists) can be used in every project, or only in the projects you choose.</li>
-<li>Project templates (Project settings, Apps, Checklists, Templates) belong to one project. A project can also hide site templates it does not need.</li>
+<li>Site templates (Jira settings, Marketplace apps, TaskOak settings) can be used in every space, or only in the spaces you choose.</li>
+<li>Space templates (Space settings, Apps, Checklists, Templates) belong to one space. A space can also hide site templates it does not need.</li>
 </ul>
 <p>Create or edit a template by typing one line for each item. A preview shows the result as you type.</p>
 <div class="table" tabindex="0" role="region" aria-label="Table"><table>
@@ -100,9 +101,9 @@ Checklists are stored on the work item itself, so they stay in Jira and can be s
 </table></div>
 <p>Other actions: duplicate, reorder (the order here is the order people see when they pick a template), delete, export all as text, and import. In the import text a line that starts with <code>===</code> names a template, a line starting with <code>&gt;</code> under it is its description, then one item on each line. Text without a <code>===</code> line becomes one template.</p>
 <p>On a work item, a template can be added as a new checklist, or its items can be added to a checklist you already have (&quot;Add items from a template&quot;). &quot;Save as a template&quot; in a checklist's menu turns a checklist into a template.</p>
-<p>Who may change templates: Jira admins change site templates. Project admins change their project's templates and rules, unless a Jira admin has switched that off in the settings.</p>
+<p>Who may change templates: Jira admins change site templates. Space admins change their space's templates and rules, unless a Jira admin has switched that off in the settings.</p>
 <h2 id="automatic-rules">Automatic rules</h2>
-<p>Project settings, Apps, Checklists, Automatic rules. A rule adds a template to a work item by itself:</p>
+<p>Space settings, Apps, Checklists, Automatic rules. A rule adds a template to a work item by itself:</p>
 <ul>
 <li>when a work item is <strong>created</strong>, for one work type or for all, or</li>
 <li>when a work item <strong>moves to a status</strong> you choose. For this kind you can also choose that the checklist is unticked each time the work item comes back to that status, which suits a release or review checklist.</li>
@@ -121,30 +122,40 @@ Checklists are stored on the work item itself, so they stay in Jira and can be s
 <tbody>
 <tr>
 <td>TaskOak: mandatory checklist items are done</td>
-<td>Validator, condition</td>
+<td>Validate details</td>
 <td>Stops the move while a mandatory item is open. Work items without a checklist pass.</td>
 </tr>
 <tr>
 <td>TaskOak: all checklist items are done</td>
-<td>Validator, condition</td>
+<td>Validate details</td>
 <td>Stops the move while any item is open. Skipped items count as finished. Work items without a checklist pass.</td>
 </tr>
 <tr>
 <td>TaskOak: has a checklist and it is complete</td>
-<td>Validator</td>
+<td>Validate details</td>
 <td>Stops the move unless there is at least one checklist and every item is done.</td>
+</tr>
+<tr>
+<td>TaskOak: hide until mandatory items are done</td>
+<td>Restrict transition</td>
+<td>Hides the move while a mandatory item is open. Work items without a checklist pass.</td>
+</tr>
+<tr>
+<td>TaskOak: hide until all items are done</td>
+<td>Restrict transition</td>
+<td>Hides the move while any item is open. Work items without a checklist pass.</td>
 </tr>
 </tbody>
 </table></div>
-<p>To add one (a Jira admin, or a project admin of a team-managed project):</p>
+<p>To add one (a Jira admin, or a space admin of a team-managed space):</p>
 <ol>
-<li>Open Jira settings, then Work items, then Workflows, and edit the workflow. For a team-managed project open Project settings, then Work types, choose a work type and select Edit workflow.</li>
+<li>Open Jira settings, then Work items, then Workflows, and edit the workflow. For a team-managed space open Space settings, then Work types, choose a work type and select Edit workflow.</li>
 <li>Select the transition that should be guarded, for example the one into Done.</li>
-<li>Select Rules and add a rule. Under validators (or under restrictions for a condition) choose one of the TaskOak rules.</li>
-<li>Save the rule and publish the workflow.</li>
+<li>Select <strong>Add rule</strong>, choose TaskOak under <strong>Marketplace rules</strong>, and pick one of the rules above.</li>
+<li>Select <strong>Add</strong>, then <strong>Update workflow</strong>.</li>
 </ol>
-<p>A validator lets people start the move and shows a message that says what is still open. A condition hides the transition until the checklist is ready. For a Definition of Done a validator is usually the better choice, because people can see why they are stopped.</p>
-<p>The rules look at all checklists of the work item together. To let people mark a mandatory item as not applicable, a Jira admin turns on &quot;Mandatory items can be skipped&quot; in the TaskOak settings. A skipped item then no longer blocks the move.</p>
+<p>The first three rules let people start the move and show a message that says what to finish. The last two hide the move until the checklist is ready. For a Definition of Done one of the first three is usually the better choice, because people can see why they are stopped.</p>
+<p>The rules look at all checklists of the work item together. To let people mark a mandatory item as not applicable, a Jira admin turns on &quot;Mandatory items can be skipped&quot; in the TaskOak settings. A skipped item then no longer blocks the move. Turning the setting off stops new skips; items skipped earlier stay skipped until someone reopens them.</p>
 <p>The rules are as strong as the &quot;Edit work items&quot; permission. Checklists are stored on the work item itself, so anyone who may edit a work item can also change its checklist data through Jira's REST API without TaskOak, and nobody else can. Give the edit permission to the people you trust to tick the items.</p>
 <p>You can also write your own rule with Jira's &quot;Jira expression&quot; validator. The summary TaskOak keeps on each work item has <code>total</code>, <code>done</code>, <code>open</code>, <code>mandatoryOpen</code>, <code>blocked</code>, <code>percent</code> and <code>state</code>. For example, to require at least three finished items: <code>let s = issue.properties['taskoak.summary']; s != null &amp;&amp; s.done &gt;= 3</code></p>
 <h2 id="search-with-jql">Search with JQL</h2>
@@ -209,29 +220,29 @@ Checklists are stored on the work item itself, so they stay in Jira and can be s
 </table></div>
 <p>Skipped items are left out of the total. Jira updates its search index a few seconds after a change.</p>
 <h2 id="progress-in-lists-and-on-boards">Progress in lists and on boards</h2>
-<p>TaskOak adds two read-only fields: <strong>Checklist progress</strong> (for example 4/9) and <strong>Checklist percent done</strong> (a number you can sort by). Add them as columns in a list or in search results. To show progress on board cards, open the board's settings, choose Card layout and add &quot;Checklist progress&quot;. A Jira admin may first have to add the fields to the project's screens or field layout. A Jira admin chooses in the TaskOak settings whether the first field shows 4/9, 44% or both.</p>
-<h2 id="project-page-and-my-items">Project page and My items</h2>
-<p><strong>Progress</strong> lists every work item of the project that has a checklist, with its status, progress, blocked items, open mandatory items, next due date and checklist names. Filter by text, checklist or template, the person who has open items, overdue items and open mandatory items, hide complete work items, sort, and export the table as CSV.</p>
-<p><strong>My items</strong> lists the open checklist items assigned to you, with their work item and due date. Tick an item here without opening the work item. The Apps menu has the same list across all projects.</p>
+<p>TaskOak adds two read-only fields: <strong>Checklist progress</strong> (for example 4/9) and <strong>Checklist percent done</strong> (a number you can sort by). Add them as columns in a list or in search results. To show progress on board cards, open the board's settings, choose Card layout and add &quot;Checklist progress&quot;. A Jira admin may first have to add the fields to the space's screens or field layout. A Jira admin chooses in the TaskOak settings whether the first field shows 4/9, 44% or both.</p>
+<h2 id="space-page-and-my-items">Space page and My items</h2>
+<p><strong>Progress</strong> lists every work item of the space that has a checklist, with its status, progress, blocked items, open mandatory items, next due date and checklist names. Filter by text, checklist or template, the person who has open items, overdue items and open mandatory items, hide complete work items, sort, and export the table as CSV.</p>
+<p><strong>My items</strong> lists the open checklist items assigned to you, with their work item and due date. Tick an item here without opening the work item. The Apps menu has the same list across all spaces.</p>
 <h2 id="dashboard-gadget">Dashboard gadget</h2>
 <p>Add &quot;Checklist progress (TaskOak)&quot; to a dashboard and enter a JQL filter, for example <code>project = WEB AND sprint in openSprints()</code>. The gadget shows the share of checklist items done, how many work items are complete, have mandatory items open or have overdue items, the work items furthest from done, and progress for each checklist name.</p>
 <h2 id="settings">Settings</h2>
-<p>Jira admins (Jira settings, Apps, TaskOak checklists, Settings):</p>
+<p>Jira admins (Jira settings, Marketplace apps, TaskOak settings):</p>
 <ul>
 <li>Name of the first checklist, and whether finished items start hidden</li>
 <li>Whether mandatory items can be skipped</li>
-<li>Whether project admins manage their project's templates and rules</li>
+<li>Whether space admins manage their space's templates and rules</li>
 <li>Emails: Jira emails a person when a checklist item is assigned to them or mentions them</li>
 <li>What the &quot;Checklist progress&quot; field shows</li>
 </ul>
-<p>Project admins (Project settings, Apps, Checklists, Settings): the name of the first checklist in this project, and which site templates the project hides.</p>
-<p>&quot;Usage and limits&quot; shows the plan, how many work items have checklists, templates and rules by project, and whether the two progress fields are connected.</p>
+<p>Space admins (Space settings, Apps, Checklists, Settings): the name of the first checklist in this space, and which site templates the space hides.</p>
+<p>&quot;Usage and limits&quot; shows the plan, how many work items have checklists, templates and rules by space, and whether the two progress fields are connected.</p>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Up to 12 checklists and 300 lines on one work item, within Jira's size limit for data on a work item (about 32,000 characters). TaskOak tells you when a work item is full.</li>
 <li>Item text up to 500 characters, a note up to 600.</li>
-<li>50 site templates and 50 templates for each project, 100 lines in a template, 30 rules for each project.</li>
-<li>Reports and the gadget count up to 1,000 work items with checklists for one project or filter.</li>
+<li>50 site templates and 50 templates for each space, 100 lines in a template, 30 rules for each space.</li>
+<li>Reports and the gadget count up to 1,000 work items with checklists for one space or filter.</li>
 </ul>
 <p>Without a license TaskOak runs as a limited preview: one checklist with up to five items on a work item, and no templates, automatic rules, copying or turning items into work items. Everything already on your work items stays, and can still be read, ticked, edited, deleted and exported. Undo still brings back what you just deleted, as long as the work item does not end up with more than it had before the delete. The workflow rules and the JQL fields keep working.</p>
 <h2 id="privacy">Privacy</h2>
