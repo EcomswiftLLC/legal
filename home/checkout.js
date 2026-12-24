@@ -152,11 +152,19 @@ function soon(ev){
 }
 document.addEventListener('focusout',soon,true);
 document.addEventListener('change',soon,true);
+/* Thank-you page: whoever bought Browser Tools Pro learns that nothing has to be typed anywhere. Every other order keeps Wix's own text. */
+function thanks(){
+ if(!/^\/thank-you-page(\/|$)/i.test(location.pathname)||document.getElementById('es-ty'))return;
+ var r=document.querySelector(h('ThankYouPageAppDataHook.root')),s=r&&r.querySelector(h('HeaderDataHook.subtitle'));
+ if(!s||!/Browser Tools Pro/.test(r.textContent))return;
+ var p=s.cloneNode(false);p.removeAttribute('data-hook');p.id='es-ty';p.style.cssText='margin-top:8px;font-weight:600';
+ p.textContent='Go back to the extension. Pro turns on there by itself.';s.parentNode.insertBefore(p,s.nextSibling);
+}
 function tick(){
  var d=document.documentElement,y=on();
  d.classList.toggle('es-co',y);d.classList.toggle('es-co-nopromo',y);
  var f=document.getElementById('es-co-foot');
- if(!y){if(f)f.remove();var u=document.getElementById('es-co-trust');if(u)u.remove();moved=false;return}
+ if(!y){if(f)f.remove();var u=document.getElementById('es-co-trust');if(u)u.remove();moved=false;thanks();return}
  if(!document.getElementById('es-co-style')){var s=document.createElement('style');s.id='es-co-style';s.textContent=CSS;(document.head||d).appendChild(s)}
  var x=document.querySelector(h('CheckoutAppDataHook.footer'));
  if(x&&(!f||f.parentNode!==x)){if(f)f.remove();f=document.createElement('div');f.id='es-co-foot';f.innerHTML=FOOT;x.appendChild(f)}
