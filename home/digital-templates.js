@@ -26,7 +26,7 @@ function load() {
   return data || (data = fetch(BASE + "catalog.json?v=" + VER).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }));
 }
 
-var BASECSS = ":host{display:block;--paper:#FBFAF7;--ink:#14120E;--muted:#5E584B;--line:#E7E3D9;--wax:#8E2C48;--waxd:#6F1F37;--tint:#F6ECEF;" +
+var BASECSS = ":host{display:block;--paper:#FFFFFF;--ink:#14120E;--muted:#5E584B;--line:#E7E3D9;--wax:#8E2C48;--waxd:#6F1F37;--tint:#F6ECEF;" +
   "--head:Gloock,'Times New Roman',serif;--body:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;color:var(--ink);font:400 16px/1.6 var(--body);text-align:left;-webkit-font-smoothing:antialiased}" +
   "*{box-sizing:border-box;margin:0;padding:0}a{color:inherit}ul,ol{list-style:none}img{display:block;max-width:100%}" +
   "h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.15;letter-spacing:-.005em}" +
@@ -160,7 +160,7 @@ function wire(root, d, cat) {
 
 /* ---------- shop and occasion pages: draw over the native Wix category page ---------- */
 var HIDE = "html.es-dt-page #SITE_PAGES>*:not(#es-dt-host){display:none!important}" +
-  "html.es-dt-page,html.es-dt-page body{background:#FBFAF7!important}#es-dt-host{display:block;width:100%;grid-area:1/1/2/2;align-self:start;padding-top:96px}";
+  "html.es-dt-page,html.es-dt-page body{background:#FFFFFF!important}#es-dt-host{display:block;width:100%;grid-area:1/1/2/2;align-self:start;padding-top:96px}";
 function unhide() { var e = document.getElementById("es-dt-pre"); if (e) e.remove(); }
 function shop() {
   font();

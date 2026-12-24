@@ -347,11 +347,11 @@
     if (n && !n.classList.contains('es-lede') && !/How to use it/.test(n.textContent || '')) n.classList.add('es-lede');
   }
 
-  var BG = "html body{background:radial-gradient(900px 520px at 12% -80px,rgba(196,206,255,.55),rgba(196,206,255,0) 70%),radial-gradient(800px 480px at 92% -40px,rgba(190,236,224,.42),rgba(190,236,224,0) 70%),linear-gradient(180deg,#F5F7FF 0,#F7F8FD 520px,#F5F9F9 100%),#F6F8FD!important;background-repeat:no-repeat!important;background-size:100% 640px,100% 640px,100% 100%,auto!important;color:#1B2342}" +
+  var BG = "html body{background:#FFFFFF!important;color:#1B2342}" +
     "main [id^=bgLayers_comp-] *,#PAGES_CONTAINER [id^=bgLayers_comp-] *,#SITE_PAGES [id^=bgLayers_comp-] *{background-color:transparent!important}" +
     "main [data-testid=\"richTextElement\"] h1,main [data-testid=\"richTextElement\"] h1 span,main [data-testid=\"richTextElement\"] h2,main [data-testid=\"richTextElement\"] h2 span{color:#1B2342!important}" +
     "main [data-testid=\"richTextElement\"] p,main [data-testid=\"richTextElement\"] p span{color:#4F5B7C}" +
-    "html #ecs-fi{background:#EEF1FA!important;border-top:1px solid #DCE3F5!important;color:#566280!important}html #ecs-fi a{color:#2F3FBF!important}html #ecs-fi a:focus-visible{outline-color:#4558E8!important}" +
+    "html #ecs-fi{background:#FFFFFF!important;border-top:1px solid #DCE3F5!important;color:#566280!important}html #ecs-fi a{color:#2F3FBF!important}html #ecs-fi a:focus-visible{outline-color:#4558E8!important}" +
     "html #es-nav-host{filter:drop-shadow(0 10px 24px rgba(40,56,120,.14)) drop-shadow(0 0 .6px rgba(40,56,120,.3))}";
   var st = document.createElement('style'); st.id = 'es-pdf-faq-css'; st.textContent = BG + ((HUB || TOOL) ? CSS : '') + (TOOL ? TCSS : ''); document.head.appendChild(st);
   if ((HUB || TOOL) && !document.getElementById('es-font')) { var f = document.createElement('link'); f.id = 'es-font'; f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap'; document.head.appendChild(f); }

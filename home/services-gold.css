@@ -1,5 +1,5 @@
 /* Ecom Swift LLC - services pages: soft white, black and gold. Flat page, no background image. */
-:root{--es-bg:#FBFAF7;--es-ink:#16130F;--es-body:#4A443A;--es-gold:#B8923A;--es-gold-text:#7D5F17;--es-gold-soft:#F6EFDC;--es-line:#EADFC4}
+:root{--es-bg:#FFFFFF;--es-ink:#16130F;--es-body:#4A443A;--es-gold:#B8923A;--es-gold-text:#7D5F17;--es-gold-soft:#F6EFDC;--es-line:#EADFC4}
 html,body{background:var(--es-bg)!important;color:var(--es-ink)!important}
 body{-webkit-font-smoothing:antialiased}
 h1,h2,h3{color:var(--es-ink)!important}

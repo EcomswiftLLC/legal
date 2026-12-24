@@ -933,7 +933,7 @@ var SCENE_CSS = [
   "@media (prefers-reduced-motion:reduce){.scene .pg{animation:none!important}.mo{display:none!important}}"
 ].join("");
 var CSS = [
-":host{display:block;--bg:#FBFAF7;--paper:#FFFFFF;--soft:#F8F7F4;--ink:#14120E;--ink2:#3A362D;--muted:#5E584B;--line:#E7E3D9;--line2:#D6D0C1;--gold:#B8923A;--gold-ink:#7A5A12;--gold-soft:#F5EDDA;--band:#14120E;--band-fg:#F5F1E6;--band-muted:#B9B09B;--band-gold:#DDB85F;--st-dark:#2A1D16;--st-paper:#E9DECB;--st-volt:#C8F032;--head:\"Schibsted Grotesk\",\"Segoe UI\",system-ui,sans-serif;--body:\"Hanken Grotesk\",\"Segoe UI\",system-ui,sans-serif;color-scheme:light}",
+":host{display:block;--bg:#FFFFFF;--paper:#FFFFFF;--soft:#F8F7F4;--ink:#14120E;--ink2:#3A362D;--muted:#5E584B;--line:#E7E3D9;--line2:#D6D0C1;--gold:#B8923A;--gold-ink:#7A5A12;--gold-soft:#F5EDDA;--band:#14120E;--band-fg:#F5F1E6;--band-muted:#B9B09B;--band-gold:#DDB85F;--st-dark:#2A1D16;--st-paper:#E9DECB;--st-volt:#C8F032;--head:\"Schibsted Grotesk\",\"Segoe UI\",system-ui,sans-serif;--body:\"Hanken Grotesk\",\"Segoe UI\",system-ui,sans-serif;color-scheme:light}",
 "*{box-sizing:border-box}",
 ".es{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;padding:84px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px));text-align:left}",
 ".wrap{max-width:1240px;margin:0 auto}",
@@ -1330,7 +1330,7 @@ function takeover() {
   if (!host.isConnected) sp.appendChild(host);
   return true;
 }
-var HIDE = "html.es-proc-page #SITE_PAGES>*:not(#es-themes-host){position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;opacity:0!important;pointer-events:none!important}html.es-proc-page,html.es-proc-page body{background:#FBFAF7!important}";
+var HIDE = "html.es-proc-page #SITE_PAGES>*:not(#es-themes-host){position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;opacity:0!important;pointer-events:none!important}html.es-proc-page,html.es-proc-page body{background:#FFFFFF!important}";
 function ensureAssets() {
   if (!document.getElementById("es-themes-hide")) { var hs = document.createElement("style"); hs.id = "es-themes-hide"; hs.textContent = HIDE; document.head.appendChild(hs); }
   if (!document.getElementById("es-font")) { var l = document.createElement("link"); l.id = "es-font"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap"; document.head.appendChild(l); }

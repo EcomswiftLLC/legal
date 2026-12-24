@@ -2,7 +2,7 @@
    One dynamic page, 11 platforms. Same look as /shopify. Component ids are the ones of the
    "Platforms (Item)" page; every rule is scoped to html.es-light. Rows come from the Wix grid,
    only the columns, sizes and looks are set here. */
-html.es-light body{background:#FBFAF7!important;color:#16130F!important}
+html.es-light body{background:#FFFFFF!important;color:#16130F!important}
 html.es-light #comp-mwkf7rg2,html.es-light #comp-mwkf7rg2 [data-testid=colorUnderlay]{background:transparent!important}
 
 /* ---------- layout: three tracks (gutter, left, right, gutter) ---------- */

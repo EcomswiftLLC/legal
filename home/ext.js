@@ -181,7 +181,7 @@
     if (d.content !== desc) d.content = desc;
   }
 
-  var CSS = ':host{display:block;position:relative;z-index:1;width:100%;min-width:0;--bg:#FBFAF7;--paper:#FFF;--ink:#14120E;--ink2:#3A362D;--muted:#5E584B;--line:#E7E3D9;--line2:#D6D0C1;--gold:#B8923A;--gold-ink:#7A5A12;--gold-soft:#F5EDDA;--head:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;--body:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;color-scheme:light}' +
+  var CSS = ':host{display:block;position:relative;z-index:1;width:100%;min-width:0;--bg:#FFFFFF;--paper:#FFF;--ink:#14120E;--ink2:#3A362D;--muted:#5E584B;--line:#E7E3D9;--line2:#D6D0C1;--gold:#B8923A;--gold-ink:#7A5A12;--gold-soft:#F5EDDA;--head:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;--body:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;color-scheme:light}' +
     "*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}" +
     ".wrap{max-width:1200px;margin:0 auto;padding:28px 24px 56px;font:400 16px/1.6 var(--body);color:var(--ink);background:var(--bg);text-align:left}" +
     "h1,h2,h3{font-family:var(--head);line-height:1.15;letter-spacing:-.015em;text-wrap:balance}h1{font-size:clamp(32px,4.4vw,52px);font-weight:700}h2{font-size:clamp(22px,2.4vw,30px);font-weight:650;margin-bottom:20px}h3{font-size:18px;font-weight:650}" +
@@ -262,7 +262,7 @@
   }
 
   function assets() {
-    if (!document.getElementById("es-ext-css")) { var s = document.createElement("style"); s.id = "es-ext-css"; s.textContent = "html,html body{background:#FBFAF7!important}#es-ext-host{grid-area:1/1/2/2;width:100%}"; document.head.appendChild(s); }
+    if (!document.getElementById("es-ext-css")) { var s = document.createElement("style"); s.id = "es-ext-css"; s.textContent = "html,html body{background:#FFFFFF!important}#es-ext-host{grid-area:1/1/2/2;width:100%}"; document.head.appendChild(s); }
     if (!document.getElementById("es-ext-font")) { var l = document.createElement("link"); l.id = "es-ext-font"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"; document.head.appendChild(l); }
   }
 

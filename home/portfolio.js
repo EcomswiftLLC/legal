@@ -12,7 +12,7 @@ var DIRECTORY = "https://www.shopify.com/partners/directory/partner/waowy";
 var APP_URL = "https://apps.shopify.com/sleek-bundles-upsell";
 var QUOTE = "https://quote.ecomswiftllc.com/";
 
-var CSS = ":host{display:block;--bg:#FBFAF7;--paper:#FFFFFF;--soft:#F5F3EC;--ink:#14120E;--ink2:#3A362D;--muted:#5E584B;--line:#E7E3D9;--line2:#D6D0C1;--gold:#B8923A;--gold-ink:#7A5A12;--gold-soft:#F5EDDA;--band:#14120E;--band-2:#1D1A14;--band-fg:#F5F1E6;--band-muted:#B9B09B;--band-gold:#DDB85F;--shadow:0 30px 60px -34px rgba(20,18,14,.45);--head:'Schibsted Grotesk','Segoe UI',system-ui,sans-serif;--body:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;color-scheme:light}"
+var CSS = ":host{display:block;--bg:#FFFFFF;--paper:#FFFFFF;--soft:#F5F3EC;--ink:#14120E;--ink2:#3A362D;--muted:#5E584B;--line:#E7E3D9;--line2:#D6D0C1;--gold:#B8923A;--gold-ink:#7A5A12;--gold-soft:#F5EDDA;--band:#14120E;--band-2:#1D1A14;--band-fg:#F5F1E6;--band-muted:#B9B09B;--band-gold:#DDB85F;--shadow:0 30px 60px -34px rgba(20,18,14,.45);--head:'Schibsted Grotesk','Segoe UI',system-ui,sans-serif;--body:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;color-scheme:light}"
 + "*{box-sizing:border-box}"
 + ".es{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-align:left;padding-top:8px;overflow-x:clip}"
 + ".w{max-width:1200px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-inline:max(20px,3.4vw)}"
