@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TimeOak for Jira: user guide</title><link rel="stylesheet" href="site.css"></head>
 <body><header><strong>Ecom Swift LLC</strong><nav aria-label="Pages"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="timeoak.html" aria-current="page">TimeOak</a><a href="taskoak.html">TaskOak</a><a href="invoiceoak.html">InvoiceOak</a><a href="pdfoak.html">PDFOak</a><a href="contractoak.html">ContractOak</a></nav></header>
-<main class="toc"><nav class="contents" aria-label="On this page"><ul><li><a href="#run-a-report">Run a report</a></li><li><a href="#save-a-report">Save a report</a></li><li><a href="#export">Export</a></li><li><a href="#what-the-numbers-mean">What the numbers mean</a></li><li><a href="#settings-jira-admins">Settings (Jira admins)</a></li><li><a href="#on-a-work-item">On a work item</a></li><li><a href="#dashboard-gadget">Dashboard gadget</a></li><li><a href="#aging-alerts">Aging alerts</a></li><li><a href="#limits">Limits</a></li><li><a href="#privacy">Privacy</a></li></ul></nav><article><h1 id="timeoak-for-jira-user-guide">TimeOak for Jira: user guide</h1>
+<main class="toc"><nav class="contents" aria-label="On this page"><ul><li><a href="#run-a-report">Run a report</a></li><li><a href="#save-a-report">Save a report</a></li><li><a href="#export">Export</a></li><li><a href="#what-the-numbers-mean">What the numbers mean</a></li><li><a href="#settings-jira-admins">Settings (Jira admins)</a></li><li><a href="#on-a-work-item">On a work item</a></li><li><a href="#dashboard-gadget">Dashboard gadget</a></li><li><a href="#aging-alerts">Aging alerts</a></li><li><a href="#your-plan-start-change-or-cancel">Your plan: start, change or cancel</a></li><li><a href="#limits">Limits</a></li><li><a href="#privacy">Privacy</a></li></ul></nav><article><h1 id="timeoak-for-jira-user-guide">TimeOak for Jira: user guide</h1>
 <img class="shot" src="images/timeoak.png" width="1840" height="900" alt="TimeOak in use">
 <p>TimeOak shows how long work items spend in each status, and your cycle and lead times, for any Jira space or filter.</p>
 <p>Jira used to call spaces &quot;projects&quot;, and JQL still does: a filter is written <code>project = WEB</code>.</p>
@@ -96,6 +96,15 @@
 <li>Alerts act as the TimeOak app, not as the admin who wrote them. An alert's filter can therefore reach work items that admin cannot open, and their keys appear in the run history that Jira admins see. <strong>Test alert</strong> runs with your own permissions, so it can list fewer work items than the daily run.</li>
 <li>People who are not Jira admins never see an alert's filter.</li>
 </ul>
+<h2 id="your-plan-start-change-or-cancel">Your plan: start, change or cancel</h2>
+<p>Choose <strong>Plan</strong> at the top of the TimeOak page, or open TimeOak settings as a Jira admin. It shows the plan you are on and what is left of the free allowance.</p>
+<ul>
+<li><strong>Without a plan</strong>, reports cover the 25 most recently updated work items, and saving reports and aging alerts are off. Reports can still be exported, and saved reports still open.</li>
+<li><strong>Start a trial or subscribe.</strong> A site admin chooses <strong>Start trial or subscribe</strong>. Atlassian's Connected apps page opens; find TimeOak there and choose <strong>View app details</strong>. TimeOak unlocks by itself once the trial or subscription is active. There is no code to enter.</li>
+<li><strong>Change or cancel.</strong> A site admin chooses <strong>Manage or cancel plan</strong>. Atlassian Billing opens; under <strong>Subscriptions</strong>, find TimeOak and choose <strong>Manage</strong>. Atlassian bills the app, so a plan cannot be cancelled inside TimeOak itself. A trial turns into a paid subscription unless an admin cancels it before it ends.</li>
+<li><strong>When a plan ends</strong>, TimeOak goes back to the free allowance by itself. Nothing is deleted.</li>
+<li><strong>If you are not an admin</strong>, you can see the plan, but only an admin of your Atlassian site can start, change or cancel it.</li>
+</ul>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>One report covers up to 2,000 work items. Narrow the filter for more.</li>
@@ -104,7 +113,7 @@
 <li>Work that was created already in a done status has no lead or cycle time and is left out of those averages.</li>
 <li>Reopened work is aged from the first start after it was last done.</li>
 <li>A status that was deleted from Jira counts as an in-progress status in old histories, because Jira no longer says what kind it was.</li>
-<li>Without an active license TimeOak works in preview mode: the 25 most recently updated work items, with exports, saving reports and alerts off. Saved reports can still be opened and deleted.</li>
+<li>Without an active license reports cover the 25 most recently updated work items, with saving reports and alerts off. Reports can still be exported, and saved reports can still be opened and deleted.</li>
 <li>You see only the work items you are allowed to see in Jira.</li>
 </ul>
 <h2 id="privacy">Privacy</h2>
