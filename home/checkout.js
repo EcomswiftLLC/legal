@@ -100,8 +100,13 @@ function kind(){
 /* InvoiceOak, QuoteOak, ContractOak, MailOak and DocOak Pro have their own, longer refund window than the rest of the site. */
 /* Phones keep the item names folded away, so the add-on also marks the checkout address. */
 function oak(){var m=/[?&]esapp=(invoiceoak|quoteoak|contractoak|mailoak|docoak)(&|$)/.exec(location.search);if(m)return m[1];var r=document.querySelector(h('CheckoutAppDataHook.root'));var n=r&&/(InvoiceOak|QuoteOak|ContractOak|MailOak|DocOak)/i.exec(r.textContent);return n?n[1].toLowerCase():''}
-/* GrammarTool and Browser Tools Pro unlock by themselves in the browser that opened this checkout. The email is only the fallback. */
-function gram(){if(/[?&]esapp=(grammartool|toolspro)(&|$)/.test(location.search))return true;var r=document.querySelector(h('CheckoutAppDataHook.root'));return !!r&&/GrammarTool|Browser Tools Pro/.test(r.textContent)}
+/* These apps unlock by themselves where the buyer came from: GrammarTool and Browser Tools Pro in the browser, the Adobe Express add-ons
+   in their panel. The email is only the fallback. Answers where, or nothing for every other product. */
+function unlocks(){
+ var m=/[?&]esapp=(grammartool|toolspro|[a-z]+lark)(&|$)/.exec(location.search),r=document.querySelector(h('CheckoutAppDataHook.root')),t=r?r.textContent:'';
+ if(m?/lark$/.test(m[1]):/(Menu|Code|Tag|Seat|Stub|Ink|Clip|Dot|Grid|Scrib)lark/.test(t))return 'in the add-on';
+ return m||/GrammarTool|Browser Tools Pro/.test(t)?'in your browser':'';
+}
 function row(i,b,sp){return '<li>'+i+'<div><b>'+b+'</b><span>'+sp+'</span></div></li>'}
 /* Brands Wix reports as accepted here, with Wix's own icons. The third value marks wallets that
    only take one-time payments, so a subscription checkout leaves them out. */
@@ -119,11 +124,11 @@ function pay(k){return '<li class="es-co-pay"><ul id="es-co-pay" role="list" ari
 function trust(){
  /* A lifetime plan also reads "until canceled" in Wix, but it is a single payment with nothing to cancel. */
  var r=document.querySelector(h('CheckoutAppDataHook.root')),once=!!r&&/one-time payment of/i.test(r.textContent);
- var k=kind(),n=once&&k==='sub'?'life':k,w=WHAT[n],io=oak(),gt=!io&&gram(),one=gt&&n!=='sub'&&(n==='life'||/lifetime/i.test(r?r.textContent:'')),key=k+(once?'-once':'')+(io?'-'+io:'')+(gt?'-gt':'')+(one?'-one':'');
- document.documentElement.classList.toggle('es-co-gt',gt);
+ var k=kind(),n=once&&k==='sub'?'life':k,w=WHAT[n],io=oak(),gt=io?'':unlocks(),one=gt&&n!=='sub'&&(n==='life'||/lifetime|, 90 days/i.test(r?r.textContent:'')),key=k+(once?'-once':'')+(io?'-'+io:'')+(gt?'-gt':'')+(one?'-one':'');
+ document.documentElement.classList.toggle('es-co-gt',!!gt);
  if(io&&(n==='sub'||n==='life'))w=[w[0],w[1],'Use your Google account email: Pro unlocks with it.'];
  /* Phones hide what is being bought, so there the line promises neither a renewal nor a single payment. */
- if(gt)w=[n==='sub'?I.loop:I.mail,n==='sub'?'Cancel anytime':one?'One payment, no renewals':'Ready right after you pay','Pro unlocks by itself in your browser. Keep this email as your backup.'];
+ if(gt)w=[n==='sub'?I.loop:I.mail,n==='sub'?'Cancel anytime':one?'One payment, no renewals':'Ready right after you pay','Pro unlocks by itself '+gt+'. Keep this email as your backup.'];
  /* on two columns they live inside Wix's sticky summary, so they stay put under the total while the form scrolls */
  var col=document.querySelector(h('CheckoutAppDataHook.twoColumnViewSummary'));
  var box=col?(col.querySelector(h('CheckoutAppDataHook.summary'))||col):document.querySelector(h('CheckoutAppDataHook.mainSection'));
