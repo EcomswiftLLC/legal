@@ -17,6 +17,7 @@
     P + 'li::marker{color:#4355E0;font-weight:700}',
     P + 'blockquote{margin:6px 0 24px!important;padding:16px 22px!important;background:#fff!important;border:1px solid #E6E8F5!important;border-left:3px solid #4355E0!important;border-radius:0 16px 16px 0!important}', P + 'blockquote,' + P + 'blockquote *{font-family:' + font + '!important;font-size:18px!important;line-height:1.7!important;color:#14193A!important}', P + 'blockquote [data-ricos-paragraph],' + P + 'blockquote p{margin:0!important}',
     P + 'a,' + P + 'a span{color:#3345C9!important;font-weight:600!important;text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:1px!important}',
+    P + 'a[data-hook^="button-viewer"],' + P + 'a[data-hook^="button-viewer"] span{color:#fff!important;text-decoration:none!important;font-weight:700!important}',
     '.es-toc{width:100%;box-sizing:border-box;margin:6px 0 28px;border:1px solid #E6E8F5;border-radius:16px;background:#fff;font-family:' + font + '}',
     '.es-toc summary{cursor:pointer;padding:15px 20px;font-weight:700;font-size:16px;color:#14193A;min-height:44px;box-sizing:border-box}',
     '.es-toc ol{margin:0;padding:0 20px 14px 40px;columns:2;column-gap:28px}', '.es-toc li{font-size:15px;line-height:1.45;margin:0 0 9px;break-inside:avoid;color:#4355E0}',
