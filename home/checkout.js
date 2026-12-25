@@ -71,6 +71,7 @@ var CSS=[
 ].join('\n');
 var NT='<span class="sr"> (opens in a new tab)</span>';
 function link(u,t){return '<a href="'+u+'" target="_blank" rel="noopener">'+t+NT+'</a>'}
+var ADDON_REFUND='https://ecomswiftllc.github.io/legal/adobe-express/terms.html#refunds';
 var FOOT='<div class="p"><span>© Ecom Swift LLC</span>'+link('/privacy-policy','Privacy')+link('/refund-policy','Refunds')+link('/terms-of-service','Terms')+'</div>';
 function on(){return /^\/checkout(\/|$)/i.test(location.pathname)}
 function ic(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+d+'</svg>'}
@@ -137,7 +138,7 @@ function trust(){
  var u=document.getElementById('es-co-trust');
  if(!box){return}
  if(!u){u=document.createElement('ul');u.id='es-co-trust';u.setAttribute('aria-label','Before you pay')}
- if(u.getAttribute('data-k')!==key){u.setAttribute('data-k',key);u.innerHTML=pay(k)+row(I.lock,'Encrypted payment','Card details go straight to the payment provider.')+row(w[0],w[1],w[2])+(io?row(I.shield,'14-day full refund','Ask within 14 days of any charge. '+link('/'+io+'/terms#'+(io==='invoiceoak'||io==='mailoak'||io==='docoak'?'cancel':'plans'),'Refund terms')):gt==='in the add-on'?row(I.shield,'14-day refund cover','If Pro did not turn on or did not work as described. '+link('https://ecomswiftllc.github.io/legal/adobe-express/terms.html#refunds','Refund terms')):row(I.shield,'10-day refund cover','If your order is not delivered or you cannot access it. '+link('/refund-policy','Refund policy')));[].forEach.call(u.querySelectorAll('img'),function(m){m.onerror=function(){var l=m.parentNode;if(l)l.remove()}})}
+ if(u.getAttribute('data-k')!==key){u.setAttribute('data-k',key);u.innerHTML=pay(k)+row(I.lock,'Encrypted payment','Card details go straight to the payment provider.')+row(w[0],w[1],w[2])+(io?row(I.shield,'14-day full refund','Ask within 14 days of any charge. '+link('/'+io+'/terms#'+(io==='invoiceoak'||io==='mailoak'||io==='docoak'?'cancel':'plans'),'Refund terms')):gt==='in the add-on'?row(I.shield,'14-day refund cover','If Pro did not turn on or did not work as described. '+link(ADDON_REFUND,'Refund terms')):row(I.shield,'10-day refund cover','If your order is not delivered or you cannot access it. '+link('/refund-policy','Refund policy')));[].forEach.call(u.querySelectorAll('img'),function(m){m.onerror=function(){var l=m.parentNode;if(l)l.remove()}})}
  if(u.parentNode!==box||box.lastElementChild!==u)box.appendChild(u);
 }
 /* One flow: once the three details are in and the buyer has left the fields, open payment for them. */
@@ -175,6 +176,9 @@ function tick(){
  if(!document.getElementById('es-co-style')){var s=document.createElement('style');s.id='es-co-style';s.textContent=CSS;(document.head||d).appendChild(s)}
  var x=document.querySelector(h('CheckoutAppDataHook.footer'));
  if(x&&(!f||f.parentNode!==x)){if(f)f.remove();f=document.createElement('div');f.id='es-co-foot';f.innerHTML=FOOT;x.appendChild(f)}
+ /* The Adobe Express add-ons have their own refund terms, so the bottom link opens those too. */
+ var rl=f&&f.querySelectorAll('a')[1],ru=!oak()&&unlocks()==='in the add-on'?ADDON_REFUND:'/refund-policy';
+ if(rl&&rl.getAttribute('href')!==ru)rl.setAttribute('href',ru);
  trust();
 }
 var t=0;function later(){if(!t)t=setTimeout(function(){t=0;tick()},100)}
