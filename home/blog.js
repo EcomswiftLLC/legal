@@ -45,6 +45,7 @@
     if (/wix\.com\/app-market/.test(href)) return 'View in the Wix App Market';
     if (/apps\.shopify/.test(href)) return 'View in the Shopify App Store';
     if (/online-tools|pdf-tools/.test(href)) return 'Open the tool';
+    if (/fanvue\.com/.test(href)) return 'Create your free Fanvue account';
     return 'View details';
   }
   // The cover is drawn by CSS, so its space is reserved early and survives the page redrawing itself.
@@ -77,7 +78,8 @@
     if (link) {
       var c = el('div', 'es-cta'), go = el('a', '', label(link.href)); c.dataset.p = path;
       var title = document.querySelector('[data-hook="post-title"]');
-      c.appendChild(el('strong', '', 'Try it: ' + ((title && title.textContent) || document.title).split(':')[0].trim()));
+      var isFv = /fanvue\.com/.test(link.href);
+      c.appendChild(el('strong', '', isFv ? 'Ready to start earning from AI content?' : ('Try it: ' + ((title && title.textContent) || document.title).split(':')[0].trim())));
       go.href = link.href; go.rel = 'noopener'; go.target = '_blank'; c.appendChild(go);
       body.parentNode.insertBefore(c, body.nextSibling);
     }
