@@ -100,12 +100,14 @@ function kind(){
 /* InvoiceOak, QuoteOak, ContractOak, MailOak and DocOak Pro have their own, longer refund window than the rest of the site. */
 /* Phones keep the item names folded away, so the add-on also marks the checkout address. */
 function oak(){var m=/[?&]esapp=(invoiceoak|quoteoak|contractoak|mailoak|docoak)(&|$)/.exec(location.search);if(m)return m[1];var r=document.querySelector(h('CheckoutAppDataHook.root'));var n=r&&/(InvoiceOak|QuoteOak|ContractOak|MailOak|DocOak)/i.exec(r.textContent);return n?n[1].toLowerCase():''}
-/* These apps unlock by themselves where the buyer came from: GrammarTool and Browser Tools Pro in the browser, the Adobe Express add-ons
-   in their panel. The email is only the fallback. Answers where, or nothing for every other product. */
+/* These apps unlock by themselves where the buyer came from: Grammar Pro and Browser Tools Pro in the browser, the Adobe Express add-ons
+   in their panel, Reviewly Pro and ReviewsFlow Pro in the app or plugin. The email is only the fallback. Answers where, or nothing for every other product. */
 function unlocks(){
- var m=/[?&]esapp=(grammartool|toolspro|[a-z]+lark)(&|$)/.exec(location.search),r=document.querySelector(h('CheckoutAppDataHook.root')),t=r?r.textContent:'';
+ var m=/[?&]esapp=(grammartool|toolspro|reviewlysq|reviewsflow|[a-z]+lark)(&|$)/.exec(location.search),r=document.querySelector(h('CheckoutAppDataHook.root')),t=r?r.textContent:'';
  if(m?/lark$/.test(m[1]):/(Menu|Code|Tag|Seat|Stub|Ink|Clip|Dot|Grid|Scrib)lark/.test(t))return 'in the add-on';
- return m||/GrammarTool|Browser Tools Pro/.test(t)?'in your browser':'';
+ if(m?m[1]==='reviewlysq':/Reviewly Pro for Squarespace/.test(t))return 'in the app';
+ if(m?m[1]==='reviewsflow':/ReviewsFlow Pro for WordPress/.test(t))return 'in the plugin';
+ return m||/GrammarTool|Grammar Pro|Browser Tools Pro/.test(t)?'in your browser':'';
 }
 function row(i,b,sp){return '<li>'+i+'<div><b>'+b+'</b><span>'+sp+'</span></div></li>'}
 /* Brands Wix reports as accepted here, with Wix's own icons. The third value marks wallets that
@@ -124,7 +126,7 @@ function pay(k){return '<li class="es-co-pay"><ul id="es-co-pay" role="list" ari
 function trust(){
  /* A lifetime plan also reads "until canceled" in Wix, but it is a single payment with nothing to cancel. */
  var r=document.querySelector(h('CheckoutAppDataHook.root')),once=!!r&&/one-time payment of/i.test(r.textContent);
- var k=kind(),n=once&&k==='sub'?'life':k,w=WHAT[n],io=oak(),gt=io?'':unlocks(),one=gt&&n!=='sub'&&(n==='life'||/lifetime|, 90 days/i.test(r?r.textContent:'')),key=k+(once?'-once':'')+(io?'-'+io:'')+(gt?'-gt':'')+(one?'-one':'');
+ var k=kind(),n=once&&k==='sub'?'life':k,w=WHAT[n],io=oak(),gt=io?'':unlocks(),one=gt&&n!=='sub'&&(n==='life'||/lifetime|, 90 days/i.test(r?r.textContent:'')),key=k+(once?'-once':'')+(io?'-'+io:'')+(gt?'-'+gt:'')+(one?'-one':'');
  document.documentElement.classList.toggle('es-co-gt',!!gt);
  if(io&&(n==='sub'||n==='life'))w=[w[0],w[1],'Use your Google account email: Pro unlocks with it.'];
  /* Phones hide what is being bought, so there the line promises neither a renewal nor a single payment. */
@@ -135,7 +137,7 @@ function trust(){
  var u=document.getElementById('es-co-trust');
  if(!box){return}
  if(!u){u=document.createElement('ul');u.id='es-co-trust';u.setAttribute('aria-label','Before you pay')}
- if(u.getAttribute('data-k')!==key){u.setAttribute('data-k',key);u.innerHTML=pay(k)+row(I.lock,'Encrypted payment','Card details go straight to the payment provider.')+row(w[0],w[1],w[2])+(io?row(I.shield,'14-day full refund','Ask within 14 days of any charge. '+link('/'+io+'/terms#'+(io==='invoiceoak'||io==='mailoak'||io==='docoak'?'cancel':'plans'),'Refund terms')):row(I.shield,'10-day refund cover','If your order is not delivered or you cannot access it. '+link('/refund-policy','Refund policy')));[].forEach.call(u.querySelectorAll('img'),function(m){m.onerror=function(){var l=m.parentNode;if(l)l.remove()}})}
+ if(u.getAttribute('data-k')!==key){u.setAttribute('data-k',key);u.innerHTML=pay(k)+row(I.lock,'Encrypted payment','Card details go straight to the payment provider.')+row(w[0],w[1],w[2])+(io?row(I.shield,'14-day full refund','Ask within 14 days of any charge. '+link('/'+io+'/terms#'+(io==='invoiceoak'||io==='mailoak'||io==='docoak'?'cancel':'plans'),'Refund terms')):gt==='in the add-on'?row(I.shield,'14-day refund cover','If Pro did not turn on or did not work as described. '+link('https://ecomswiftllc.github.io/legal/adobe-express/terms.html#refunds','Refund terms')):row(I.shield,'10-day refund cover','If your order is not delivered or you cannot access it. '+link('/refund-policy','Refund policy')));[].forEach.call(u.querySelectorAll('img'),function(m){m.onerror=function(){var l=m.parentNode;if(l)l.remove()}})}
  if(u.parentNode!==box||box.lastElementChild!==u)box.appendChild(u);
 }
 /* One flow: once the three details are in and the buyer has left the fields, open payment for them. */
