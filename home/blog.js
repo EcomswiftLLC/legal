@@ -186,7 +186,7 @@
     '.es-lib a:focus-visible{outline:3px solid #8FA0FF;outline-offset:3px}',
     '@media(max-width:860px){.es-lib ul.es-lib-grid{grid-template-columns:minmax(0,1fr)}}',
     '@media(max-width:700px){.es-lib{padding:4px 14px 32px}.es-lib-item{gap:10px;padding:12px}.es-lib-info{gap:12px}.es-lib-info img{width:48px;height:48px;border-radius:11px}.es-lib-title{font-size:15.5px}}',
-    '@media(max-width:400px){html body .es-lib .es-dl-btn{width:44px;padding:0;gap:0}.es-lib .es-dl-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.es-lib .es-dl-btn svg{width:22px;height:22px}}'
+    '@media(max-width:560px){.es-lib-item{flex-wrap:wrap;gap:8px}.es-lib-info{flex:1 0 100%}html body .es-lib .es-dl-btn{margin-left:60px;min-width:150px}}'
   ].join('\n');
   function libClear() {
     document.querySelectorAll('.es-lib').forEach(function (n) { n.remove(); });
