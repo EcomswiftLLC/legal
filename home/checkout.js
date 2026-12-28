@@ -104,10 +104,10 @@ function oak(){var m=/[?&]esapp=(invoiceoak|quoteoak|contractoak|mailoak|docoak)
 /* These apps unlock by themselves where the buyer came from: Grammar Pro and Browser Tools Pro in the browser, the Adobe Express add-ons
    in their panel, Reviewly Pro and ReviewsFlow Pro in the app or plugin. The email is only the fallback. Answers where, or nothing for every other product. */
 function unlocks(){
- var m=/[?&]esapp=(grammartool|toolspro|reviewlysq|reviewsflow|[a-z]+lark)(&|$)/.exec(location.search),r=document.querySelector(h('CheckoutAppDataHook.root')),t=r?r.textContent:'';
+ var m=/[?&]esapp=(grammartool|toolspro|reviewlysq|reviewlyfr|reviewsflow|[a-z]+lark)(&|$)/.exec(location.search),r=document.querySelector(h('CheckoutAppDataHook.root')),t=r?r.textContent:'';
  if(m?/lark$/.test(m[1]):/(Menu|Code|Tag|Seat|Stub|Ink|Clip|Dot|Grid|Scrib)lark/.test(t))return 'in the add-on';
  if(m?m[1]==='reviewlysq':/Reviewly Pro for Squarespace/.test(t))return 'in the app';
- if(m?m[1]==='reviewsflow':/ReviewsFlow Pro for WordPress/.test(t))return 'in the plugin';
+ if(m?m[1]==='reviewsflow'||m[1]==='reviewlyfr':/(ReviewsFlow Pro for WordPress|Reviewly Pro for Framer)/.test(t))return 'in the plugin';
  return m||/GrammarTool|Grammar Pro|Browser Tools Pro/.test(t)?'in your browser':'';
 }
 function row(i,b,sp){return '<li>'+i+'<div><b>'+b+'</b><span>'+sp+'</span></div></li>'}
