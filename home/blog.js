@@ -1,5 +1,5 @@
 /* Blog post design: reading typography, contents list, product card, and the software download layout for
-   /post/download-* pages. Loaded by glass-nav.js; acts on /post/ pages only. */
+   /post/download-* pages. Loaded by glass-nav.js; acts on /post/ pages and on blog category pages. */
 (function () {
   if (window.__esBlog) return; window.__esBlog = 1;
   var B = '[data-hook="post-description"]', P = 'html body ' + B + ' ';
@@ -162,7 +162,93 @@
     }
     dlTidy(body);
   }
-  function style() { if (document.getElementById('es-blog-css')) return; var s = document.createElement('style'); s.id = 'es-blog-css'; s.textContent = css + '\n' + dlCss; document.head.appendChild(s); }
+  // The Software Downloads category is drawn as a download list from downloads.json.
+  var LIB = /^\/blog\/categories\/software-downloads/, libData;
+  var libCss = [
+    'html.es-lib-on .es-lib-hide{display:none!important}',
+    '.es-lib,.es-lib *{box-sizing:border-box}',
+    '.es-lib{width:100%;max-width:980px;margin:0 auto;padding:4px 0 40px;font-family:' + font + ';color:#14193A;text-align:left}',
+    '.es-lib-note{margin:0 0 14px;font-size:15.5px;line-height:1.55;color:#545B7F}',
+    '.es-lib-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}',
+    '.es-lib-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #DDE0F2;border-radius:999px;font-size:15px;font-weight:600;color:#14193A;text-decoration:none}',
+    '.es-lib-nav a:hover{border-color:#3345C9;color:#3345C9}',
+    '.es-lib h2{margin:36px 0 14px;font-size:23px;line-height:1.3;font-weight:800;letter-spacing:-.015em;color:#14193A;scroll-margin-top:110px}',
+    '.es-lib ul.es-lib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}',
+    '.es-lib-item{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid #E6E8F5;border-radius:16px;background:#fff}',
+    '.es-lib-info{display:flex;align-items:center;gap:14px;flex:1;min-width:0;color:#14193A;text-decoration:none;border-radius:10px}',
+    '.es-lib-info img{width:56px;height:56px;border-radius:13px;flex:none}',
+    '.es-lib-info span{display:block;min-width:0}',
+    '.es-lib-title{font-size:16.5px;line-height:1.35;font-weight:700}',
+    '.es-lib-app{margin-top:2px;font-size:13.5px;line-height:1.4;color:#545B7F}',
+    '.es-lib-info:hover .es-lib-title{color:#3345C9;text-decoration:underline;text-underline-offset:3px}',
+    'html body .es-lib .es-dl-btn{flex:none;min-height:44px;padding:0 16px;gap:8px;font-size:15px;border-radius:11px}',
+    '.es-lib .es-dl-btn svg{width:18px;height:18px}',
+    '.es-lib a:focus-visible{outline:3px solid #8FA0FF;outline-offset:3px}',
+    '@media(max-width:860px){.es-lib ul.es-lib-grid{grid-template-columns:minmax(0,1fr)}}',
+    '@media(max-width:700px){.es-lib{padding:4px 14px 32px}.es-lib-item{gap:10px;padding:12px}.es-lib-info{gap:12px}.es-lib-info img{width:48px;height:48px;border-radius:11px}.es-lib-title{font-size:15.5px}}',
+    '@media(max-width:400px){html body .es-lib .es-dl-btn{width:44px;padding:0;gap:0}.es-lib .es-dl-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.es-lib .es-dl-btn svg{width:22px;height:22px}}'
+  ].join('\n');
+  function libClear() {
+    document.querySelectorAll('.es-lib').forEach(function (n) { n.remove(); });
+    document.documentElement.classList.remove('es-lib-on');
+  }
+  function libFeed() {
+    var g = document.querySelector('[data-hook="post-list-pro-gallery-container"]');
+    if (g) return g.parentElement;
+    var i = document.querySelector('[data-hook="post-list-item"]');
+    if (!i) return null;
+    var n = i, root = document.querySelector('[data-hook="feed-page-root"]');
+    while (n.parentElement && n.parentElement !== root && !n.parentElement.querySelector('[data-hook^="header-navigation"],h1')) n = n.parentElement;
+    return n;
+  }
+  function libBuild(groups) {
+    var box = el('div', 'es-lib'), nav = el('ul', 'es-lib-nav');
+    box.appendChild(el('p', 'es-lib-note', 'Free downloads from Microsoft Store, with optional in-app purchases. Publisher: Ecom Swift LLC.'));
+    box.appendChild(nav);
+    groups.forEach(function (g) {
+      var h = el('h2', '', g.name), ul = el('ul', 'es-lib-grid'), li = el('li'), j = el('a', '', g.name);
+      h.id = 'es-lib-' + g.id; j.href = '#' + h.id;
+      j.addEventListener('click', function (e) { e.preventDefault(); h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
+      li.appendChild(j); nav.appendChild(li);
+      g.apps.forEach(function (a) {
+        var item = el('li', 'es-lib-item'), info = el('a', 'es-lib-info'), text = el('span');
+        info.href = '/post/' + a[0];
+        info.appendChild(image(pic(a[4], 'fill', 128, 128), '', '', 56, 56)); info.lastChild.loading = 'lazy';
+        text.appendChild(el('span', 'es-lib-title', a[2])); text.appendChild(el('span', 'es-lib-app', a[3]));
+        info.appendChild(text); item.appendChild(info);
+        item.appendChild(button('https://apps.microsoft.com/detail/' + a[1], 'Download', 'Download ' + a[3] + ' from Microsoft Store'));
+        ul.appendChild(item);
+      });
+      box.appendChild(h); box.appendChild(ul);
+    });
+    return box;
+  }
+  function library() {
+    if (!LIB.test(location.pathname)) { libClear(); return; }
+    var feed = libFeed();
+    if (!feed) return;
+    if (!libData) {
+      libData = fetch('https://ecomswiftllc.github.io/legal/home/downloads.json?v=1').then(function (r) { if (!r.ok) throw r.status; return r.json(); });
+      libData.catch(function () {});
+    }
+    libData.then(function (groups) {
+      var now = libFeed();
+      if (!now || !LIB.test(location.pathname)) return;
+      if (!now.classList.contains('es-lib-hide')) now.classList.add('es-lib-hide');
+      if (!document.querySelector('.es-lib')) now.parentNode.insertBefore(libBuild(groups), now);
+      document.documentElement.classList.add('es-lib-on');
+    }, function () {});
+  }
+  // The blog header's service link sits at a fixed spot, so a long category name runs into it.
+  function headerLink() {
+    var link = document.getElementById('comp-msnaf5dz'), h = link && document.querySelector('h1');
+    if (!h || !/^\/blog\/categories\//.test(location.pathname)) return;
+    var range = document.createRange(); range.selectNodeContents(h);
+    var t = range.getBoundingClientRect(), l = link.getBoundingClientRect(), moved = +link.dataset.x || 0, left = l.left - moved;
+    var x = t.width && left < t.right + 24 && l.top < t.bottom && l.bottom > t.top ? Math.ceil(t.right + 24 - left) : 0;
+    if (x !== moved) { link.dataset.x = x; link.style.transform = x ? 'translateX(' + x + 'px)' : ''; }
+  }
+  function style() { if (document.getElementById('es-blog-css')) return; var s = document.createElement('style'); s.id = 'es-blog-css'; s.textContent = css + '\n' + dlCss + '\n' + libCss; document.head.appendChild(s); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
   // Where the article's product lives: the first link that leaves the blog.
   function product(body) {
@@ -221,8 +307,8 @@
   }
   style();
   var wait;
-  function later() { if (wait) return; wait = setTimeout(function () { wait = 0; cover(); enhance(); }, 120); }
-  cover(); enhance();
+  function later() { if (wait) return; wait = setTimeout(function () { wait = 0; cover(); enhance(); library(); headerLink(); }, 120); }
+  cover(); enhance(); library(); headerLink();
   new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true });
   addEventListener('popstate', later);
 })();
