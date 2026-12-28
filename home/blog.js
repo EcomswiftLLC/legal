@@ -1,4 +1,5 @@
-/* Blog post design: reading typography, contents list, product card. Loaded by glass-nav.js; acts on /post/ pages only. */
+/* Blog post design: reading typography, contents list, product card, and the software download layout for
+   /post/download-* pages. Loaded by glass-nav.js; acts on /post/ pages only. */
 (function () {
   if (window.__esBlog) return; window.__esBlog = 1;
   var B = '[data-hook="post-description"]', P = 'html body ' + B + ' ';
@@ -30,7 +31,136 @@
     '@media(max-width:700px){.es-toc,.es-cta{margin-left:18px!important;margin-right:18px!important;width:auto!important}}',
     '@media(max-width:700px){' + P + 'p,' + P + 'li,' + P + 'li span,' + P + 'p span{font-size:17px!important}' + P + 'h2,' + P + 'h2 span{font-size:23px!important}.es-toc ol{columns:1}.es-cta a{width:100%;justify-content:center;box-sizing:border-box}}'
   ].join('\n');
-  function style() { if (document.getElementById('es-blog-css')) return; var s = document.createElement('style'); s.id = 'es-blog-css'; s.textContent = css; document.head.appendChild(s); }
+  // Software download pages: the header panel is built from the post's own icon, button and details table.
+  var DL = /^\/post\/download-/, O = 'html.es-dl-on ', OB = O + B + ' ';
+  var dlCss = [
+    O + '[data-hook="post-hero-image"],' + O + '.es-dl-meta{display:none!important}',
+    OB + '#viewer-dlicon,' + OB + '#viewer-dllead,' + OB + '#viewer-dlbtn,' + OB + '#viewer-dlnote,' + OB + '#viewer-dlshot1,' + OB + '#viewer-dlshot2,' + OB + '#viewer-dlshot3{display:none!important}',
+    OB + '.es-dl-gone{display:none!important}',
+    '.es-dl,.es-dl *{box-sizing:border-box}',
+    '.es-dl{width:100%;max-width:740px;margin:22px auto 8px;font-family:' + font + ';color:#14193A}',
+    '.es-dl-panel{border:1px solid #DDE0F2;border-radius:22px;background:#fff;overflow:hidden}',
+    '.es-dl-top{display:grid;grid-template-columns:112px minmax(0,1fr);gap:6px 24px;padding:28px 28px 24px;align-items:start}',
+    '.es-dl-icon{grid-row:span 2;width:112px;height:112px;border-radius:24px;display:block}',
+    '.es-dl-name{margin:0;font-size:23px;line-height:1.3;font-weight:800;letter-spacing:-.015em}',
+    '.es-dl-pub{margin:4px 0 0;font-size:15px;color:#3345C9;font-weight:600}',
+    '.es-dl-lead{margin:10px 0 0;font-size:16.5px;line-height:1.6;color:#454C72;grid-column:2}',
+    '.es-dl-act{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:18px}',
+    'html body .es-dl-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 30px;border-radius:14px;background:#3345C9;color:#fff!important;font-family:' + font + ';font-size:18px;font-weight:700;text-decoration:none!important;transition:background .15s}',
+    'html body .es-dl-btn:hover{background:#26359F}',
+    '.es-dl-btn:focus-visible,.es-dl-thumb:focus-visible{outline:3px solid #8FA0FF;outline-offset:3px}',
+    '.es-dl-btn svg{width:22px;height:22px;flex:none}',
+    '.es-dl-note{font-size:14.5px;line-height:1.5;color:#545B7F;margin:0;flex:1 1 200px}',
+    '.es-dl-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1px solid #E6E8F5;background:#F8F9FE}',
+    '.es-dl-facts div{padding:14px 18px;border-left:1px solid #E6E8F5}', '.es-dl-facts div:first-child{border-left:0}',
+    '.es-dl-facts dt{font-size:13px;color:#545B7F;margin:0 0 3px}', '.es-dl-facts dd{margin:0;font-size:15.5px;font-weight:700;line-height:1.35}',
+    '.es-dl-main{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin:22px 0 0;border-radius:18px;border:1px solid #E6E8F5;background:#F3F4FC}',
+    '.es-dl-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 0}',
+    '.es-dl-thumb{padding:0;border:2px solid #E6E8F5;border-radius:12px;background:#fff;cursor:pointer;overflow:hidden;line-height:0;min-height:44px}',
+    '.es-dl-thumb img{width:100%;aspect-ratio:16/9;object-fit:cover}', '.es-dl-thumb[aria-pressed="true"]{border-color:#3345C9}',
+    OB + '#viewer-dlfacts table{width:100%!important}',
+    OB + '#viewer-dlfacts td{padding:11px 16px!important;border-color:#E6E8F5!important;vertical-align:middle}',
+    OB + '#viewer-dlfacts td *{font-size:15.5px!important;line-height:1.45!important;margin:0!important}',
+    OB + '#viewer-dlfacts tr td:first-child{background:#F8F9FE}',
+    'html.es-dl-on body ' + B + ' #viewer-dlbtn2 a{min-height:56px;padding:0 30px!important;font-size:17px!important}',
+    '.es-dl-bar{display:none}',
+    '@media(max-width:700px){.es-dl{margin-top:16px;padding:0 16px}.es-dl-top{grid-template-columns:76px minmax(0,1fr);gap:4px 16px;padding:20px 18px}.es-dl-icon{grid-row:auto;width:76px;height:76px;border-radius:18px}.es-dl-name{font-size:19px}.es-dl-lead{grid-column:1/-1;font-size:16px}.es-dl-act{margin-top:14px}html body .es-dl-btn{width:100%;padding:0 16px;font-size:17px}.es-dl-note{flex:1 1 100%;text-align:center}.es-dl-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.es-dl-facts div:nth-child(3){border-left:0}.es-dl-facts div:nth-child(n+3){border-top:1px solid #E6E8F5}.es-dl-thumbs{gap:8px}' +
+      '.es-dl-bar.es-on{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2147482000;align-items:center;gap:12px;padding:10px 92px 10px 14px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #DDE0F2;font-family:' + font + '}.es-dl-bar img{width:40px;height:40px;border-radius:10px;flex:none}.es-dl-bar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:15px;color:#14193A}html body .es-dl-bar .es-dl-btn{width:auto;min-height:44px;padding:0 18px;font-size:15px;border-radius:12px}}'
+  ].join('\n');
+  function media(node) {
+    var w = node && node.querySelector('wow-image'), img = node && node.querySelector('img');
+    var id = w && w.id && /\.(png|jpe?g|webp)$/i.test(w.id) ? w.id : '';
+    if (!id && img) { var m = /\/media\/([^\/?]+)/.exec(img.src || ''); if (m) id = m[1]; }
+    return id;
+  }
+  function pic(id, how, w, h) { return 'https://static.wixstatic.com/media/' + id + '/v1/' + how + '/w_' + w + ',h_' + h + ',q_85,enc_auto/' + id; }
+  function image(src, alt, cls, w, h) { var i = el('img', cls); i.src = src; i.alt = alt; i.width = w; i.height = h; return i; }
+  function arrow() {
+    var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('focusable', 'false');
+    p.setAttribute('d', 'M12 3v12m0 0-5-5m5 5 5-5M4 20h16'); p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'currentColor');
+    p.setAttribute('stroke-width', '2.2'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+    s.appendChild(p); return s;
+  }
+  function button(href, text, label) {
+    var a = el('a', 'es-dl-btn'); a.href = href; a.target = '_blank'; a.rel = 'noopener';
+    if (label) a.setAttribute('aria-label', label);
+    a.appendChild(arrow()); a.appendChild(el('span', '', text)); return a;
+  }
+  var seen;
+  function dlClear() {
+    document.querySelectorAll('.es-dl,.es-dl-bar').forEach(function (n) { n.remove(); });
+    document.documentElement.classList.remove('es-dl-on');
+    if (seen) { seen.disconnect(); seen = null; }
+  }
+  // The author row and the empty gaps around the source blocks are hidden again after every redraw.
+  function dlTidy(body) {
+    var user = document.querySelector('[data-hook="post-page"] [data-hook="user-name"]'), title = document.querySelector('[data-hook="post-title"]');
+    if (user && title) { var n = user; while (n.parentElement && !n.parentElement.contains(title)) n = n.parentElement; if (!n.classList.contains('es-dl-meta')) n.classList.add('es-dl-meta'); }
+    var first = body.querySelector('#viewer-dlicon'); if (!first) return;
+    var holder = first; while (holder.parentElement && !holder.parentElement.querySelector('#viewer-dlfacts')) holder = holder.parentElement;
+    var kids = holder.parentElement.children, on = false;
+    for (var i = 0; i < kids.length; i++) {
+      var k = kids[i];
+      if (k === holder) on = true;
+      if (on && k.querySelector('h2')) break;
+      if (on && !k.classList.contains('es-dl-gone')) k.classList.add('es-dl-gone');
+    }
+  }
+  function download(body, path) {
+    var link = body.querySelector('#viewer-dlbtn a'), facts = body.querySelector('#viewer-dlfacts table');
+    var icon = media(body.querySelector('#viewer-dlicon')), lead = body.querySelector('#viewer-dllead');
+    if (!link || !facts || !icon || !lead) return;
+    var have = document.querySelector('.es-dl');
+    if (have && have.dataset.p === path) { dlTidy(body); return; }
+    var shots = [1, 2, 3].map(function (n) { return media(body.querySelector('#viewer-dlshot' + n)); }).filter(Boolean);
+    var f = {};
+    facts.querySelectorAll('tr').forEach(function (tr) { var c = tr.querySelectorAll('td'); if (c.length > 1) f[c[0].textContent.trim()] = c[1].textContent.trim(); });
+    var name = f['App name'] || document.title, href = link.href;
+    dlClear();
+    var box = el('section', 'es-dl'); box.dataset.p = path; box.setAttribute('aria-label', 'Download ' + name);
+    var panel = el('div', 'es-dl-panel'), top = el('div', 'es-dl-top'), id = el('div'), act = el('div', 'es-dl-act');
+    top.appendChild(image(pic(icon, 'fill', 224, 224), name + ' icon', 'es-dl-icon', 112, 112));
+    id.appendChild(el('p', 'es-dl-name', name)); id.appendChild(el('p', 'es-dl-pub', f.Publisher || 'Ecom Swift LLC'));
+    top.appendChild(id); top.appendChild(el('p', 'es-dl-lead', lead.textContent.trim()));
+    var main = button(href, 'Download from Microsoft Store');
+    act.appendChild(main); act.appendChild(el('p', 'es-dl-note', 'Free download with optional in-app purchases. Opens Microsoft Store.'));
+    top.appendChild(act); panel.appendChild(top);
+    var dl = el('dl', 'es-dl-facts');
+    [['Version', f.Version], ['Size', (f['Download size'] || '').replace('About ', '')], ['Updated', f['Last updated']], ['System', /Windows 10/.test(f['Works on'] || '') ? 'Windows 10 and 11' : f['Works on']]].forEach(function (x) {
+      if (!x[1]) return; var d = el('div'); d.appendChild(el('dt', '', x[0])); d.appendChild(el('dd', '', x[1])); dl.appendChild(d);
+    });
+    panel.appendChild(dl); box.appendChild(panel);
+    if (shots.length) {
+      var big = image(pic(shots[0], 'fill', 1480, 833), name + ' screenshot 1', 'es-dl-main', 740, 416);
+      box.appendChild(big);
+      if (shots.length > 1) {
+        var row = el('div', 'es-dl-thumbs');
+        shots.forEach(function (s, i) {
+          var t = el('button', 'es-dl-thumb'); t.type = 'button'; t.setAttribute('aria-pressed', i ? 'false' : 'true'); t.setAttribute('aria-label', 'Show screenshot ' + (i + 1));
+          t.appendChild(image(pic(s, 'fill', 460, 259), '', '', 230, 130));
+          t.addEventListener('click', function () {
+            big.src = pic(s, 'fill', 1480, 833); big.alt = name + ' screenshot ' + (i + 1);
+            row.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === t ? 'true' : 'false'); });
+          });
+          row.appendChild(t);
+        });
+        box.appendChild(row);
+      }
+    }
+    document.documentElement.classList.add('es-dl-on');
+    body.parentNode.insertBefore(box, body);
+    var bar = el('div', 'es-dl-bar');
+    bar.appendChild(image(pic(icon, 'fill', 80, 80), '', '', 40, 40)); bar.appendChild(el('span', '', name));
+    bar.appendChild(button(href, 'Download', 'Download ' + name + ' from Microsoft Store'));
+    document.body.appendChild(bar);
+    if (window.IntersectionObserver) {
+      seen = new IntersectionObserver(function (e) { bar.classList.toggle('es-on', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); });
+      seen.observe(main);
+    }
+    dlTidy(body);
+  }
+  function style() { if (document.getElementById('es-blog-css')) return; var s = document.createElement('style'); s.id = 'es-blog-css'; s.textContent = css + '\n' + dlCss; document.head.appendChild(s); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
   // Where the article's product lives: the first link that leaves the blog.
   function product(body) {
@@ -52,7 +182,7 @@
   // The cover is drawn by CSS, so its space is reserved early and survives the page redrawing itself.
   function cover() {
     var old = document.getElementById('es-cover-css'), meta = document.querySelector('meta[property="og:image"]');
-    var url = /^\/post\//.test(location.pathname) && meta && meta.content;
+    var url = /^\/post\//.test(location.pathname) && !DL.test(location.pathname) && meta && meta.content;
     if (!url) { if (old) old.remove(); return; }
     if (old && old.dataset.u === url) return;
     if (!old) { old = el('style'); old.id = 'es-cover-css'; document.head.appendChild(old); }
@@ -63,7 +193,9 @@
   function enhance() {
     var old = document.querySelectorAll('.es-toc,.es-cta'), body = document.querySelector(B);
     var path = location.pathname;
-    if (!/^\/post\//.test(path) || !body) { old.forEach(function (n) { n.remove(); }); return; }
+    if (!/^\/post\//.test(path) || !body) { old.forEach(function (n) { n.remove(); }); dlClear(); return; }
+    if (DL.test(path)) { old.forEach(function (n) { n.remove(); }); download(body, path); return; }
+    dlClear();
     var heads = body.querySelectorAll('h2'), link = product(body);
     if (old.length && old[0].dataset.p === path) return;
     if (!heads.length) return;
