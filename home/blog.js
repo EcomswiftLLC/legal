@@ -54,10 +54,10 @@
     '.es-dl-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1px solid #E6E8F5;background:#F8F9FE}',
     '.es-dl-facts div{padding:14px 18px;border-left:1px solid #E6E8F5}', '.es-dl-facts div:first-child{border-left:0}',
     '.es-dl-facts dt{font-size:13px;color:#545B7F;margin:0 0 3px}', '.es-dl-facts dd{margin:0;font-size:15.5px;font-weight:700;line-height:1.35}',
-    '.es-dl-main{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin:22px 0 0;border-radius:18px;border:1px solid #E6E8F5;background:#F3F4FC}',
+    '.es-dl-main{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin:22px 0 0;border-radius:18px;border:1px solid #E6E8F5;background:#F3F4FC}',
     '.es-dl-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 0}',
     '.es-dl-thumb{padding:0;border:2px solid #E6E8F5;border-radius:12px;background:#fff;cursor:pointer;overflow:hidden;line-height:0;min-height:44px}',
-    '.es-dl-thumb img{width:100%;aspect-ratio:16/9;object-fit:cover}', '.es-dl-thumb[aria-pressed="true"]{border-color:#3345C9}',
+    '.es-dl-thumb img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}', '.es-dl-thumb[aria-pressed="true"]{border-color:#3345C9}',
     OB + '#viewer-dlfacts table{width:100%!important}',
     OB + '#viewer-dlfacts td{padding:11px 16px!important;border-color:#E6E8F5!important;vertical-align:middle}',
     OB + '#viewer-dlfacts td *{font-size:15.5px!important;line-height:1.45!important;margin:0!important}',
@@ -65,7 +65,7 @@
     'html.es-dl-on body ' + B + ' #viewer-dlbtn2 a{display:inline-flex!important;align-items:center;justify-content:center;min-height:56px;padding:0 30px!important;font-size:17px!important}',
     '.es-dl-bar{display:none}',
     '@media(max-width:700px){.es-dl{margin-top:16px;padding:0 16px}.es-dl-top{grid-template-columns:76px minmax(0,1fr);gap:4px 16px;padding:20px 18px}.es-dl-icon{grid-row:auto;width:76px;height:76px;border-radius:18px}.es-dl-name{font-size:19px}.es-dl-lead{grid-column:1/-1;font-size:16px}.es-dl-act{margin-top:14px}html body .es-dl-btn{width:100%;padding:0 16px;font-size:17px}.es-dl-note{flex:1 1 100%;text-align:center}.es-dl-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.es-dl-facts div:nth-child(3){border-left:0}.es-dl-facts div:nth-child(n+3){border-top:1px solid #E6E8F5}.es-dl-thumbs{gap:8px}' +
-      '.es-dl-bar.es-on{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2147482000;align-items:center;gap:12px;padding:10px 92px 10px 14px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #DDE0F2;font-family:' + font + '}.es-dl-bar img{width:40px;height:40px;border-radius:10px;flex:none}.es-dl-bar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:15px;color:#14193A}html body .es-dl-bar .es-dl-btn{width:auto;min-height:44px;padding:0 18px;font-size:15px;border-radius:12px}}' +
+      '.es-dl-bar.es-on{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2147482000;align-items:center;gap:10px;padding:10px 82px 10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #DDE0F2}.es-dl-bar img{width:44px;height:44px;border-radius:11px;flex:none}html body .es-dl-bar .es-dl-btn{flex:1;width:auto;min-height:46px;padding:0 12px;font-size:16px;border-radius:12px}}' +
     '@media(max-width:360px){.es-dl{padding:0 10px}.es-dl-top{padding:18px 14px}html body .es-dl-act .es-dl-btn{font-size:15.5px;gap:9px;padding:0 8px;text-align:center}}'
   ].join('\n');
   function media(node) {
@@ -152,8 +152,8 @@
     document.documentElement.classList.add('es-dl-on');
     body.parentNode.insertBefore(box, body);
     var bar = el('div', 'es-dl-bar');
-    bar.appendChild(image(pic(icon, 'fill', 80, 80), '', '', 40, 40)); bar.appendChild(el('span', '', name));
-    bar.appendChild(button(href, 'Download', 'Download ' + name + ' from Microsoft Store'));
+    bar.appendChild(image(pic(icon, 'fill', 88, 88), '', '', 44, 44));
+    bar.appendChild(button(href, 'Download free', 'Download ' + name + ' free from Microsoft Store'));
     document.body.appendChild(bar);
     if (window.IntersectionObserver) {
       seen = new IntersectionObserver(function (e) { bar.classList.toggle('es-on', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); });
