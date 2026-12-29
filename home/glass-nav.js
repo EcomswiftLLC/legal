@@ -4,7 +4,7 @@ try{if(location.pathname.replace(/\/+$/,'')!==''&&!document.getElementById('es-o
 /* Checkout: no site menu; load the lean checkout layer right away. */
 try{if(!document.getElementById('es-blog-js')){var __bj=document.createElement('script');__bj.id='es-blog-js';__bj.async=true;__bj.src='https://ecomswiftllc.github.io/legal/home/blog.js?v=19';document.head.appendChild(__bj)}}catch(e){}
 function isCheckout(){return /^\/checkout(\/|$)/i.test(location.pathname)}
-function leanCheckout(){if(window.__esCoL)return;window.__esCoL=1;var c=document.createElement('script');c.src='https://ecomswiftllc.github.io/legal/home/checkout.js?v=12';c.async=true;(document.head||document.documentElement).appendChild(c)}
+function leanCheckout(){if(window.__esCoL)return;window.__esCoL=1;var c=document.createElement('script');c.src='https://ecomswiftllc.github.io/legal/home/checkout.js?v=13';c.async=true;(document.head||document.documentElement).appendChild(c)}
 try{if(isCheckout()){document.documentElement.classList.add('es-co');leanCheckout()}else if(/^\/thank-you-page(\/|$)/i.test(location.pathname))leanCheckout()}catch(e){}
 /* Service pages: hide the placeholder page until the renderer has drawn, and start loading it right away. */
 try{var __sm=/^\/service\/([a-z0-9-]+)\/?$/i.exec(location.pathname);
