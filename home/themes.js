@@ -3,7 +3,7 @@
 /* Ecom Swift LLC - /shopify-themes shop page. The native Wix page holds the same copy as real text for search engines; this script draws the page. */
 if (window.__esThemes) return;
 var P = location.pathname.replace(/\/+$/, "").toLowerCase();
-var PRE = /^\/product-page\/(footlight|ourlet|vyvora|luxora|velora|regent|goldhound|pawelite|vitazen|lumara|rosewood)-shopify-theme$/;
+var PRE = /^\/product-page\/(footlight|ourlet|vyvora|luxora|velora|regent|goldhound|pawelite|vitazen|lumara|rosewood|hearthmere)-shopify-theme$/;
 var WPRE = /^\/product-page\/(dewmora-beauty|aurelle|vyvora)-wordpress-theme$/;
 var WP = P === "/wordpress-themes" || WPRE.test(P);
 if (P !== "/shopify-themes" && !PRE.test(P) && !WP) return;
@@ -20,6 +20,37 @@ var DATA = {
   sub: "Original Online Store 2.0 themes, each designed around a niche. Pay once and download straight away, or let our team set your store up for you.",
   quick: ["$49.99 per theme, paid once", "Download straight after checkout", "One license covers one store", "Free upgrades & lifetime support"],
   themes: [
+    {
+      id: "hearthmere", name: "Hearthmere", font: "hearthmere", price: "49.99",
+      niche: "For grill, outdoor living and holiday stores",
+      title: "Hearthmere Shopify theme for grill, fire pit and holiday stores",
+      tagline: "A warm navy, cranberry and amber theme for stores that sell grills, fire pits, holiday decor and gifts, with quantity breaks built into the product page.",
+      forWho: "Grill, fire pit, outdoor living, holiday decor and gift brands that want a warm evening storefront with arched category tiles, a shop-the-set block and a product page that can offer Buy 2 and Buy 3 savings.",
+      features: [
+        "A home page built for gathering: photo hero, four arched category tiles, best sellers, a holiday row, a shop-the-set block, an evening banner, a comparison table, photo reviews and a newsletter",
+        "Built-in quantity breaks on the product page (Buy 1, 2 and 3), set up with a product metafield and matching Shopify automatic discounts",
+        "Product page with a thumbnail gallery, size buttons, delivery and returns notes, care details and suggested products",
+        "Slide-out cart drawer with a free shipping bar, predictive search, quick add, collection filters and sorting, and a wishlist page",
+        "Blog, article, about, FAQ, contact, gift card, 404 and password pages",
+        "Tested at 360, 390, 768 and 1024 pixels wide, theme check clean and accessibility checked",
+        "Edit images, text, colors and sections in the theme editor. No footer credit, and an install guide PDF is included"
+      ],
+      facts: [["Version", "1.0.0"], ["Install guide", "PDF"], ["Quantity breaks", "Built in"]],
+      buy: "/product-page/hearthmere-shopify-theme", docs: "",
+      demo: { url: "https://dont-edit15.myshopify.com/", password: "gldrow" },
+      stage: "dark",
+      shots: [{ label: "Hearthmere", desktop: "hearthmere-devices.jpg", dw: 1600, dh: 1200, mobile: "hearthmere-mobile.jpg", mw: 1600, mh: 1200,
+        alt: "Hearthmere theme on a laptop, a tablet and a phone.",
+        malt: "Hearthmere layouts on three phones." }],
+      gallery: [
+        { src: "hearthmere-devices.jpg", th: "t-hearthmere-devices.jpg", w: 1600, h: 1200, label: "All devices", alt: "Hearthmere theme on a laptop, a tablet and a phone, with a candlelit dinner hero and arched category tiles." },
+        { src: "hearthmere-full-home.jpg", th: "t-hearthmere-full-home.jpg", w: 1600, h: 1200, label: "Full home page", alt: "Hearthmere whole home page on desktop, from the header to the footer." },
+        { src: "hearthmere-product.jpg", th: "t-hearthmere-product.jpg", w: 1600, h: 1200, label: "Product page and quantity breaks", alt: "Hearthmere product page with Buy 1, 2 and 3 quantity breaks on desktop and phone." },
+        { src: "hearthmere-pages.jpg", th: "t-hearthmere-pages.jpg", w: 1600, h: 1200, label: "Collection page", alt: "Hearthmere collection page with a banner, filters and quick add." },
+        { src: "hearthmere-cart.jpg", th: "t-hearthmere-cart.jpg", w: 1600, h: 1200, label: "Cart drawer", alt: "Hearthmere slide-out cart with a free shipping bar and savings." },
+        { src: "hearthmere-mobile.jpg", th: "t-hearthmere-mobile.jpg", w: 1600, h: 1200, label: "Phone layouts", alt: "Hearthmere home, collection and product pages on three phones." }
+      ]
+    },
     {
       id: "rosewood", name: "Rosewood", font: "rosewood", price: "49.99",
       niche: "For beauty and skincare stores",
@@ -897,9 +928,9 @@ DATA.faq.unshift.apply(DATA.faq, WP ? [
   ["Are cheap Shopify themes good enough for beginners?", "Often, yes, if the theme is well built. For a first store you want clear sections you can edit without code, product pages that work on phones, and support when you get stuck. Our themes have all three, for $49.99 paid once."],
   ["Do I need a premium theme to start selling?", "No. A free theme can sell, too. A premium theme saves you design time: you get ready home, product and collection layouts made for your niche, instead of building them yourself. At $49.99 once, with no monthly fee, it is a small cost for a first store."],
   ["How much does a Shopify theme cost?", "$49.99 per theme, paid once, reduced from $99.99. You can look at a free demo first. Setup like the demo is optional at $29.99, and you can add the free Sleek Bundles app for quantity breaks. Your Shopify plan is billed separately by Shopify."],
-  ["Which theme should I pick when I am just starting or growing?", "Choose by what you sell. Pick a fashion theme for clothing, Vyvora for streetwear, Luxora for jewelry, VitaZen for supplements, Lumara or Rosewood for beauty and skincare or PawElite for pets. If you are growing, look for quick add, a cart drawer and a place for quantity breaks on the product page. Not sure? Write to support@ecomswiftllc.com."]
+  ["Which theme should I pick when I am just starting or growing?", "Choose by what you sell. Pick a fashion theme for clothing, Vyvora for streetwear, Luxora for jewelry, VitaZen for supplements, Lumara or Rosewood for beauty and skincare, Hearthmere for grill, outdoor and holiday stores, or PawElite for pets. If you are growing, look for quick add, a cart drawer and a place for quantity breaks on the product page. Not sure? Write to support@ecomswiftllc.com."]
 ]);
-var ANIM = {"rosewood": [2.837, 5.5, 9], "lumara": 2.514, "vitazen": [1.5, 5.09, 9.0], "velora": [2.176, 3.377, 9], "luxora": [2.364, 5.5, 9], "vyvora": [4.6, 5.5, 9], "ourlet": [4.6, 5.5, 9], "footlight": [3.885, 5.5, 9], "pawelite": [1.608, 4.599, 8.962], "goldhound": [1.501, 4.21, 9], "regent": [1.771, 2.987, 8.331], "aurelle": [4.6, 5.5, 9], "dewmora": [2.944, 5.5, 9], "vyvora-wp": [3.824, 5.5, 9]};
+var ANIM = {"hearthmere": [4.6, 5.5, 9], "rosewood": [2.837, 5.5, 9], "lumara": 2.514, "vitazen": [1.5, 5.09, 9.0], "velora": [2.176, 3.377, 9], "luxora": [2.364, 5.5, 9], "vyvora": [4.6, 5.5, 9], "ourlet": [4.6, 5.5, 9], "footlight": [3.885, 5.5, 9], "pawelite": [1.608, 4.599, 8.962], "goldhound": [1.501, 4.21, 9], "regent": [1.771, 2.987, 8.331], "aurelle": [4.6, 5.5, 9], "dewmora": [2.944, 5.5, 9], "vyvora-wp": [3.824, 5.5, 9]};
 DATA.themes.forEach(function (t) {
   var a = ANIM[t.id], d = t.gallery[0]; if (!a) return;
   t.gallery.unshift({ live: true, src: d.src, th: d.th, w: d.w, h: d.h, r: a, label: "Live preview", alt: t.name + " home page scrolling on a laptop, a tablet and a phone." });
@@ -1013,6 +1044,7 @@ var CSS = [
 ".tname.f-goldhound{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}",
 ".tname.f-vitazen{font-family:Newsreader,Georgia,serif;font-weight:500}",
 ".tname.f-rosewood{font-family:\"Gilda Display\",Georgia,serif;font-weight:400;letter-spacing:.01em}",
+".tname.f-hearthmere{font-family:Gloock,Georgia,serif;font-weight:400}",
 ".tname.f-lumara{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600;letter-spacing:.01em}",
 ".tname.f-pawelite{font-family:\"Gilda Display\",Georgia,serif;font-weight:400;letter-spacing:.005em}",
 ".tname.f-regent{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600;letter-spacing:.02em}",
@@ -1153,6 +1185,7 @@ var NICHES = [
   { key: "fashion", label: "Clothing and fashion", ids: ["regent", "velora", "vyvora", "ourlet", "footlight"] },
   { key: "active", label: "Streetwear and activewear", ids: ["vyvora"] },
   { key: "jewelry", label: "Jewelry and watches", ids: ["luxora"] },
+  { key: "outdoor", label: "Grill, outdoor and holiday", ids: ["hearthmere"] },
   { key: "pets", label: "Pet stores", ids: ["pawelite", "goldhound"] },
   { key: "health", label: "Health and supplements", ids: ["vitazen"] },
   { key: "beauty", label: "Beauty and skincare", ids: ["rosewood", "lumara"] }
@@ -1335,12 +1368,12 @@ function ensureAssets() {
   if (!document.getElementById("es-themes-hide")) { var hs = document.createElement("style"); hs.id = "es-themes-hide"; hs.textContent = HIDE; document.head.appendChild(hs); }
   if (!document.getElementById("es-font")) { var l = document.createElement("link"); l.id = "es-font"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap"; document.head.appendChild(l); }
   if (!document.getElementById("es-proc-font")) { var f = document.createElement("link"); f.id = "es-proc-font"; f.rel = "stylesheet"; f.href = "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap"; document.head.appendChild(f); }
-  if (!document.getElementById("es-themes-font")) { var g = document.createElement("link"); g.id = "es-themes-font"; g.rel = "stylesheet"; g.href = "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Cormorant+Garamond:wght@600&family=Bricolage+Grotesque:wght@800&family=Playfair+Display:wght@500&family=Newsreader:opsz,wght@6..72,500&family=Instrument+Serif&family=Anybody:wdth,wght@125,800&family=Gilda+Display&display=swap"; document.head.appendChild(g); }
+  if (!document.getElementById("es-themes-font")) { var g = document.createElement("link"); g.id = "es-themes-font"; g.rel = "stylesheet"; g.href = "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Cormorant+Garamond:wght@600&family=Bricolage+Grotesque:wght@800&family=Playfair+Display:wght@500&family=Newsreader:opsz,wght@6..72,500&family=Instrument+Serif&family=Anybody:wdth,wght@125,800&family=Gilda+Display&family=Gloock&display=swap"; document.head.appendChild(g); }
 }
 /* Theme product pages: demo access under the description, questions under the payment buttons, other themes below, and no app promo section there. */
 /* Setup offer: the themes that have it. The site's checkout service (post_themeSetup in the Wix backend) puts the theme,
    with its download, and the $29.99 setup fee on one order, with the buyer's email and WhatsApp number. */
-var SETUP = { rosewood: 1, lumara: 1, vitazen: 1, pawelite: 1, goldhound: 1, regent: 1, footlight: 1, ourlet: 1, vyvora: 1, luxora: 1, velora: 1, dewmora: 1, aurelle: 1, "vyvora-wp": 1 };
+var SETUP = { hearthmere: 1, rosewood: 1, lumara: 1, vitazen: 1, pawelite: 1, goldhound: 1, regent: 1, footlight: 1, ourlet: 1, vyvora: 1, luxora: 1, velora: 1, dewmora: 1, aurelle: 1, "vyvora-wp": 1 };
 function startCheckout(t, fresh, email, whatsapp) {
   var ctl = window.AbortController ? new AbortController() : null, timer = ctl && setTimeout(function () { ctl.abort(); }, 25000);
   function stop() { if (timer) clearTimeout(timer); }
@@ -1408,7 +1441,7 @@ var PCSS = [
   ".nm{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}",
   ".nm h3{font-size:25px;line-height:1.15}",
   ".f-dewmora{font-family:Newsreader,Georgia,serif;font-weight:500}.nm h3.f-dewmora{font-size:22px}.f-aurelle{font-family:\"Instrument Serif\",Georgia,serif;font-weight:400}.f-vyvorawp{font-family:Anybody,sans-serif;font-weight:800;font-stretch:125%}.nm h3.f-vyvorawp{font-size:21px}",
-  ".f-vitazen{font-family:Newsreader,Georgia,serif;font-weight:500}.f-rosewood{font-family:\"Gilda Display\",Georgia,serif;font-weight:400}.f-lumara{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-pawelite{font-family:\"Gilda Display\",Georgia,serif;font-weight:400}.f-goldhound{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-regent{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500}.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.f-vyvora{font-family:\"Bricolage Grotesque\",sans-serif;font-weight:800;letter-spacing:-.045em}",
+  ".f-vitazen{font-family:Newsreader,Georgia,serif;font-weight:500}.f-hearthmere{font-family:Gloock,Georgia,serif;font-weight:400}.f-rosewood{font-family:\"Gilda Display\",Georgia,serif;font-weight:400}.f-lumara{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-pawelite{font-family:\"Gilda Display\",Georgia,serif;font-weight:400}.f-goldhound{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-regent{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500}.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.f-vyvora{font-family:\"Bricolage Grotesque\",sans-serif;font-weight:800;letter-spacing:-.045em}",
   ".pr{font:700 15px var(--head)}",
   ".ni{margin:0 0 10px;color:var(--muted);font-size:14px}",
   ".acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}",
