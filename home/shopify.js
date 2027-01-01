@@ -81,7 +81,7 @@ function mount(d){
  var R=host.attachShadow({mode:'open'});R.innerHTML='<style>'+CSS+'</style>'+build(d);
  var fh=document.createElement('div');fh.id='es-foot-host';document.body.appendChild(fh);
  var FR=fh.attachShadow({mode:'open'});
- FR.innerHTML='<style>'+FCSS+'</style><div class="es"><footer class="foot"><nav aria-label="Policies"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-of-service">Terms of Service</a><a href="/refund-policy">Refund Policy</a></nav></footer></div>';
+ FR.innerHTML='<style>'+FCSS+'</style><div class="es"><footer class="foot"><nav aria-label="Membership and policies"><a href="/membership">Membership</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-of-service">Terms of Service</a><a href="/refund-policy">Refund Policy</a></nav></footer></div>';
  var keep=function(){if(document.body.lastElementChild!==fh)document.body.appendChild(fh)};keep();
  try{new MutationObserver(keep).observe(document.body,{childList:true})}catch(e){}
  var g=R.getElementById('grid'),cnt=R.getElementById('count'),em=R.getElementById('empty'),q=R.getElementById('q'),f='all';
