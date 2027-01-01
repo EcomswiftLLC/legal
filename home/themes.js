@@ -4,7 +4,7 @@
 if (window.__esThemes) return;
 var P = location.pathname.replace(/\/+$/, "").toLowerCase();
 var PRE = /^\/product-page\/(footlight|ourlet|vyvora|luxora|velora|regent|goldhound|pawelite|vitazen|lumara|rosewood|hearthmere|ironvale)-shopify-theme$/;
-var WPRE = /^\/product-page\/(dewmora-beauty|aurelle|vyvora)-wordpress-theme$/;
+var WPRE = /^\/product-page\/(hollin-cane|dewmora-beauty|aurelle|vyvora)-wordpress-theme$/;
 var WP = P === "/wordpress-themes" || WPRE.test(P);
 if (P !== "/shopify-themes" && !PRE.test(P) && !WP) return;
 window.__esThemes = 1;
@@ -475,8 +475,8 @@ var DATA = {
 if (WP) { DATA = {
  "title": "WordPress themes for WooCommerce stores | Ecom Swift LLC",
  "kicker": "WordPress themes",
- "h1": "WordPress themes for beauty and fashion stores",
- "sub": "Three WooCommerce themes from Ecom Swift LLC, $49.99 each, paid once. You get the download straight after checkout and upload it to your own WordPress site.",
+ "h1": "WordPress themes for home, beauty and fashion stores",
+ "sub": "Four WooCommerce themes from Ecom Swift LLC, $49.99 each, paid once. You get the download straight after checkout and upload it to your own WordPress site.",
  "quick": [
   "$49.99 each, paid once",
   "Download straight after checkout",
@@ -484,6 +484,102 @@ if (WP) { DATA = {
   "Free upgrades & lifetime support"
  ],
  "themes": [
+  {
+   "id": "hollin-cane",
+   "name": "Hollin & Cane",
+   "font": "hollin",
+   "price": "49.99",
+   "niche": "For rattan, cane and natural furniture stores",
+   "title": "Hollin & Cane WordPress theme for rattan and natural furniture stores",
+   "tagline": "Warm cream, deep green and a calm serif, with room pictures that open onto the pieces in them.",
+   "forWho": "Furniture, home decor and craft shops on WooCommerce that sell rattan, cane, teak and other natural pieces and want to show them in real rooms.",
+   "features": [
+    "Four room pictures on the home page that open with their pieces",
+    "Shop filters by type, room, material and price, with finish choices and saved pieces",
+    "A save-together set whose saving shows as its own line in the cart",
+    "Maker stories, material stories, photo reviews and a room gallery",
+    "A trade cost estimator with a proposal request form",
+    "One-click demo content with 12 sample products, theme settings in the Customizer and a setup guide"
+   ],
+   "facts": [
+    [
+     "Version",
+     "1.0.0"
+    ],
+    [
+     "Type",
+     "WooCommerce theme"
+    ],
+    [
+     "Demo import",
+     "One click"
+    ]
+   ],
+   "buy": "/product-page/hollin-cane-wordpress-theme",
+   "demo": {
+    "url": "https://ecomswiftllc.github.io/legal/demo/hollin-cane/"
+   },
+   "docs": "",
+   "stage": "paper",
+   "gallery": [
+    {
+     "src": "hollin-cane-devices.jpg",
+     "th": "t-hollin-cane-devices.jpg",
+     "w": 1600,
+     "h": 1200,
+     "label": "On every screen",
+     "alt": "Hollin & Cane on a laptop, a tablet and a phone: a cream home page with large room pictures."
+    },
+    {
+     "src": "hollin-cane-full-home.jpg",
+     "th": "t-hollin-cane-full-home.jpg",
+     "w": 1600,
+     "h": 1200,
+     "label": "Full home page",
+     "alt": "Hollin & Cane whole home page on desktop, from the header to the footer, in columns read left to right."
+    },
+    {
+     "src": "hollin-cane-rooms.jpg",
+     "th": "t-hollin-cane-rooms.jpg",
+     "w": 1600,
+     "h": 1200,
+     "label": "Shop by room",
+     "alt": "Hollin & Cane room pictures with the dining room open and its pieces listed below."
+    },
+    {
+     "src": "hollin-cane-pages.jpg",
+     "th": "t-hollin-cane-pages.jpg",
+     "w": 1600,
+     "h": 1200,
+     "label": "Shop page",
+     "alt": "Hollin & Cane shop page with filters by type, room, material and price."
+    },
+    {
+     "src": "hollin-cane-product.jpg",
+     "th": "t-hollin-cane-product.jpg",
+     "w": 1600,
+     "h": 1200,
+     "label": "Product page",
+     "alt": "Hollin & Cane product page with finish choices, reviews and delivery notes."
+    },
+    {
+     "src": "hollin-cane-cart.jpg",
+     "th": "t-hollin-cane-cart.jpg",
+     "w": 1600,
+     "h": 1200,
+     "label": "Set saving in the cart",
+     "alt": "Hollin & Cane cart showing three pieces and the 10% set saving."
+    },
+    {
+     "src": "hollin-cane-mobile.jpg",
+     "th": "t-hollin-cane-mobile.jpg",
+     "w": 1600,
+     "h": 1200,
+     "label": "Phone layouts",
+     "alt": "Hollin & Cane home, shop and product pages on three phones."
+    }
+   ]
+  },
   {
    "id": "dewmora",
    "name": "Dewmora Beauty",
@@ -893,15 +989,15 @@ if (WP) { DATA = {
  "faq": [
   [
    "What do I need to use these themes?",
-   "Your own WordPress site that allows theme uploads, with the free WooCommerce plugin. Aurelle and Vyvora need WordPress 6.6 or newer, Dewmora Beauty 6.5 or newer, all with PHP 7.4 or newer."
+   "Your own WordPress site that allows theme uploads, with the free WooCommerce plugin. Aurelle and Vyvora need WordPress 6.6 or newer, Dewmora Beauty 6.5 or newer and Hollin & Cane 6.4 or newer, all with PHP 7.4 or newer."
   ],
   [
    "Are the photos and products in the screenshots included?",
-   "Aurelle and Vyvora come without photos or products; the screenshots show sample content. Dewmora Beauty includes a one-click demo store with sample products and its original product artwork."
+   "Aurelle and Vyvora come without photos or products; the screenshots show sample content. Dewmora Beauty includes a one-click demo store with sample products and its original product artwork. Hollin & Cane includes one-click demo content with sample products and free stock photos."
   ],
   [
    "Is there a demo import?",
-   "Dewmora Beauty has a one-click demo import. Aurelle and Vyvora have ready patterns you fill with your own content, or we set them up like the demo for $29.99."
+   "Dewmora Beauty and Hollin & Cane have a one-click demo import. Aurelle and Vyvora have ready patterns you fill with your own content, or we set them up like the demo for $29.99."
   ],
   [
    "Can I try a theme before I buy?",
@@ -948,12 +1044,12 @@ PRE = WPRE; }
 DATA.title = (WP ? "Affordable premium WordPress themes" : "Affordable premium Shopify themes") + " for new and growing stores | Ecom Swift LLC";
 DATA.h1 = WP ? "Affordable premium WordPress themes for new and growing stores" : "Affordable premium Shopify themes for new and growing stores";
 DATA.sub = WP
-  ? "Looking for a cheap premium WordPress theme for your first online store? These WooCommerce block themes are $49.99 each, paid once, with no monthly fee. Download straight after checkout and upload to your own site."
+  ? "Looking for a cheap premium WordPress theme for your first online store? These WooCommerce themes are $49.99 each, paid once, with no monthly fee. Download straight after checkout and upload to your own site."
   : "Looking for a cheap premium Shopify theme for your first store? Each original Online Store 2.0 theme is $49.99, paid once, with no monthly fee. Pick one for your niche and download it straight away, or let our team set it up.";
 DATA.quick[0] = WP ? "$49.99 each, paid once, no monthly fee" : "$49.99 per theme, paid once, no monthly fee";
 DATA.faq.unshift.apply(DATA.faq, WP ? [
-  ["What is the best affordable WordPress theme for a new online store?", "The best one is the one that fits what you sell. Each of these WooCommerce themes costs $49.99 once (regularly $99.99), with no monthly fee, so you choose by style: beauty, luxury fashion or streetwear. You get lifetime support and free upgrades with every one."],
-  ["Are cheap WordPress themes good enough for beginners?", "A low price is fine when the theme is built well. Ours are WooCommerce block themes, so you change colors, fonts and sections in the WordPress editor without writing code. Aurelle and Vyvora ship with ready patterns you fill with your own content."],
+  ["What is the best affordable WordPress theme for a new online store?", "The best one is the one that fits what you sell. Each of these WooCommerce themes costs $49.99 once (regularly $99.99), with no monthly fee, so you choose by what you sell: natural furniture, beauty, luxury fashion or streetwear. You get lifetime support and free upgrades with every one."],
+  ["Are cheap WordPress themes good enough for beginners?", "A low price is fine when the theme is built well. Ours are WooCommerce themes, so you change text, pictures and sections in the WordPress editor or Customizer without writing code. Aurelle and Vyvora ship with ready patterns you fill with your own content."],
   ["How much does a WordPress theme cost?", "$49.99 per theme, paid once, reduced from $99.99. There is no yearly fee for the theme. Setup like the demo is optional at $29.99. WordPress hosting and the free WooCommerce plugin are separate."]
 ] : [
   ["What is the best affordable Shopify theme for a new store?", "The best one is the theme that fits what you sell. Every theme here is $49.99 once (regularly $99.99), so price does not decide it. All of them use Online Store 2.0, work on phones and come with lifetime support. Start with the niche: fashion, streetwear, jewelry or pets."],
@@ -962,7 +1058,7 @@ DATA.faq.unshift.apply(DATA.faq, WP ? [
   ["How much does a Shopify theme cost?", "$49.99 per theme, paid once, reduced from $99.99. You can look at a free demo first. Setup like the demo is optional at $29.99, and you can add the free Sleek Bundles app for quantity breaks. Your Shopify plan is billed separately by Shopify."],
   ["Which theme should I pick when I am just starting or growing?", "Choose by what you sell. Pick a fashion theme for clothing, Vyvora for streetwear, Luxora for jewelry, VitaZen for supplements, Lumara or Rosewood for beauty and skincare, Hearthmere for grill, outdoor and holiday stores, Ironvale for gym and supplement stores, or PawElite for pets. If you are growing, look for quick add, a cart drawer and a place for quantity breaks on the product page. Not sure? Write to support@ecomswiftllc.com."]
 ]);
-var ANIM = {"ironvale": [3.369, 5.5, 9], "hearthmere": [4.6, 5.5, 9], "rosewood": [2.837, 5.5, 9], "lumara": 2.514, "vitazen": [1.5, 5.09, 9.0], "velora": [2.176, 3.377, 9], "luxora": [2.364, 5.5, 9], "vyvora": [4.6, 5.5, 9], "ourlet": [4.6, 5.5, 9], "footlight": [3.885, 5.5, 9], "pawelite": [1.608, 4.599, 8.962], "goldhound": [1.501, 4.21, 9], "regent": [1.771, 2.987, 8.331], "aurelle": [4.6, 5.5, 9], "dewmora": [2.944, 5.5, 9], "vyvora-wp": [3.824, 5.5, 9]};
+var ANIM = {"hollin-cane": [4.6, 5.5, 9], "ironvale": [3.369, 5.5, 9], "hearthmere": [4.6, 5.5, 9], "rosewood": [2.837, 5.5, 9], "lumara": 2.514, "vitazen": [1.5, 5.09, 9.0], "velora": [2.176, 3.377, 9], "luxora": [2.364, 5.5, 9], "vyvora": [4.6, 5.5, 9], "ourlet": [4.6, 5.5, 9], "footlight": [3.885, 5.5, 9], "pawelite": [1.608, 4.599, 8.962], "goldhound": [1.501, 4.21, 9], "regent": [1.771, 2.987, 8.331], "aurelle": [4.6, 5.5, 9], "dewmora": [2.944, 5.5, 9], "vyvora-wp": [3.824, 5.5, 9]};
 DATA.themes.forEach(function (t) {
   var a = ANIM[t.id], d = t.gallery[0]; if (!a) return;
   t.gallery.unshift({ live: true, src: d.src, th: d.th, w: d.w, h: d.h, r: a, label: "Live preview", alt: t.name + " home page scrolling on a laptop, a tablet and a phone." });
@@ -1069,6 +1165,7 @@ var CSS = [
 ".thumbs img{display:block;width:100%;height:100%;object-fit:cover}",
 ".cb{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;flex:1}",
 ".tname{font-size:42px;line-height:1;color:var(--ink);margin-bottom:2px}",
+".tname.f-hollin{font-family:Newsreader,Georgia,serif;font-weight:500}",
 ".tname.f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500;letter-spacing:-.01em}",
 ".tname.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600;letter-spacing:-.005em}",
 ".tname.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:-.01em}",
@@ -1406,7 +1503,7 @@ function ensureAssets() {
 /* Theme product pages: demo access under the description, questions under the payment buttons, other themes below, and no app promo section there. */
 /* Setup offer: the themes that have it. The site's checkout service (post_themeSetup in the Wix backend) puts the theme,
    with its download, and the $29.99 setup fee on one order, with the buyer's email and WhatsApp number. */
-var SETUP = { ironvale: 1, hearthmere: 1, rosewood: 1, lumara: 1, vitazen: 1, pawelite: 1, goldhound: 1, regent: 1, footlight: 1, ourlet: 1, vyvora: 1, luxora: 1, velora: 1, dewmora: 1, aurelle: 1, "vyvora-wp": 1 };
+var SETUP = { ironvale: 1, hearthmere: 1, rosewood: 1, lumara: 1, vitazen: 1, pawelite: 1, goldhound: 1, regent: 1, footlight: 1, ourlet: 1, vyvora: 1, luxora: 1, velora: 1, dewmora: 1, aurelle: 1, "vyvora-wp": 1, "hollin-cane": 1 };
 function startCheckout(t, fresh, email, whatsapp) {
   var ctl = window.AbortController ? new AbortController() : null, timer = ctl && setTimeout(function () { ctl.abort(); }, 25000);
   function stop() { if (timer) clearTimeout(timer); }
@@ -1473,7 +1570,7 @@ var PCSS = [
   ".cb{display:flex;flex-direction:column;gap:3px;flex:1;padding:12px 14px 14px}",
   ".nm{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}",
   ".nm h3{font-size:25px;line-height:1.15}",
-  ".f-dewmora{font-family:Newsreader,Georgia,serif;font-weight:500}.nm h3.f-dewmora{font-size:22px}.f-aurelle{font-family:\"Instrument Serif\",Georgia,serif;font-weight:400}.f-vyvorawp{font-family:Anybody,sans-serif;font-weight:800;font-stretch:125%}.nm h3.f-vyvorawp{font-size:21px}",
+  ".f-hollin{font-family:Newsreader,Georgia,serif;font-weight:500}.f-dewmora{font-family:Newsreader,Georgia,serif;font-weight:500}.nm h3.f-dewmora{font-size:22px}.f-aurelle{font-family:\"Instrument Serif\",Georgia,serif;font-weight:400}.f-vyvorawp{font-family:Anybody,sans-serif;font-weight:800;font-stretch:125%}.nm h3.f-vyvorawp{font-size:21px}",
   ".f-vitazen{font-family:Newsreader,Georgia,serif;font-weight:500}.f-hearthmere{font-family:Gloock,Georgia,serif;font-weight:400}.f-ironvale{font-family:Archivo,sans-serif;font-weight:800;font-stretch:68%;text-transform:uppercase}.f-rosewood{font-family:\"Gilda Display\",Georgia,serif;font-weight:400}.f-lumara{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-pawelite{font-family:\"Gilda Display\",Georgia,serif;font-weight:400}.f-goldhound{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-regent{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-footlight{font-family:\"EB Garamond\",Georgia,serif;font-weight:500}.f-ourlet{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600}.f-luxora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500}.f-velora{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.f-vyvora{font-family:\"Bricolage Grotesque\",sans-serif;font-weight:800;letter-spacing:-.045em}",
   ".pr{font:700 15px var(--head)}",
   ".ni{margin:0 0 10px;color:var(--muted);font-size:14px}",
