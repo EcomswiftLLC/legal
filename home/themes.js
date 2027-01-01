@@ -1612,12 +1612,12 @@ function offerHtml(t) {
     "</form></dialog></div>";
 }
 function wpFaq(t) {
-  var dm = t.id === "dewmora";
+  var dm = t.id === "dewmora", hc = t.id === "hollin-cane";
   return [
     ["What do I get after checkout?", "A download link on the confirmation page and by email. The zip holds the theme file" + (dm ? ", the companion plugin" : "") + ", a setup guide and the license."],
     ["How do I install the theme?", "Install the free WooCommerce plugin, then go to Appearance, Themes, Add New, Upload Theme, choose the theme file from the zip and activate it."],
-    ["What do I need?", "Your own WordPress site that allows theme uploads, WordPress " + (dm ? "6.5" : "6.6") + " or newer, PHP 7.4 or newer and WooCommerce."],
-    ["Are the demo photos and products included?", dm ? "Yes for the demo store: the included plugin imports sample products and original product artwork in one click. Replace sample reviews and results with your own before selling." : "No. The screenshots use sample photography and products. You add your own."],
+    ["What do I need?", "Your own WordPress site that allows theme uploads, WordPress " + (hc ? "6.4" : dm ? "6.5" : "6.6") + " or newer, PHP 7.4 or newer and WooCommerce."],
+    ["Are the demo photos and products included?", hc ? "Yes. One click imports 12 sample products with free Pexels stock photos, pages and menus. Replace the sample products, photos and reviews with your own before selling." : dm ? "Yes for the demo store: the included plugin imports sample products and original product artwork in one click. Replace sample reviews and results with your own before selling." : "No. The screenshots use sample photography and products. You add your own."],
     ["Are upgrades and support included?", "Yes. Upgrades are free and lifetime support is included. We answer within 2 business days and help with installing the theme, its settings and bugs in the theme. Custom design and code changes are quoted separately."],
     ["What happens after I buy the setup?", "We install " + t.name + " on your WordPress site and lay it out like the demo with your logo, colors and menus. It takes 2\u20133 days, and our team contacts you by email or WhatsApp. Hosting, paid plugins and your product catalogue are not included."],
     ["What if I do not have a website yet?", "Tick \u201cI don\u2019t have a website yet, build one for me\u201d above the Buy Now button. We build the site and add the theme. The site is yours, and you pay your own hosting and domain."]
